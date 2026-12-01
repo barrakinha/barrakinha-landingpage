@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { config } from '@/config';
 
 /*
   Barra de ação fixa na base — só no celular.
 
-  A página tem um convite só, o formulário do fecho, e no celular ele
+  A página tem um convite só, o botão de baixar do fecho, e no celular ele
   mora longe do topo: quem se convence no meio do caminho precisa ter o
   que tocar. No desktop o botão do header cumpre esse papel.
 
@@ -12,7 +13,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
   1. Só entra depois que o hero sai — antes disso o botão do hero já
      está na tela.
-  2. Some quando o formulário de verdade entra na tela.
+  2. Some quando o fecho (#baixar) entra na tela.
 
   As duas decisões saem de `IntersectionObserver`, não de contas com
   `scrollY`: o navegador responde "esse elemento está visível?" sem
@@ -33,7 +34,7 @@ const MobileCTABar = () => {
 
   useEffect(() => {
     const hero = document.querySelector('#top');
-    const form = document.querySelector('#lista');
+    const form = document.querySelector('#baixar');
     if (!hero || !form) return undefined;
 
     const heroObserver = new IntersectionObserver(
@@ -56,11 +57,6 @@ const MobileCTABar = () => {
 
   const visible = pastHero && !atForm;
 
-  const go = (event) => {
-    event.preventDefault();
-    document.querySelector('#lista')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <AnimatePresence>
       {visible ? (
@@ -72,10 +68,15 @@ const MobileCTABar = () => {
           className="glass pb-safe fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-paper/90 px-5 pt-3 backdrop-blur-md md:hidden"
         >
           <span className="min-w-0 text-[14px] leading-tight text-ink-muted">
-            Lançamento no Android
+            Já no Google Play
           </span>
-          <a href="#lista" onClick={go} className="btn-primary h-11 shrink-0 text-[15px]">
-            Entrar na lista
+          <a
+            href={config.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary h-11 shrink-0 text-[15px]"
+          >
+            Baixar o app
           </a>
         </motion.div>
       ) : null}

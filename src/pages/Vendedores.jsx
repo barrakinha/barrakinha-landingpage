@@ -1,4 +1,5 @@
 import React from 'react';
+import { config } from '@/config';
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
@@ -8,7 +9,6 @@ import Footer from '@/components/Footer';
 import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import SpringPress from '@/components/fluid/SpringPress';
-import { jump } from '@/lib/nav';
 
 /*
   /vendedores — a página de quem tem barraca.
@@ -37,11 +37,12 @@ const VendorHero = () => (
         <Magnetic className="w-full sm:w-auto">
           <SpringPress
             as="a"
-            href="#lista"
-            onClick={(event) => jump(event, '#lista')}
+            href={config.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
           >
-            Entrar na lista de espera
+            Baixar no Google Play
           </SpringPress>
         </Magnetic>
         <a

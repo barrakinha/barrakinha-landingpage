@@ -1,4 +1,7 @@
 export const config = {
+  // Ficha do app no Google Play. Todo botão de "baixar" do site aponta
+  // pra cá. Ainda não existe versão pra iPhone.
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.barrakinha.vendedor",
   // Coloque aqui a URL do seu formulário do Sheet Monkey
   // Exemplo: "https://api.sheetmonkey.io/form/KLVqjvFfXe7u8SCge1oxP"
   googleSheetUrl: "https://api.sheetmonkey.io/form/KLVqjvFfXe7u8SCge1oxP",

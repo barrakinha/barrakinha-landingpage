@@ -1,4 +1,5 @@
 import React from 'react';
+import { config } from '@/config';
 import HeroStall from '@/components/HeroStall';
 import Magnetic from '@/components/Magnetic';
 import WordCycle from '@/components/fluid/WordCycle';
@@ -31,11 +32,6 @@ const TITLE = 'O mapa da comida de rua do seu bairro.';
 const CYCLE = ['bairro.', 'trabalho.', 'caminho.'];
 
 const Hero = () => {
-  const go = (event, href) => {
-    event.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   const words = TITLE.split(' ');
 
   return (
@@ -73,11 +69,12 @@ const Hero = () => {
             <Magnetic className="w-full sm:w-auto">
               <SpringPress
                 as="a"
-                href="#lista"
-                onClick={(event) => go(event, '#lista')}
+                href={config.playStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
               >
-                Entrar na lista de espera
+                Baixar no Google Play
               </SpringPress>
             </Magnetic>
             <a

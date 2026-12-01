@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { config } from '@/config';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from '@/components/ui/toaster';
@@ -10,7 +11,6 @@ import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import Reveal from '@/components/Reveal';
 import SpringPress from '@/components/fluid/SpringPress';
-import { jump } from '@/lib/nav';
 import PracaIso from '@/components/praca/PracaIso';
 import MorphLogo from '@/components/fluid/MorphLogo';
 import FomeRace from '@/components/praca/FomeRace';
@@ -60,11 +60,12 @@ const Hero = () => (
           <Magnetic className="w-full sm:w-auto">
             <SpringPress
               as="a"
-              href="#lista"
-              onClick={(event) => jump(event, '#lista')}
+              href={config.playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
             >
-              Entrar na lista de espera
+              Baixar no Google Play
             </SpringPress>
           </Magnetic>
         </div>

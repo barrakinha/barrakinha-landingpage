@@ -1,4 +1,5 @@
 import React from 'react';
+import { config } from '@/config';
 import { useToast } from '@/components/ui/use-toast';
 import MorphLogo from '@/components/fluid/MorphLogo';
 import { jump } from '@/lib/nav';
@@ -37,7 +38,7 @@ const Footer = ({ modelCredit = false }) => {
         { label: 'Pra quem compra', href: '/#pra-quem-compra' },
         { label: 'Pra quem vende', href: '/vendedores' },
         { label: 'Barrakinha x iFood', href: '/barrakinha-x-ifood' },
-        { label: 'Lista de espera', href: '#lista' },
+        { label: 'Baixar o app', href: config.playStoreUrl, external: true },
       ],
     },
     {
@@ -92,7 +93,11 @@ const Footer = ({ modelCredit = false }) => {
               <ul className="mt-4 space-y-3">
                 {section.items.map((item) => (
                   <li key={item.label}>
-                    {item.href ? (
+                    {item.external ? (
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                        {item.label}
+                      </a>
+                    ) : item.href ? (
                       <a href={item.href} onClick={(event) => jump(event, item.href)} className={linkClass}>
                         {item.label}
                       </a>

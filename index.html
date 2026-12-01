@@ -54,11 +54,11 @@
     <meta name="twitter:image" content="https://barrakinha.com.br/og-barrakinha-2.png" />
 
     <!--
-      Dados estruturados. Descrevem só o que existe hoje: uma
-      organização e o site dela. Nada de `SoftwareApplication` nem de
-      nota de avaliação — o app ainda não foi lançado, e declarar
-      produto ou estrela que não existe é o tipo de coisa que rende
-      penalidade manual, não resultado enriquecido.
+      Dados estruturados. Descrevem só o que existe hoje: a
+      organização, o site e o app no Google Play (só Android, grátis).
+      Nada de nota de avaliação: declarar estrela que não existe é o
+      tipo de coisa que rende penalidade manual, não resultado
+      enriquecido.
     -->
     <script type="application/ld+json">
       {
@@ -83,6 +83,16 @@
             "url": "https://barrakinha.com.br/",
             "name": "Barrakinha",
             "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://barrakinha.com.br/#org" }
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://barrakinha.com.br/#app",
+            "name": "Barrakinha",
+            "operatingSystem": "ANDROID",
+            "applicationCategory": "FoodApplication",
+            "installUrl": "https://play.google.com/store/apps/details?id=com.barrakinha.vendedor",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
             "publisher": { "@id": "https://barrakinha.com.br/#org" }
           }
         ]

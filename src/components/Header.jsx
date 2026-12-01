@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { config } from '@/config';
 import { AnimatePresence, motion } from 'framer-motion';
 import MorphLogo from '@/components/fluid/MorphLogo';
 import { samePageTarget } from '@/lib/nav';
@@ -120,11 +121,12 @@ const Header = () => {
               </a>
             ))}
             <a
-              href="#lista"
-              onClick={(event) => go(event, '#lista')}
+              href={config.playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-night h-10 text-[14px]"
             >
-              Entrar na lista
+              Baixar o app
             </a>
           </nav>
 
@@ -191,11 +193,12 @@ const Header = () => {
             </ul>
 
             <a
-              href="#lista"
-              onClick={(event) => go(event, '#lista')}
+              href={config.playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary mt-auto h-14 w-full text-base"
             >
-              Entrar na lista de espera
+              Baixar no Google Play
             </a>
           </motion.nav>
         ) : null}
