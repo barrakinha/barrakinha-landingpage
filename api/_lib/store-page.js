@@ -273,7 +273,7 @@ export function renderStorePage(store) {
       <div class="actions">
         <a class="btn btn-primary" href="${escapeHtml(appSchemeUrl(slug))}">${ICON_OPEN_APP}Abrir no app</a>
         <a class="btn btn-secondary" data-show="android desktop" href="${escapeHtml(playStoreUrl(slug))}">${ICON_GOOGLE_PLAY}Baixar na Google Play</a>
-        <p class="soon" data-show="ios">O app para iPhone está chegando. Por enquanto, a Barrakinha está disponível só para Android.</p>
+        <p class="soon" data-show="ios">Por enquanto a Barrakinha é só para Android.</p>
       </div>
 
       <p class="hint" data-show="android">Acabou de instalar? Abra o app e esta barraca já aparece. Se não aparecer, volte aqui e toque em <strong>Abrir no app</strong>.</p>

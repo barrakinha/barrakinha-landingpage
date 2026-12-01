@@ -27,7 +27,7 @@ const Footer = ({ modelCredit = false }) => {
   const soon = (label) => {
     toast({
       title: 'Ainda não está no ar',
-      description: `${label} vai ao ar junto com o app.`,
+      description: `${label}: ainda estamos preparando.`,
     });
   };
 
