@@ -22,14 +22,14 @@ import { EASE_OUT } from '@/lib/motion';
 
 const SIZE = 640;
 const [CX, CY] = CENTER;
-const VIEW = `${CX - SIZE / 2} ${CY + 20 - SIZE / 2} ${SIZE} ${SIZE}`;
+const viewBox = (size, dy) => `${CX - size / 2} ${CY + dy - size / 2} ${size} ${size}`;
 
 const ME = { x: CX + 10, y: CY + 70 };
 
 const PINS = [
   { label: 'Pastel', dx: 165, dy: -60 },
   { label: 'Espetinho', dx: -175, dy: -40 },
-  { label: 'Churros', dx: 40, dy: -175 },
+  { label: 'Churros', dx: 30, dy: -105 },
   { label: 'Açaí', dx: 195, dy: 140 },
   { label: 'Tapioca', dx: -165, dy: 135 },
 ].map((pin) => {
@@ -41,7 +41,7 @@ const PINS = [
 
 const NEAREST = PINS.reduce((best, pin, i) => (pin.meters < PINS[best].meters ? i : best), 0);
 
-const Pin = ({ pin, index, selected, live, landed, reduceMotion, onSelect }) => (
+const Pin = ({ scale, pin, index, selected, live, landed, reduceMotion, onSelect }) => (
   <motion.g
     role="button"
     tabIndex={0}
@@ -55,7 +55,7 @@ const Pin = ({ pin, index, selected, live, landed, reduceMotion, onSelect }) => 
     animate={live ? { y: 0, opacity: 1 } : undefined}
     transition={{ type: 'spring', stiffness: 420, damping: 17, delay: landed ? 0 : 0.35 + index * 0.12 }}
   >
-    <g transform={`translate(${pin.x} ${pin.y})`}>
+    <g transform={`translate(${pin.x} ${pin.y}) scale(${scale})`}>
       <ellipse cx="0" cy="2" rx="7" ry="2.8" fill="#1D1611" opacity="0.16" />
       <motion.g
         animate={{ scale: selected ? 1.18 : 1 }}
@@ -116,13 +116,24 @@ const PracaMap = ({ className }) => {
     return () => clearTimeout(timer);
   }, [live, reduceMotion]);
 
+  /* No celular o mapa encolhe pra ~335 px e o nome dos pinos virava
+     texto de 7 px: aproxima o enquadramento e engorda os pinos. */
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   const pin = PINS[selected];
 
   return (
     <div ref={ref} className={className}>
       <div className="relative aspect-square w-full overflow-hidden rounded-[10px] bg-[#EFE7DE]">
         <motion.svg
-          viewBox={VIEW}
+          viewBox={compact ? viewBox(480, 40) : viewBox(SIZE, 20)}
           preserveAspectRatio="xMidYMid slice"
           className="absolute inset-0 h-full w-full"
           initial={reduceMotion ? false : { scale: 1.1, opacity: 0 }}
@@ -182,6 +193,7 @@ const PracaMap = ({ className }) => {
                 <Pin
                   key={p.label}
                   pin={p}
+                  scale={compact ? 1.35 : 1}
                   index={index}
                   selected={selected === index}
                   live={live}
