@@ -52,6 +52,23 @@ const Word = ({ progress, range, children }) => {
   );
 };
 
+/* Um ícone chapado por assunto, em laranja, pra a tela não ficar vazia:
+   mapa, relógio, cardápio, sacola. */
+const ICONS = [
+  <g key="mapa"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 1 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></g>,
+  <g key="relogio"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></g>,
+  <g key="cardapio"><rect x="5.5" y="3.5" width="13" height="17" rx="2" /><path d="M9 8.5h6M9 12.5h6M9 16.5h3.5" /></g>,
+  <g key="sacola"><path d="M6 8.5h12l-1 11.5H7L6 8.5z" /><path d="M9 8.5a3 3 0 0 1 6 0" /></g>,
+];
+
+const Icon = ({ index }) => (
+  <span aria-hidden="true" className="mb-9 grid h-20 w-20 place-items-center rounded-[10px] bg-ember text-white">
+    <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {ICONS[index]}
+    </svg>
+  </span>
+);
+
 const Slide = ({ row, index, progress }) => {
   const a = index / N;
   const b = (index + 1) / N;
@@ -79,6 +96,7 @@ const Slide = ({ row, index, progress }) => {
 
   return (
     <motion.li className="[grid-area:1/1]" style={{ opacity, y }} aria-hidden={undefined}>
+      <Icon index={index} />
       <p className="text-[21px] leading-snug">
         <motion.span className="strike text-ink-muted" style={{ backgroundSize: strike, color: beforeColor, transition: 'none' }}>
           <span className="sr-only">Sem a Barrakinha: </span>
