@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { EASE_OUT } from '@/lib/motion';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 
@@ -51,8 +52,17 @@ const Row = ({ row, index }) => {
       as="li"
       y={16}
       delay={index * 0.05}
-      className="grid grid-cols-1 gap-2 border-t border-line-strong py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
+      className="relative grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
     >
+      {/* O filete de cima se desenha da esquerda quando a linha chega. */}
+      <motion.span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px origin-left bg-line-strong"
+        initial={reduceMotion ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.9, delay: index * 0.06, ease: EASE_OUT }}
+      />
       <h3 className="font-display text-[15px] font-bold text-ink-muted md:col-span-3 md:text-[17px]">
         {row.topic}
       </h3>

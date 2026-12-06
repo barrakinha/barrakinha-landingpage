@@ -34,7 +34,7 @@ const items = [
 ];
 
 const VendorBenefits = () => (
-  <section id="pra-quem-vende" className="bg-night text-cream">
+  <section id="pra-quem-vende" className="grain-light bg-night text-cream">
     <div className="section">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-8">
         <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1">

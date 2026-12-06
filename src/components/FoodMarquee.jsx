@@ -171,6 +171,11 @@ const FoodMarquee = () => {
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
   const speedFactor = useTransform(velocity, [-2000, 0, 2000], [-6, 0, 6], { clamp: false });
   const skew = useTransform(velocity, [-2500, 2500], [6, -6]);
+  /* As faixas "assentam" enquanto passam pela tela: entram mais tortas
+     e vão endireitando, como pano que estica. */
+  const { scrollYProgress: pass } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const tiltTop = useTransform(pass, [0, 1], [-3.2, -0.8]);
+  const tiltBottom = useTransform(pass, [0, 1], [2.6, 0.6]);
 
   return (
     <section
@@ -182,12 +187,12 @@ const FoodMarquee = () => {
     >
       {/* Duas faixas tortas, como faixa de pano esticada na rua: a de
           cima em noite, a de baixo no laranja, cada uma num ângulo. */}
-      <div className="relative z-10 -mx-[5%] -rotate-[1.6deg] bg-night py-3 text-cream grain-light sm:py-4">
+      <motion.div style={{ rotate: reduceMotion ? -1.6 : tiltTop }} className="relative z-10 -mx-[5%] bg-night py-3 text-cream grain-light sm:py-4">
         <Reveal x={-48} y={0}><Track direction={1} speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
-      </div>
-      <div className="relative -mx-[5%] mt-2 rotate-[1.2deg] bg-ember py-3 text-night grain sm:py-4 lg:mt-3">
+      </motion.div>
+      <motion.div style={{ rotate: reduceMotion ? 1.2 : tiltBottom }} className="relative -mx-[5%] mt-2 bg-ember py-3 text-night grain sm:py-4 lg:mt-3">
         <Reveal x={48} y={0} delay={0.08}><Track direction={-1} ember speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
-      </div>
+      </motion.div>
     </section>
   );
 };

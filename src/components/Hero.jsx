@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useFinePointer } from '@/lib/motion';
 import { config } from '@/config';
 import HeroStall from '@/components/HeroStall';
 import Magnetic from '@/components/Magnetic';
@@ -34,6 +36,13 @@ const CYCLE = ['bairro.', 'trabalho.', 'caminho.'];
 
 const Hero = () => {
   const words = TITLE.split(' ');
+  /* Ao rolar, a barraquinha sobe mais devagar que o texto: um
+     paralaxe curto, só no desktop (no celular ela vem depois do texto
+     e não há o que separar). */
+  const reduceMotion = useReducedMotion();
+  const desktop = useFinePointer();
+  const { scrollY } = useScroll();
+  const stallY = useTransform(scrollY, [0, 700], [0, 90]);
 
   return (
     <section id="top" className="grain relative bg-paper pt-16 text-ink">
@@ -107,7 +116,12 @@ const Hero = () => {
           </a>
         </div>
 
-        <HeroStall className="mx-auto w-full max-w-[460px] lg:col-span-6 lg:-mr-4 lg:max-w-none" />
+        <motion.div
+          className="mx-auto w-full max-w-[460px] lg:col-span-6 lg:-mr-4 lg:max-w-none"
+          style={desktop && !reduceMotion ? { y: stallY } : undefined}
+        >
+          <HeroStall className="w-full" />
+        </motion.div>
       </div>
     </section>
   );

@@ -9,6 +9,9 @@ import Footer from '@/components/Footer';
 import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import SpringPress from '@/components/fluid/SpringPress';
+import VendorMap from '@/components/VendorMap';
+import VendorSteps from '@/components/VendorSteps';
+import VendorShareLink from '@/components/VendorShareLink';
 
 /*
   /vendedores — a página de quem tem barraca.
@@ -22,10 +25,16 @@ import SpringPress from '@/components/fluid/SpringPress';
   título da página é o h1; logo abaixo vem a seção do vendedor que antes ficava
   no meio da home (VendorBenefits, com as telas do app do
   vendedor), e fecha com a mesma lista de espera.
+
+  Ao lado do título, o mapa com as ruas de verdade da Praça Cívica e a
+  chave de abrir e fechar a barraca (VendorMap). Depois do hero: como
+  começa (VendorSteps), o que o app faz (VendorBenefits) e o link da
+  barraca (VendorShareLink).
 */
 const VendorHero = () => (
-  <section id="top" className="bg-paper pt-16 text-ink">
-    <div className="mx-auto w-full max-w-6xl px-5 pb-14 pt-12 lg:px-8 lg:pb-20 lg:pt-20">
+  <section id="top" className="grain bg-paper pt-16 text-ink">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 pb-14 pt-12 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="lg:col-span-6">
       <h1 className="display-wide max-w-[14ch] animate-enter text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-balance [animation-delay:80ms] sm:text-[4rem] lg:text-[5rem]">
         Sua barraca no <span className="text-ember-text">mapa</span> do bairro.
       </h1>
@@ -52,6 +61,9 @@ const VendorHero = () => (
           Quero comprar
         </a>
       </div>
+      </div>
+
+      <VendorMap className="mx-auto w-full max-w-[520px] animate-enter [animation-delay:250ms] lg:col-span-6 lg:max-w-none" />
     </div>
   </section>
 );
@@ -62,7 +74,9 @@ const Vendedores = () => (
       <Header />
       <main>
         <VendorHero />
+        <VendorSteps />
         <VendorBenefits />
+        <VendorShareLink />
         <DownloadCTA />
       </main>
       <Footer />
