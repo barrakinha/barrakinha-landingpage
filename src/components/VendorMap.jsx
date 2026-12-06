@@ -15,8 +15,9 @@ import { EASE_OUT } from '@/lib/motion';
   - Quando chega na tela, o mapa assenta (sai de um zoom leve) e o
     pino da barraca cai com mola no meio da praça.
   - Em volta do pino aparecem os pontinhos de quem está por perto.
-  - O cartão embaixo tem a chave "Aberta / Fechada", igual à do app:
-    fechar tira o pino e as pessoas param de ver a barraca. É o
+  - O cartão embaixo é o mesmo bloco de abrir/fechar do app (botão
+    "Fechar a barraca" / "Abrir a barraca"): fechar tira o pino e as
+    pessoas param de ver a barraca. É o
     "no mapa só enquanto vende" mostrado em vez de dito.
   - Rolando a página, o mapa aproxima devagar do pino.
 
@@ -146,29 +147,39 @@ const VendorMap = ({ className }) => {
           </motion.g>
         </motion.svg>
 
-        {/* O cartão da barraca, com a mesma chave do app. */}
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-4 rounded-[10px] bg-paper px-4 py-3 sm:inset-x-5 sm:bottom-5 sm:px-5 sm:py-4">
-          <div className="min-w-0">
-            <p className="font-display text-[16px] font-bold leading-tight text-ink sm:text-[18px]">Sua barraca</p>
-            <p className="mt-0.5 text-[14px] leading-snug text-ink-muted" aria-live="polite">
-              {open ? 'Aberta. Quem está por perto vê você no mapa.' : 'Fechada. Ela sai do mapa até você abrir.'}
+        {/* O cartão da barraca, copiado da tela inicial do app de quem
+            vende: fechada é bege com o botão laranja "Abrir a barraca";
+            aberta vira laranja com o botão branco "Fechar a barraca".
+            O botão funciona de verdade: tira e põe o pino no mapa. */}
+        <motion.div
+          className="absolute inset-x-3 bottom-3 rounded-[16px] px-4 pb-4 pt-3.5 sm:inset-x-5 sm:bottom-5 sm:px-5 sm:pb-5 sm:pt-4"
+          initial={false}
+          animate={{ backgroundColor: open ? '#EE5716' : '#F4EFEA' }}
+          transition={{ duration: reduceMotion ? 0 : 0.3 }}
+        >
+          <div aria-live="polite">
+            <p className={`font-display text-[18px] font-bold leading-tight tracking-[-0.01em] transition-colors duration-300 sm:text-[21px] ${open ? 'text-white' : 'text-ink'}`}>
+              {open ? 'Sua barraca está aberta' : 'Sua barraca está fechada'}
+            </p>
+            <p className={`mt-1 text-[14px] leading-snug transition-colors duration-300 sm:text-[15px] ${open ? 'font-semibold text-white' : 'text-ink-muted'}`}>
+              {open ? 'Os clientes por perto estão vendo você no mapa.' : 'Abra a barraca para aparecer no mapa e receber pedidos.'}
             </p>
           </div>
-          <button
+          <motion.button
             type="button"
-            role="switch"
-            aria-checked={open}
-            aria-label="Barraca aberta"
+            aria-pressed={open}
             onClick={() => setOpen((v) => !v)}
-            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors duration-300 ${open ? 'bg-ember' : 'bg-line-strong'}`}
+            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+            className={`mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold transition-colors duration-300 sm:h-12 sm:text-[16px] ${open ? 'bg-white text-ink' : 'bg-[#EE5716] text-white'}`}
           >
-            <motion.span
-              className="absolute left-1 top-1 block h-6 w-6 rounded-full bg-white"
-              animate={{ x: open ? 24 : 0 }}
-              transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 32 }}
-            />
-          </button>
-        </div>
+            {open ? (
+              <span aria-hidden="true" className="block h-3 w-3 rounded-[2px] bg-ink" />
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 12 14" className="h-3.5 w-3"><path d="M1.5 1.2 L11 7 L1.5 12.8 Z" fill="currentColor" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" /></svg>
+            )}
+            {open ? 'Fechar a barraca' : 'Abrir a barraca'}
+          </motion.button>
+        </motion.div>
 
         <p className="absolute right-2 top-2 rounded bg-paper/80 px-1.5 text-[10px] text-ink-muted">© OpenStreetMap</p>
       </div>
