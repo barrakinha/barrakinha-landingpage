@@ -25,9 +25,11 @@ import { EASE_OUT } from '@/lib/motion';
   animação. O pré-render sai com a barraca aberta.
 */
 
-const SIZE = 560;
+/* Janela do mapa: 700 unidades em volta da praça, com o centro um pouco
+   abaixo do pino pra ele ficar mais pro alto, longe do bloco de baixo. */
+const SIZE = 700;
 const [CX, CY] = CENTER;
-const VIEW = `${CX - SIZE / 2} ${CY - SIZE / 2} ${SIZE} ${SIZE}`;
+const VIEW = `${CX - SIZE / 2} ${CY + 60 - SIZE / 2} ${SIZE} ${SIZE}`;
 
 /* Quem está por perto: posições em volta do pino, em unidades do mapa. */
 const PEOPLE = [
@@ -153,16 +155,16 @@ const VendorMap = ({ className }) => {
             Numa linha só, compacto, pra não tampar o mapa.
             O botão funciona de verdade: tira e põe o pino no mapa. */}
         <motion.div
-          className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-[14px] py-2.5 pl-4 pr-2.5 sm:inset-x-4 sm:bottom-4 sm:gap-4 sm:py-3 sm:pl-5 sm:pr-3"
+          className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-[16px] py-3.5 pl-4 pr-3 sm:inset-x-4 sm:bottom-4 sm:gap-5 sm:py-5 sm:pl-6 sm:pr-5"
           initial={false}
           animate={{ backgroundColor: open ? '#EE5716' : '#F4EFEA' }}
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
         >
           <div className="min-w-0 flex-1" aria-live="polite">
-            <p className={`font-display text-[15px] font-bold leading-tight tracking-[-0.01em] transition-colors duration-300 sm:text-[16px] ${open ? 'text-white' : 'text-ink'}`}>
+            <p className={`font-display text-[16px] font-bold leading-tight tracking-[-0.01em] transition-colors duration-300 sm:text-[20px] ${open ? 'text-white' : 'text-ink'}`}>
               {open ? 'Sua barraca está aberta' : 'Sua barraca está fechada'}
             </p>
-            <p className={`mt-0.5 text-[12px] leading-snug transition-colors duration-300 sm:text-[13px] ${open ? 'font-semibold text-white/90' : 'text-ink-muted'}`}>
+            <p className={`mt-1 text-[13px] leading-snug transition-colors duration-300 sm:text-[15px] ${open ? 'font-semibold text-white/90' : 'text-ink-muted'}`}>
               {open ? 'Quem está por perto vê você.' : 'Abra para aparecer no mapa.'}
             </p>
           </div>
@@ -172,7 +174,7 @@ const VendorMap = ({ className }) => {
             aria-label={open ? 'Fechar a barraca' : 'Abrir a barraca'}
             onClick={() => setOpen((v) => !v)}
             whileTap={reduceMotion ? undefined : { scale: 0.96 }}
-            className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-bold transition-colors duration-300 ${open ? 'bg-white text-ink' : 'bg-[#EE5716] text-white'}`}
+            className={`flex h-11 shrink-0 items-center gap-2 rounded-full px-3.5 text-[15px] font-bold sm:h-12 sm:px-6 sm:text-[16px] transition-colors duration-300 ${open ? 'bg-white text-ink' : 'bg-[#EE5716] text-white'}`}
           >
             {open ? (
               <span aria-hidden="true" className="block h-2.5 w-2.5 rounded-[2px] bg-ink" />
