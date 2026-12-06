@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import SectionHeading from '@/components/SectionHeading';
-import { CENTER, MAJOR, MINOR, PARK } from '@/lib/pracaStreets';
 
 /*
   Versão de celular (abaixo de md) de "O que muda com a Barrakinha".
@@ -53,89 +52,13 @@ const Word = ({ progress, range, children }) => {
   );
 };
 
-/* Um pedaço do app por assunto, no lugar de um ícone: o mapa com a
-   barraca, o "aberta agora", o cardápio com preço e o pedido pronto.
-   Desenhados em SVG/HTML, sem imagem, no mesmo traço do resto. */
-const CARD = 'h-[148px] w-full max-w-[340px] overflow-hidden rounded-[10px] border border-line-strong bg-white';
-const [CX, CY] = CENTER;
-
-const Visual = ({ index }) => {
-  if (index === 0) {
-    return (
-      <div aria-hidden="true" className={`relative ${CARD} bg-[#EFE7DE]`}>
-        <svg viewBox={`${CX - 150} ${CY - 20 - 74} 300 148`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-          <path d={PARK} fill="#DCE0C4" />
-          <path d={MINOR} fill="none" stroke="#FBF7F2" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={MAJOR} fill="none" stroke="#DFD5C9" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={MAJOR} fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-          <g transform={`translate(${CX + 20} ${CY - 5})`}>
-            <path d="M0 0 C -3 -8, -15 -15, -15 -27 A 15 15 0 1 1 15 -27 C 15 -15, 3 -8, 0 0 Z" fill="#F85A35" stroke="#FBF7F2" strokeWidth="2.5" />
-            <g transform="translate(-7.5 -34)" fill="#FBF7F2"><path d="M0 4.5 L2.2 0 H12.8 L15 4.5 Z" /><rect x="1.5" y="6" width="12" height="7.5" rx="1.2" /></g>
-          </g>
-          <g transform={`translate(${CX - 70} ${CY + 25})`}>
-            <path d="M0 0 C -3 -8, -15 -15, -15 -27 A 15 15 0 1 1 15 -27 C 15 -15, 3 -8, 0 0 Z" fill="#fff" stroke="#F85A35" strokeWidth="2.5" />
-            <g transform="translate(-7.5 -34)" fill="#F85A35"><path d="M0 4.5 L2.2 0 H12.8 L15 4.5 Z" /><rect x="1.5" y="6" width="12" height="7.5" rx="1.2" /></g>
-          </g>
-        </svg>
-      </div>
-    );
-  }
-  if (index === 1) {
-    return (
-      <div aria-hidden="true" className={`${CARD} flex flex-col justify-center gap-3 px-4`}>
-        {[['Espetinho', true], ['Pastel', true], ['Açaí', false]].map(([name, open]) => (
-          <div key={name} className="flex items-center justify-between">
-            <span className={`font-display text-[17px] font-bold ${open ? 'text-ink' : 'text-ink-muted'}`}>{name}</span>
-            <span className={`flex items-center gap-1.5 text-[14px] font-semibold ${open ? 'text-[#1E7B46]' : 'text-ink-muted'}`}>
-              <span className={`h-2 w-2 rounded-full ${open ? 'bg-[#1E7B46]' : 'bg-ink/25'}`} />
-              {open ? 'Aberta agora' : 'Fechada'}
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-  if (index === 2) {
-    return (
-      <div aria-hidden="true" className={`${CARD} flex flex-col justify-center gap-3 px-4`}>
-        {[['Espetinho de carne', 'R$ 10,00'], ['Espetinho de frango', 'R$ 9,00'], ['Refrigerante', 'R$ 5,00']].map(([name, price]) => (
-          <div key={name} className="flex items-center justify-between text-[16px]">
-            <span className="font-semibold text-ink">{name}</span>
-            <span className="text-ink-muted">{price}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-  return (
-    <div aria-hidden="true" className={`${CARD} flex items-center gap-4 px-4`}>
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1E7B46] text-white">
-        <svg viewBox="0 0 16 16" className="h-6 w-6"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </span>
-      <div>
-        <p className="font-display text-[18px] font-bold leading-tight text-ink">Pedido pronto</p>
-        <p className="mt-0.5 text-[14px] text-ink-muted">Pago no Pix · é só retirar</p>
-      </div>
-    </div>
-  );
-};
-
-/* O cartão do app em perspectiva: entra deitado, endireita quando o
-   assunto chega e vai girando um pouco enquanto a rolagem passa por
-   ele. É profundidade de verdade (rotateX/rotateY com perspective), mas
-   a peça é o próprio cartão do app, não uma ilustração em 3D. */
-const Icon = ({ index, t, first, last }) => {
-  const rotateX = useTransform(t, [0, 0.14, 0.86, 1], [first ? 0 : 38, 0, 0, last ? 0 : -30]);
-  const rotateY = useTransform(t, [0, 0.14, 0.5, 0.86, 1], [first ? -8 : -22, -8, 0, 8, last ? 8 : 20]);
-  const scale = useTransform(t, [0, 0.14, 0.86, 1], [first ? 1 : 0.92, 1, 1, last ? 1 : 0.94]);
-  return (
-    <div className="mb-8" style={{ perspective: 800 }}>
-      <motion.div style={{ rotateX, rotateY, scale, transformStyle: 'preserve-3d', transformOrigin: '50% 60%' }} className="drop-shadow-[0_18px_22px_rgba(29,22,17,0.14)]">
-        <Visual index={index} />
-      </motion.div>
-    </div>
-  );
-};
+/* O número do assunto, grande e chapado em laranja: dá estrutura à
+   tela sem enfeite. */
+const Icon = ({ index }) => (
+  <p aria-hidden="true" className="display-wide mb-8 text-[64px] leading-none tracking-[-0.04em] text-ember-text">
+    {String(index + 1).padStart(2, '0')}
+  </p>
+);
 
 const Slide = ({ row, index, progress }) => {
   const a = index / N;
@@ -164,14 +87,14 @@ const Slide = ({ row, index, progress }) => {
 
   return (
     <motion.li className="[grid-area:1/1]" style={{ opacity, y }} aria-hidden={undefined}>
-      <Icon index={index} t={t} first={first} last={last} />
+      <Icon index={index} />
       <p className="text-[21px] leading-snug">
         <motion.span className="strike text-ink-muted" style={{ backgroundSize: strike, color: beforeColor, transition: 'none' }}>
           <span className="sr-only">Sem a Barrakinha: </span>
           {row.before}
         </motion.span>
       </p>
-      <p className="mt-6 font-display text-[34px] font-bold leading-[1.12] tracking-[-0.015em] text-ink">
+      <p className="mt-6 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.015em] text-ink">
         <span className="sr-only">Com a Barrakinha: </span>
         {words.map((word, i) => (
           <React.Fragment key={i}>
