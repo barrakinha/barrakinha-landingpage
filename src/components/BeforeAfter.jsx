@@ -63,12 +63,14 @@ const Mark = ({ on }) => (
   </span>
 );
 
-const Line = ({ text, shown, index, reduceMotion, className }) => (
+const Line = ({ text, shown, index, reduceMotion }) => (
   <motion.span
     aria-hidden={!shown}
-    className={`block [grid-area:1/1] ${className}`}
+    className="block [grid-area:1/1]"
     initial={false}
-    animate={{ opacity: shown ? 1 : 0, y: shown || reduceMotion ? 0 : 10 }}
+    /* 0.001 e não 0: o pré-render reabre todo `opacity:0` (pro Google
+       ler o texto), e aqui a frase escondida tem que continuar escondida. */
+    animate={{ opacity: shown ? 1 : 0.001, y: shown || reduceMotion ? 0 : 10 }}
     transition={reduceMotion ? { duration: 0 } : { duration: 0.4, delay: shown ? 0.08 + index * 0.07 : 0, ease: EASE_OUT }}
   >
     {text}
