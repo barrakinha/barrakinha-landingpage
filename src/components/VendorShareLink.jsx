@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import SectionHeading from '@/components/SectionHeading';
 import { EASE_OUT } from '@/lib/motion';
 
@@ -9,45 +9,78 @@ import { EASE_OUT } from '@/lib/motion';
   e a capa da barraca (a capa é gerada em api/og). Quem toca abre a
   barraca no app, ou cai na Play Store se ainda não tem o app.
 
-  A cena é uma conversa: primeiro os três pontinhos de quem está
-  digitando, depois a mensagem com a prévia do link. A capa, o título e
+  A cena é uma conversa (ver Bubble): a barraca manda o link, a pessoa
+  lê, digita e responde que já pediu. A capa, o título e
   a descrição são os de verdade, gerados pra barraca de teste das
   capturas do app (Espetinhos do Pedro, na Praça Cívica).
+*/
+/* Tempos da conversa, em segundos depois que ela chega na tela. */
+const T = { link: 0.2, typing: 1.5, reply: 3.1 };
+
+const Ticks = ({ read }) => (
+  <svg viewBox="0 0 18 11" aria-hidden="true" className="ml-1 inline-block h-[9px] w-[15px] align-baseline">
+    <path d="M1 6 L4.5 9.5 L11 2 M7 9.5 L17 1" fill="none" stroke={read ? '#53BDEB' : '#8C8780'} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ transition: 'stroke 300ms' }} />
+  </svg>
+);
+
+const Typing = () => (
+  <motion.div
+    aria-hidden="true"
+    className="mr-auto mt-2 flex w-fit gap-1 rounded-[10px] bg-white px-3 py-2.5"
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, transition: { duration: 0.1 } }}
+  >
+    {[0, 1, 2].map((i) => (
+      <motion.span
+        key={i}
+        className="block h-1.5 w-1.5 rounded-full bg-ink/40"
+        animate={{ y: [0, -3, 0] }}
+        transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.12 }}
+      />
+    ))}
+  </motion.div>
+);
+
+/*
+  A conversa: a barraca manda o link com um recado, a pessoa do outro
+  lado lê (os dois tracinhos ficam azuis), aparece "digitando" e chega a
+  resposta dizendo que já pediu. Uma vez só, quando a cena chega na
+  tela. Com menos movimento, a conversa já nasce inteira.
 */
 const Bubble = () => {
   const ref = useRef(null);
   const seen = useInView(ref, { once: true, amount: 0.5 });
   const reduceMotion = useReducedMotion();
   const show = seen || reduceMotion;
+  const enter = (delay, origin) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 },
+    animate: show ? { opacity: 1, y: 0, scale: 1 } : undefined,
+    transition: { duration: 0.45, delay: reduceMotion ? 0 : delay, ease: EASE_OUT },
+    style: { transformOrigin: origin },
+  });
+
+  /* Etapas: 0 enviado, 1 lido, 2 digitando, 3 respondeu. Cada coisa só
+     entra no DOM na sua vez, então a conversa cresce de baixo pra cima
+     como um chat de verdade, sem buraco reservado. */
+  const [stage, setStage] = React.useState(0);
+  React.useEffect(() => {
+    if (!show) return undefined;
+    if (reduceMotion) { setStage(3); return undefined; }
+    const timers = [
+      setTimeout(() => setStage(1), (T.typing - 0.3) * 1000),
+      setTimeout(() => setStage(2), T.typing * 1000),
+      setTimeout(() => setStage(3), T.reply * 1000),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [show, reduceMotion]);
+  const read = stage >= 1;
 
   return (
-    <div ref={ref} className="mx-auto w-full max-w-[380px] rounded-[10px] bg-[#E9E1D6] p-4 sm:p-6">
-      <div className="flex min-h-[340px] flex-col justify-end">
-        {/* Digitando… */}
-        <motion.div
-          aria-hidden="true"
-          className="mb-2 ml-auto flex w-fit gap-1 rounded-[10px] bg-[#D9FDD3] px-3 py-2.5"
-          initial={false}
-          animate={show && !reduceMotion ? { opacity: [0, 1, 1, 0], height: ['auto', 'auto', 'auto', 0], marginBottom: [8, 8, 8, 0], paddingTop: [10, 10, 10, 0], paddingBottom: [10, 10, 10, 0] } : { opacity: 0, height: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0 }}
-          transition={{ duration: 1.3, times: [0, 0.15, 0.85, 1] }}
-        >
-          {[0, 1, 2].map((i) => (
-            <motion.span
-              key={i}
-              className="block h-1.5 w-1.5 rounded-full bg-ink/40"
-              animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
-              transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.12 }}
-            />
-          ))}
-        </motion.div>
-
-        <motion.div
-          className="ml-auto w-[88%] rounded-[10px] bg-[#D9FDD3] p-1.5 text-ink"
-          initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.96 }}
-          animate={show ? { opacity: 1, y: 0, scale: 1 } : undefined}
-          transition={{ duration: 0.5, delay: reduceMotion ? 0 : 1.25, ease: EASE_OUT }}
-          style={{ transformOrigin: 'bottom right' }}
-        >
+    <div ref={ref} className="mx-auto w-full max-w-[380px] rounded-[10px] bg-[#E9E1D6] p-4 sm:p-5">
+      <div className="flex min-h-[470px] flex-col justify-end">
+        {/* A barraca manda o link. */}
+        <motion.div className="ml-auto w-[88%] rounded-[10px] bg-[#D9FDD3] p-1.5 text-ink" {...enter(T.link, 'bottom right')}>
           <div className="overflow-hidden rounded-[8px] bg-white/70">
             {/* A capa de verdade: saída do mesmo gerador de api/og, com a
                 barraca de teste das capturas do app. */}
@@ -69,11 +102,33 @@ const Bubble = () => {
               <p className="mt-0.5 text-[12px] text-ink-muted">barrakinha.com.br</p>
             </div>
           </div>
-          <p className="px-1.5 pb-1 pt-2 text-[14px] leading-snug">
+          <p className="px-1.5 pt-2 text-[14px] leading-snug">
+            Hoje tô na praça até as 22h. Pede pelo app que já sai pronto 👇{' '}
             <span className="text-[#027EB5] underline underline-offset-2">barrakinha.com.br/b/…</span>
           </p>
-          <p className="px-1.5 text-right text-[11px] text-ink-muted">18:02</p>
+          <p className="px-1.5 text-right text-[11px] text-ink-muted">
+            18:02
+            <Ticks read={read} />
+          </p>
         </motion.div>
+
+        <AnimatePresence mode="popLayout">
+          {stage === 2 ? <Typing key="digitando" /> : null}
+          {stage === 3 ? (
+            /* Quem recebeu responde. */
+            <motion.div
+              key="resposta"
+              className="mr-auto mt-2 max-w-[80%] rounded-[10px] bg-white px-3 py-2 text-ink"
+              initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: EASE_OUT }}
+              style={{ transformOrigin: 'bottom left' }}
+            >
+              <p className="text-[14px] leading-snug">Opa! Já pedi dois espetinhos, passo aí às 19h 🙌</p>
+              <p className="text-right text-[11px] text-ink-muted">18:05</p>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
     </div>
   );
