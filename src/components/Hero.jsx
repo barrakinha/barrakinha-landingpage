@@ -19,8 +19,8 @@ import Scribble from '@/components/Scribble';
 
   Do lado, a barraquinha isométrica da home do app (ver HeroStall),
   em SVG, pronta no HTML pré-renderizado e com brincadeiras que ligam
-  depois. No celular ela vem depois do título e do botão, então o
-  botão continua sendo a primeira ação da tela.
+  depois. No celular ela não aparece: ocupava uma tela inteira só de
+  enfeite, e o título, o texto e o botão já enchem a primeira tela.
 
   O título sobe palavra por palavra de trás de uma máscara. É CSS
   (`animate-word-rise`), não Motion: roda já no HTML pré-renderizado e
@@ -132,7 +132,7 @@ const Hero = () => {
         </div>
 
         <motion.div
-          className="mx-auto w-full max-w-[460px] lg:col-span-6 lg:-mr-4 lg:max-w-none"
+          className="mx-auto hidden w-full max-w-[460px] lg:col-span-6 lg:-mr-4 lg:block lg:max-w-none"
           style={desktop && !reduceMotion ? { y: stallY } : undefined}
         >
           <HeroStall className="w-full" />
