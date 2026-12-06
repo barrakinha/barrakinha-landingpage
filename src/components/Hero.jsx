@@ -126,26 +126,41 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Onde antes ficava a faixa das comidas: um convite pequeno pra
-          descer até os passos. Só uma seta que respira devagar e o
-          texto; some quando a pessoa rola. Só no desktop: no celular a
+      {/* Onde antes ficava a faixa das comidas: o pé do hero. Um filete
+          fino na largura do conteúdo, que se desenha da esquerda, e
+          embaixo dele, alinhado com o texto, "Veja como funciona" com
+          uma setinha que escorre pra baixo dentro da própria caixa (sai
+          por baixo e volta por cima), como quem aponta a próxima seção.
+          Some quando a pessoa rola. Só no desktop: no celular a
           barraquinha já fica embaixo do texto e puxa a rolagem. */}
-      <motion.a
-        href="#pra-quem-compra"
+      <motion.div
         style={{ opacity: cueOpacity }}
-        className="group mx-auto -mt-2 hidden w-fit lg:flex flex-col items-center gap-2 rounded pb-8 text-[14px] font-semibold text-ink-muted transition-colors hover:text-ink lg:-mt-6 lg:pb-10"
+        className="mx-auto hidden w-full max-w-6xl px-8 pb-10 lg:block"
       >
-        Veja como funciona
-        <motion.svg
+        <motion.span
           aria-hidden="true"
-          viewBox="0 0 16 22"
-          className="h-[22px] w-4 text-ember-text"
-          animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="block h-px origin-left bg-line-strong"
+          initial={reduceMotion ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.2, delay: 1.1, ease: [0.23, 1, 0.32, 1] }}
+        />
+        <a
+          href="#pra-quem-compra"
+          className="group mt-5 inline-flex items-center gap-3 rounded text-[15px] font-semibold text-ink-muted transition-colors hover:text-ink"
         >
-          <path d="M8 1 V20 M1.5 13.5 L8 20 L14.5 13.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </motion.svg>
-      </motion.a>
+          <span aria-hidden="true" className="relative block h-5 w-3 overflow-hidden text-ember-text">
+            <motion.svg
+              viewBox="0 0 12 20"
+              className="absolute inset-0 h-full w-full"
+              animate={reduceMotion ? undefined : { y: ['-105%', '0%', '0%', '105%'] }}
+              transition={{ duration: 2.4, times: [0, 0.2, 0.85, 1], repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path d="M6 1 V18 M1.5 13.5 L6 18 L10.5 13.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </motion.svg>
+          </span>
+          Veja como funciona
+        </a>
+      </motion.div>
     </section>
   );
 };
