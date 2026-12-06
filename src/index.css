@@ -345,23 +345,6 @@
   outline-offset: 2px;
 }
 
-/* Praça isométrica de /barrakinha-x-ifood (PracaIso): ondas do radar,
-   pino que boia e nomes que aparecem em sequência. Tudo transform e
-   opacidade; sem "menos movimento" a cena fica parada e completa. */
-.praca-bob { animation: praca-bob 2.4s ease-in-out infinite; }
-@keyframes praca-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-.praca-pop { animation: praca-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@keyframes praca-pop {
-  from { opacity: 0; transform: translateY(8px) scale(0.9); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .praca-bob, .praca-pop { animation: none; }
-}
-
 /*
   Grão de papel. Um ruído bem leve por cima da cor chapada, pra a
   superfície parecer impressa (cartaz, cardápio de barraca) e não

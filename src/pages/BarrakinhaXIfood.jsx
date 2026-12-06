@@ -11,7 +11,7 @@ import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import Reveal from '@/components/Reveal';
 import SpringPress from '@/components/fluid/SpringPress';
-import PracaIso from '@/components/praca/PracaIso';
+import PracaMap from '@/components/praca/PracaMap';
 import MorphLogo from '@/components/fluid/MorphLogo';
 import FomeRace from '@/components/praca/FomeRace';
 
@@ -19,8 +19,8 @@ import FomeRace from '@/components/praca/FomeRace';
 /*
   /barrakinha-x-ifood — a página de comparação.
 
-  Versão "na praça": abre com a praça isométrica (PracaIso, ilustração
-  fixa no desenho da barraca da home), o "x" grande entre as duas marcas, a corrida da fome presa na rolagem (FomeRace)
+  Versão "na praça": abre com o mapa de verdade da Praça Cívica
+  (PracaMap, no mesmo desenho do mapa de quem vende), o "x" grande entre as duas marcas, a corrida da fome presa na rolagem (FomeRace)
   e depois a comparação, a barraca e o FAQ.
 
   A pergunta que todo mundo faz é "é tipo um iFood?". A resposta não
@@ -71,7 +71,7 @@ const Hero = () => (
           </Magnetic>
         </div>
       </div>
-      <PracaIso className="mx-auto w-full max-w-[540px] lg:col-span-6 lg:-mr-6 lg:max-w-none" />
+      <PracaMap className="mx-auto w-full max-w-[540px] lg:col-span-6 lg:max-w-none" />
     </div>
   </section>
 );
