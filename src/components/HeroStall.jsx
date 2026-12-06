@@ -21,8 +21,11 @@ import { useFinePointer } from '@/lib/motion';
   - tocar numa coxinha: ela pula com mola e sobe um "+1";
   - tocar no copo: ele balança no banquinho;
   - tocar na grelha: sai uma baforada de vapor mais forte.
-  Coxinhas, copo e grelha são botões de verdade (foco por teclado,
-  Enter e espaço). Com "menos movimento" nada se mexe: sem inclinação,
+  Coxinhas, copo e grelha respondem ao toque e ao clique, mas não são
+  botões pra leitor de tela nem pra teclado: são brincadeira, não
+  ação. Antes eram, e o leitor anunciava seis botões iguais "Coxinha da
+  estufa" antes de chegar no conteúdo. Pra quem ouve, a ilustração é
+  uma imagem só, com a descrição no `aria-label` do SVG. Com "menos movimento" nada se mexe: sem inclinação,
   sem piscar, sem pulo.
 */
 
@@ -329,7 +332,7 @@ const Coxinha = ({ x, y, still }) => {
   const hop = () => setHops((n) => n + 1);
 
   return (
-    <g role="button" tabIndex={0} aria-label="Coxinha da estufa" className="stall-hit" {...press(hop)}>
+    <g className="stall-hit" {...press(hop)}>
       {/* área de toque maior que a coxinha */}
       <circle cx={p.x} cy={p.y - 5} r={9} fill="transparent" />
       <motion.g
@@ -410,7 +413,7 @@ const Stool = ({ x, y, children }) => {
 const CupOnStool = ({ still }) => {
   const [wobbles, setWobbles] = useState(0);
   return (
-    <g role="button" tabIndex={0} aria-label="Copo no banquinho" className="stall-hit" {...press(() => setWobbles((n) => n + 1))}>
+    <g className="stall-hit" {...press(() => setWobbles((n) => n + 1))}>
       <motion.g
         key={wobbles}
         style={{ originX: `${CUP.x}px`, originY: `${CUP.y}px` }}
@@ -486,7 +489,7 @@ const HeroStall = ({ className }) => {
           <ellipse cx={CX + 4} cy={CY + 10} rx={128} ry={42} fill={C.ground} />
           <Counter />
           {/* A grelha é um botão: solta uma baforada de vapor. */}
-          <g role="button" tabIndex={0} aria-label="Grelha dos espetinhos" className="stall-hit" {...press(puff)}>
+          <g className="stall-hit" {...press(puff)}>
             <Grill />
           </g>
           <Seating still={still} />

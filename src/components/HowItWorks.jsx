@@ -71,7 +71,7 @@ const Shot = ({ step, eager }) => (
 /*
   Desktop: um celular só, preso na tela, e os três passos passando do
   lado. O passo que está no meio da tela acende e o celular troca pra
-  tela dele. Clicar num passo rola até ele. É o mesmo conteúdo do
+  tela dele. É o mesmo conteúdo do
   celular, contado como quem mostra o app na mão, um passo de cada vez.
 */
 const StickySteps = () => {
@@ -102,19 +102,15 @@ const StickySteps = () => {
             data-index={index}
             className="flex min-h-[66vh] items-center"
           >
-            <button
-              type="button"
-              onClick={() => refs.current[index]?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })}
-              className={`group rounded text-left transition-opacity duration-500 ${active === index ? 'opacity-100' : 'opacity-30 hover:opacity-60'}`}
-            >
-              <span className="display-wide block text-[5.5rem] leading-none tracking-[-0.04em] text-ember-text">
+            <div className={`transition-opacity duration-500 ${active === index ? 'opacity-100' : 'opacity-30'}`}>
+              <span aria-hidden="true" className="display-wide block text-[5.5rem] leading-none tracking-[-0.04em] text-ember-text">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="mt-5 block font-display text-[2rem] font-bold leading-tight tracking-[-0.02em] text-ink">
+              <h3 className="mt-5 text-[2rem] font-bold leading-tight tracking-[-0.02em] text-ink">
                 {step.title}
-              </span>
-              <span className="mt-3 block max-w-[30ch] text-[19px] leading-relaxed text-ink-muted">{step.text}</span>
-            </button>
+              </h3>
+              <p className="mt-3 max-w-[30ch] text-[19px] leading-relaxed text-ink-muted">{step.text}</p>
+            </div>
           </li>
         ))}
       </ol>

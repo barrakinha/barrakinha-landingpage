@@ -72,10 +72,12 @@ const Row = ({ row, index }) => {
           className={`strike ${struck ? 'is-struck text-ink-muted/70' : 'text-ink-muted'}`}
           style={{ transitionDelay: reduceMotion ? '0ms' : `${150 + index * 60}ms` }}
         >
+          <span className="sr-only">Sem a Barrakinha: </span>
           {row.before}
         </span>
       </p>
       <p className="font-display text-[20px] font-bold leading-snug tracking-[-0.01em] text-ink md:col-span-5 md:text-[24px]">
+        <span className="sr-only">Com a Barrakinha: </span>
         {row.after}
       </p>
     </Reveal>
