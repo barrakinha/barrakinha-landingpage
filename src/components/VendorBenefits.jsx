@@ -9,9 +9,10 @@ import Reveal from '@/components/Reveal';
   noite, com o toldo pendurado no topo. O toldo é do vendedor (quem tem
   barraca tem toldo), então é aqui que ele mais aparece.
 
-  A captura é a tela real do app do vendedor, com as duas versões
-  (barraca fechada e aberta) cruzando conforme a página rola: descer
-  abre a barraca. O que fica na tela é a frase que o próprio app
+  A captura é a tela real do app do vendedor, com a barraca aberta. Já
+  cruzou fechada → aberta com a rolagem, mas presa na tela ela parava
+  no meio, com os dois textos sobrepostos; o abrir e fechar agora mora
+  no mapa do hero (VendorMap). O que fica na tela é a frase que o próprio app
   escreve — "os clientes por perto estão vendo você no mapa".
 */
 const items = [
@@ -37,27 +38,29 @@ const VendorBenefits = () => (
   <section id="pra-quem-vende" className="grain-light bg-night text-cream">
     <div className="section">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-8">
-        <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1">
+        {/* Esquerda: título, frase e a tela do app logo embaixo, presos
+            juntos enquanto a lista passa do lado. Tudo alinhado na mesma
+            margem, sem o card solto e torto no meio do vazio. */}
+        <div className="lg:sticky lg:top-28 lg:col-span-5">
           <SectionHeading
             tone="night"
             title="Sem ponto fixo, com endereço no mapa"
             description="Quando você abre a barraca, ela aparece no mapa. Não tem mensalidade nem burocracia."
           />
-          <BenefitList tone="night" items={items} className="mt-10" />
+          <Reveal y={40} amount={0.05} className="mt-10">
+            <PhoneFrame
+              src="/models/vendor-aberta.png"
+              formats={['avif', 'webp']}
+              width={1206}
+              height={944}
+              alt="Topo da tela inicial do app do vendedor da Barrakinha: a barraca está aberta e os clientes por perto estão vendo ela no mapa"
+              className="w-full max-w-[400px] border border-night-line"
+              crop="1206 / 944"
+            />
+          </Reveal>
         </div>
 
-        <Reveal y={48} amount={0.05} className="flex justify-center lg:col-span-5 lg:row-start-1 lg:justify-start">
-          <PhoneFrame
-            src="/models/vendor-aberta.png"
-            beforeSrc="/models/vendor-fechada.png"
-            formats={['avif', 'webp']}
-            width={1206}
-            height={944}
-            alt="Topo da tela inicial do app do vendedor da Barrakinha: a barraca está aberta e os clientes por perto estão vendo ela no mapa"
-            className="w-full max-w-[340px] -rotate-2 border-2 border-cream lg:sticky lg:top-28"
-            crop="1206 / 944"
-          />
-        </Reveal>
+        <BenefitList tone="night" items={items} className="lg:col-span-6 lg:col-start-7 lg:pt-2" />
       </div>
     </div>
   </section>
