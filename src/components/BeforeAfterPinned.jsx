@@ -79,14 +79,14 @@ const Slide = ({ row, index, progress }) => {
 
   return (
     <motion.li className="[grid-area:1/1]" style={{ opacity, y }} aria-hidden={undefined}>
-      <h3 className="text-[15px] font-semibold text-ink-muted">{row.topic}</h3>
-      <p className="mt-4 text-[20px] leading-snug">
+      <h3 className="text-[16px] font-semibold text-ink-muted">{row.topic}</h3>
+      <p className="mt-5 text-[21px] leading-snug">
         <motion.span className="strike text-ink-muted" style={{ backgroundSize: strike, color: beforeColor, transition: 'none' }}>
           <span className="sr-only">Sem a Barrakinha: </span>
           {row.before}
         </motion.span>
       </p>
-      <p className="mt-5 font-display text-[30px] font-bold leading-[1.15] tracking-[-0.015em] text-ink">
+      <p className="mt-6 font-display text-[34px] font-bold leading-[1.12] tracking-[-0.015em] text-ink">
         <span className="sr-only">Com a Barrakinha: </span>
         {words.map((word, i) => (
           <React.Fragment key={i}>
@@ -149,14 +149,14 @@ const BeforeAfterPinned = () => {
 
   return (
     <div ref={ref} className="relative h-[380vh]">
-      <div className="sticky top-16 flex h-[calc(100svh-4rem-72px)] flex-col justify-start gap-10 pt-6">
+      <div className="sticky top-16 flex h-[calc(100svh-4rem-72px)] flex-col pb-5 pt-6">
         <SectionHeading title="O que muda com a Barrakinha" />
-        <ol className="grid">
+        <ol className="grid flex-1 content-center">
           {rows.map((row, i) => (
             <Slide key={row.topic} row={row} index={i} progress={scrollYProgress} />
           ))}
         </ol>
-        <Dots active={active} />
+        <div className="pt-4"><Dots active={active} /></div>
       </div>
     </div>
   );
