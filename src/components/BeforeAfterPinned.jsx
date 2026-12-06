@@ -20,23 +20,23 @@ import SectionHeading from '@/components/SectionHeading';
 export const rows = [
   {
     topic: 'Achar',
-    before: 'Rodar a praça atrás de uma barraca.',
-    after: 'Abre o app e vê todas, no mapa.',
+    before: 'Você roda a praça procurando uma barraca.',
+    after: 'Você abre o app e vê todas, no mapa.',
   },
   {
     topic: 'Saber se abriu',
-    before: 'Chegar lá e dar de cara com ela fechada.',
-    after: 'Só aparece no mapa quem está aberto.',
+    before: 'Você chega lá e ela já fechou.',
+    after: 'Você só vê no mapa quem está aberto.',
   },
   {
     topic: 'Escolher',
-    before: 'Ler o cardápio na fila, na hora de pedir.',
-    after: 'Cardápio e preço na mão, antes de sair.',
+    before: 'Você lê o cardápio na fila, com gente esperando atrás.',
+    after: 'Você escolhe com calma, antes de sair de casa.',
   },
   {
     topic: 'Pedir',
-    before: 'Esperar a vez e contar o troco.',
-    after: 'Pede no app, paga no Pix e só busca.',
+    before: 'Você espera a vez e ainda conta o troco.',
+    after: 'Você pede no app, paga no Pix e só busca.',
   },
 ];
 
