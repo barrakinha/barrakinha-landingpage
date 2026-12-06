@@ -1,5 +1,4 @@
 import React from 'react';
-import { config } from '@/config';
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
@@ -8,7 +7,7 @@ import DownloadCTA from '@/components/DownloadCTA';
 import Footer from '@/components/Footer';
 import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
-import SpringPress from '@/components/fluid/SpringPress';
+import PlayButton from '@/components/PlayButton';
 import VendorMap from '@/components/VendorMap';
 import VendorSteps from '@/components/VendorSteps';
 import VendorShareLink from '@/components/VendorShareLink';
@@ -45,16 +44,7 @@ const VendorHero = () => (
       </p>
       <div className="mt-9 flex animate-enter flex-col gap-5 [animation-delay:300ms] sm:flex-row sm:items-center sm:gap-7">
         <Magnetic className="w-full sm:w-auto">
-          <SpringPress
-            as="a"
-            href={config.playStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-play-cta
-            className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
-          >
-            Baixar no Google Play
-          </SpringPress>
+          <PlayButton />
         </Magnetic>
         <a
           href="/"

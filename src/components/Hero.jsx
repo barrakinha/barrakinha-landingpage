@@ -1,11 +1,10 @@
 import React from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useFinePointer } from '@/lib/motion';
-import { config } from '@/config';
 import HeroStall from '@/components/HeroStall';
 import Magnetic from '@/components/Magnetic';
 import WordCycle from '@/components/fluid/WordCycle';
-import SpringPress from '@/components/fluid/SpringPress';
+import PlayButton from '@/components/PlayButton';
 import Scribble from '@/components/Scribble';
 
 /*
@@ -98,16 +97,7 @@ const Hero = () => {
 
           <div className="mt-9 flex animate-enter flex-col gap-5 [animation-delay:620ms] sm:flex-row sm:items-center sm:gap-7">
             <Magnetic className="w-full sm:w-auto">
-              <SpringPress
-                as="a"
-                href={config.playStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-play-cta
-                className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
-              >
-                Baixar no Google Play
-              </SpringPress>
+              <PlayButton />
             </Magnetic>
             <a
               href="/vendedores"

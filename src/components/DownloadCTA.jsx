@@ -4,9 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import WaitlistForm from '@/components/WaitlistForm';
 import RevealText from '@/components/fluid/TextReveal';
 import Reveal from '@/components/Reveal';
-import SpringPress from '@/components/fluid/SpringPress';
+import PlayButton from '@/components/PlayButton';
 import { EASE_OUT } from '@/lib/motion';
-import { config } from '@/config';
 
 /*
   O fechamento é papel, como o resto da página, e quase só o convite:
@@ -35,16 +34,7 @@ const DownloadCTA = () => {
             Um app só, pra quem compra e pra quem vende.
           </Reveal>
           <Reveal delay={0.12} className="mt-8">
-            <SpringPress
-              as="a"
-              href={config.playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-play-cta
-              className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
-            >
-              Baixar no Google Play
-            </SpringPress>
+            <PlayButton />
           </Reveal>
 
           <Reveal delay={0.15} className="mt-7">

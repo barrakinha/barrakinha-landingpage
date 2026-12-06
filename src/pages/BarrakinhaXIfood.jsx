@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { config } from '@/config';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from '@/components/ui/toaster';
@@ -10,7 +9,7 @@ import Footer from '@/components/Footer';
 import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import Reveal from '@/components/Reveal';
-import SpringPress from '@/components/fluid/SpringPress';
+import PlayButton from '@/components/PlayButton';
 import PracaMap from '@/components/praca/PracaMap';
 import MorphLogo from '@/components/fluid/MorphLogo';
 import FomeRace from '@/components/praca/FomeRace';
@@ -59,16 +58,7 @@ const Hero = () => (
         </p>
         <div className="mt-8 flex animate-enter flex-col gap-5 [animation-delay:300ms] sm:flex-row sm:items-center sm:gap-7">
           <Magnetic className="w-full sm:w-auto">
-            <SpringPress
-              as="a"
-              href={config.playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-play-cta
-              className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
-            >
-              Baixar no Google Play
-            </SpringPress>
+            <PlayButton />
           </Magnetic>
         </div>
       </div>
