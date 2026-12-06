@@ -12,6 +12,7 @@ import SpringPress from '@/components/fluid/SpringPress';
 import VendorMap from '@/components/VendorMap';
 import VendorSteps from '@/components/VendorSteps';
 import VendorShareLink from '@/components/VendorShareLink';
+import VendorFee from '@/components/VendorFee';
 
 /*
   /vendedores — a página de quem tem barraca.
@@ -28,8 +29,8 @@ import VendorShareLink from '@/components/VendorShareLink';
 
   Ao lado do título, o mapa com as ruas de verdade da Praça Cívica e a
   chave de abrir e fechar a barraca (VendorMap). Depois do hero: como
-  começa (VendorSteps), o que o app faz (VendorBenefits) e o link da
-  barraca (VendorShareLink).
+  começa (VendorSteps), o que o app faz (VendorBenefits), a taxa numa
+  calculadora (VendorFee) e o link da barraca (VendorShareLink).
 */
 const VendorHero = () => (
   <section id="top" className="grain bg-paper pt-16 text-ink">
@@ -76,6 +77,7 @@ const Vendedores = () => (
         <VendorHero />
         <VendorSteps />
         <VendorBenefits />
+        <VendorFee />
         <VendorShareLink />
         <DownloadCTA />
       </main>

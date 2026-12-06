@@ -34,7 +34,8 @@ import FomeRace from '@/components/praca/FomeRace';
   ("pode ter taxa de entrega", "depende do plano").
 
   Do nosso lado, só o que é verdade hoje: retirada na barraca, Pix no
-  app, R$1 por pedido pago descontado da barraca, sem mensalidade e
+  app, 5% por pedido pago (mínimo R$1,25, máximo R$3) descontado da
+  barraca, sem mensalidade e
   sem taxa pra quem compra.
 
   Também serve pro buscador: o título tem "Barrakinha" e "iFood", e o
@@ -154,7 +155,7 @@ const rows = [
   },
   {
     label: 'Pra quem vende',
-    us: 'R$1 fixo por pedido pago. Sem mensalidade e sem porcentagem',
+    us: '5% por pedido pago, nunca menos de R$1,25 nem mais de R$3. Sem mensalidade',
     them: 'A partir de 12% do pedido, mais taxa de pagamento online e mensalidade a partir de R$110. Mais caro no plano em que o iFood entrega*',
   },
 ];
@@ -305,10 +306,11 @@ const WhenToUse = () => (
 /*
   Seção da barraca, enxuta: o título com a promessa, uma frase e UMA
   comparação (as duas barras). Sem lista de benefícios nem cartão de
-  exemplo: o que importa é o R$1 contra o resto.
+  exemplo: o que importa é os 5% com teto de R$3 contra o resto.
 */
 const FEE_ROWS = [
-  { label: 'Por pedido', them: '12%', us: 'R$1' },
+  { label: 'Por pedido', them: '12%', us: '5%' },
+  { label: 'Teto por pedido', them: 'sem teto', us: 'R$3', small: true },
   { label: 'Mensalidade', them: 'R$110', us: 'R$0' },
   { label: 'Pagamento online', them: 'taxa extra', us: 'incluso', small: true },
 ];
@@ -353,8 +355,8 @@ const ForVendors = () => (
         <div className="lg:col-span-6">
           <SectionHeading
             tone="night"
-            title="Pra barraca: R$1 por pedido. Só isso."
-            description="Sem mensalidade, sem porcentagem e sem entregador. Você recebe o valor do cardápio, menos R$1 por pedido pago no Pix."
+            title="Pra barraca: 5% por pedido, no máximo R$3."
+            description="Sem mensalidade e sem entregador. Você recebe o valor do cardápio, menos 5% por pedido pago no Pix: nunca menos de R$1,25 nem mais de R$3."
           />
           <a
             href="/vendedores"
@@ -384,15 +386,15 @@ export const faq = [
   },
   {
     q: 'Quem compra paga alguma taxa?',
-    a: 'Não. Você paga o preço do cardápio da barraca. A tarifa de R$1 por pedido sai da parte da barraca.',
+    a: 'Não. Você paga o preço do cardápio da barraca. A tarifa por pedido sai da parte da barraca.',
   },
   {
     q: 'Quanto a barraca paga pra usar?',
-    a: 'R$1 por pedido pago no Pix, que já inclui o custo do Pix. Não tem mensalidade nem porcentagem sobre a venda.',
+    a: '5% de cada pedido pago no Pix, com mínimo de R$1,25 e máximo de R$3 por pedido, e isso já inclui o custo do Pix. Não tem mensalidade.',
   },
   {
     q: 'A Barrakinha é mais barata que o iFood pra quem vende?',
-    a: 'É. A Barrakinha cobra R$1 fixo por pedido pago. O iFood cobra do restaurante a partir de 12% do pedido, mais a taxa de pagamento online e uma mensalidade a partir de R$110, segundo a Saipos. Num pedido de R$25, são R$3,00 ou mais só de comissão, contra R$1,00. Os valores do iFood mudam por plano, cidade e contrato.',
+    a: 'É. A Barrakinha cobra 5% por pedido pago, com mínimo de R$1,25 e máximo de R$3, e sem mensalidade. O iFood cobra do restaurante a partir de 12% do pedido, mais a taxa de pagamento online e uma mensalidade a partir de R$110, segundo a Saipos. Num pedido de R$25, são R$3,00 ou mais só de comissão no iFood, contra R$1,25 na Barrakinha. Os valores do iFood mudam por plano, cidade e contrato.',
   },
   {
     q: 'É Barrakinha com K mesmo?',

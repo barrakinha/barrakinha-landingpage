@@ -404,3 +404,41 @@
 @media (prefers-reduced-motion: reduce) {
   .strike { transition: none; }
 }
+
+/* Régua do valor do pedido (VendorFee): trilho de filete, parte cheia
+   em laranja até o polegar, polegar redondo em tinta. */
+.fee-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.fee-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, rgb(var(--ember)) var(--fill), rgb(var(--line-strong)) var(--fill));
+}
+.fee-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, rgb(var(--ember)) var(--fill), rgb(var(--line-strong)) var(--fill));
+}
+.fee-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -9px;
+  height: 24px;
+  width: 24px;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  border: 3px solid rgb(var(--paper));
+  transition: transform 150ms ease;
+}
+.fee-range::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: rgb(var(--ink));
+  border: 3px solid rgb(var(--paper));
+}
+.fee-range:active::-webkit-slider-thumb { transform: scale(1.15); }
