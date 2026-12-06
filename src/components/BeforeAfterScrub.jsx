@@ -84,10 +84,7 @@ const Row = ({ row, index }) => {
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.9, delay: index * 0.06, ease: EASE_OUT }}
       />
-      <h3 className="font-display text-[15px] font-bold text-ink-muted md:col-span-3 md:text-[17px]">
-        {row.topic}
-      </h3>
-      <p className="text-[17px] leading-snug md:col-span-4 md:text-[18px]">
+      <p className="text-[17px] leading-snug md:col-span-5 md:text-[19px]">
         <motion.span
           className="strike text-ink-muted"
           style={live ? { backgroundSize: strike, color: beforeColor, transition: 'none' } : { backgroundSize: '100% 3px', color: 'rgb(var(--ink-muted) / 0.6)' }}
@@ -96,7 +93,7 @@ const Row = ({ row, index }) => {
           {row.before}
         </motion.span>
       </p>
-      <p className="font-display text-[22px] font-bold leading-snug tracking-[-0.01em] text-ink md:col-span-5 md:text-[24px]">
+      <p className="font-display text-[22px] font-bold leading-snug tracking-[-0.01em] text-ink md:col-span-7 md:text-[26px]">
         <span className="sr-only">Com a Barrakinha: </span>
         {live
           ? words.map((word, i) => (
@@ -115,9 +112,8 @@ const BeforeAfterScrub = () => (
   <div>
     {/* Cabeçalho das colunas. */}
     <div aria-hidden="true" className="mt-12 grid grid-cols-12 gap-6 pb-3 text-[15px] font-semibold">
-      <span className="col-span-3" />
-      <span className="col-span-4 text-ink-muted">Sem a Barrakinha</span>
-      <span className="col-span-5 text-ember-text">Com a Barrakinha</span>
+      <span className="col-span-5 text-ink-muted">Sem a Barrakinha</span>
+      <span className="col-span-7 text-ember-text">Com a Barrakinha</span>
     </div>
     <ul className="border-b border-line-strong">
       {rows.map((row, index) => (

@@ -79,8 +79,7 @@ const Slide = ({ row, index, progress }) => {
 
   return (
     <motion.li className="[grid-area:1/1]" style={{ opacity, y }} aria-hidden={undefined}>
-      <h3 className="text-[16px] font-semibold text-ink-muted">{row.topic}</h3>
-      <p className="mt-5 text-[21px] leading-snug">
+      <p className="text-[21px] leading-snug">
         <motion.span className="strike text-ink-muted" style={{ backgroundSize: strike, color: beforeColor, transition: 'none' }}>
           <span className="sr-only">Sem a Barrakinha: </span>
           {row.before}
@@ -115,8 +114,7 @@ const StaticList = () => (
   <ul className="mt-8 border-b border-line-strong">
     {rows.map((row) => (
       <li key={row.topic} className="border-t border-line-strong py-6">
-        <h3 className="text-[15px] font-semibold text-ink-muted">{row.topic}</h3>
-        <p className="mt-3 text-[18px] leading-snug">
+        <p className="text-[18px] leading-snug">
           <span className="strike is-struck text-ink-muted">
             <span className="sr-only">Sem a Barrakinha: </span>
             {row.before}
