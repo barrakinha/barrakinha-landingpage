@@ -16,7 +16,7 @@ import { config } from '@/config';
   pinos de quem se inscreve).
 */
 const DownloadCTA = () => (
-  <section id="baixar" className="scroll-mt-16 bg-ember text-night">
+  <section id="baixar" className="grain scroll-mt-16 bg-ember text-night">
     <div className="section">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-8">
         <div className="lg:col-span-7">

@@ -1,22 +1,21 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 import SectionHeading from '@/components/SectionHeading';
-import { EASE_OUT } from '@/lib/motion';
 import Reveal from '@/components/Reveal';
 
 /*
-  "O que muda com a Barrakinha" — dois cartões lado a lado, lidos de
-  uma vez, sem chave pra ligar nem cena pra decifrar.
+  "O que muda com a Barrakinha" — o jeito de hoje riscado, e o jeito
+  novo do lado.
 
-  À esquerda, o jeito de hoje: papel apagado, texto em cinza e um X em
-  cada linha. À direita, com o app: noite, texto creme e o visto no
-  laranja da marca. As quatro linhas são os mesmos quatro assuntos nos
-  dois lados, na mesma ordem e na mesma altura, então o olho compara
-  linha com linha.
+  Antes eram dois cartões com X e visto, o desenho de tabela
+  comparativa que toda página tem. Agora é uma lista só, linha por
+  linha: o assunto, o jeito de hoje (que leva um risco laranja quando a
+  linha chega na tela, como quem corrige à mão uma lista de papel) e o
+  jeito com o app, em negrito.
 
-  No celular os cartões empilham, antes em cima e depois embaixo. Os
-  cartões sobem quando chegam na tela; com menos movimento, já nascem
-  no lugar (e o pré-render reabre a opacidade).
+  No celular a linha empilha: assunto, riscado, novo. Com menos
+  movimento o risco já nasce feito. O HTML pré-renderizado sai sem
+  risco e com o texto inteiro legível.
 */
 const rows = [
   {
@@ -41,86 +40,55 @@ const rows = [
   },
 ];
 
-const Mark = ({ positive }) => (
-  <span
-    aria-hidden="true"
-    className={
-      positive
-        ? 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ember'
-        : 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-line-strong'
-    }
-  >
-    <svg viewBox="0 0 12 12" className="h-3 w-3">
-      {positive ? (
-        <path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#1D1611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      ) : (
-        <path d="M3 3 L9 9 M9 3 L3 9" fill="none" stroke="#A8A096" strokeWidth="2" strokeLinecap="round" />
-      )}
-    </svg>
-  </span>
-);
-
-const Card = ({ positive, title, delay }) => {
+const Row = ({ row, index }) => {
+  const ref = useRef(null);
   const reduceMotion = useReducedMotion();
-  const enter = reduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 24 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.3 },
-        transition: { duration: 0.6, delay, ease: EASE_OUT },
-      };
+  const seen = useInView(ref, { once: true, amount: 1, margin: '0px 0px -15% 0px' });
+  const struck = seen || reduceMotion;
 
   return (
-    <motion.div
-      {...enter}
-      className={
-        positive
-          ? 'rounded bg-night p-6 text-cream sm:p-8'
-          : 'rounded border border-line-strong bg-paper-raised p-6 text-ink sm:p-8'
-      }
+    <Reveal
+      as="li"
+      y={16}
+      delay={index * 0.05}
+      className="grid grid-cols-1 gap-2 border-t border-line-strong py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
     >
-      <p className={positive ? 'text-[15px] font-semibold text-ember' : 'text-[15px] font-semibold text-ink-muted'}>
-        {positive ? 'Com a Barrakinha' : 'Sem a Barrakinha'}
+      <h3 className="font-display text-[15px] font-bold text-ink-muted md:col-span-3 md:text-[17px]">
+        {row.topic}
+      </h3>
+      <p className="text-[17px] leading-snug md:col-span-4 md:text-[18px]">
+        <span
+          ref={ref}
+          className={`strike ${struck ? 'is-struck text-ink-muted/70' : 'text-ink-muted'}`}
+          style={{ transitionDelay: reduceMotion ? '0ms' : `${150 + index * 60}ms` }}
+        >
+          {row.before}
+        </span>
       </p>
-      <p className="display-wide mt-2 text-[1.6rem] leading-[1.05] tracking-[-0.02em] sm:text-[1.9rem]">
-        {title}
+      <p className="font-display text-[20px] font-bold leading-snug tracking-[-0.01em] text-ink md:col-span-5 md:text-[24px]">
+        {row.after}
       </p>
-
-      <ul className="mt-6">
-        {rows.map((row, index) => (
-          <Reveal
-            as="li"
-            key={row.topic}
-            y={16}
-            delay={0.1 + index * 0.06}
-            className={`flex gap-4 border-t py-5 last:pb-0 ${positive ? 'border-night-line' : 'border-line-strong'}`}
-          >
-            <Mark positive={positive} />
-            <div className="min-w-0">
-              <h3 className={`text-[13px] font-semibold uppercase tracking-[0.06em] ${positive ? 'text-night-muted' : 'text-ink-muted'}`}>
-                {row.topic}
-              </h3>
-              <p className={`mt-1 text-[17px] leading-snug ${positive ? 'font-semibold text-cream' : 'text-ink-muted'}`}>
-                {positive ? row.after : row.before}
-              </p>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
-    </motion.div>
+    </Reveal>
   );
 };
 
 const BeforeAfter = () => (
-  <section id="antes-depois" className="section bg-paper">
+  <section id="antes-depois" className="section grain bg-paper">
     <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
       <SectionHeading title="O que muda com a Barrakinha" />
 
-      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-        <Card positive={false} title="Sair na sorte." delay={0} />
-        <Card positive title="Sair sabendo." delay={0.12} />
+      {/* Cabeçalho das colunas, só onde há colunas. */}
+      <div aria-hidden="true" className="mt-12 hidden grid-cols-12 gap-6 pb-3 text-[15px] font-semibold md:grid">
+        <span className="col-span-3" />
+        <span className="col-span-4 text-ink-muted">Sem a Barrakinha</span>
+        <span className="col-span-5 text-ember-text">Com a Barrakinha</span>
       </div>
+
+      <ul className="mt-8 border-b border-line-strong md:mt-0">
+        {rows.map((row, index) => (
+          <Row key={row.topic} row={row} index={index} />
+        ))}
+      </ul>
     </div>
   </section>
 );

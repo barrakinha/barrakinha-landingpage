@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import SectionHeading from '@/components/SectionHeading';
 import { EASE_OUT } from '@/lib/motion';
@@ -52,6 +52,108 @@ const card = {
   shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
 };
 
+const Shot = ({ step, eager }) => (
+  <picture className="block h-full w-full">
+    <source type="image/avif" srcSet={`${step.img}.avif`} />
+    <source type="image/webp" srcSet={`${step.img}.webp`} />
+    <img
+      src={`${step.img}.png`}
+      alt={step.alt}
+      width={step.size[0]}
+      height={step.size[1]}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      className="block h-full w-full object-cover object-top"
+    />
+  </picture>
+);
+
+/*
+  Desktop: um celular só, preso na tela, e os três passos passando do
+  lado. O passo que está no meio da tela acende e o celular troca pra
+  tela dele. Clicar num passo rola até ele. É o mesmo conteúdo do
+  celular, contado como quem mostra o app na mão, um passo de cada vez.
+*/
+const StickySteps = () => {
+  const [active, setActive] = useState(0);
+  const refs = useRef([]);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(Number(entry.target.dataset.index));
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    refs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="mt-6 hidden grid-cols-12 gap-8 lg:grid">
+      <ol className="col-span-6">
+        {steps.map((step, index) => (
+          <li
+            key={step.title}
+            ref={(el) => { refs.current[index] = el; }}
+            data-index={index}
+            className="flex min-h-[66vh] items-center"
+          >
+            <button
+              type="button"
+              onClick={() => refs.current[index]?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })}
+              className={`group rounded text-left transition-opacity duration-500 ${active === index ? 'opacity-100' : 'opacity-30 hover:opacity-60'}`}
+            >
+              <span className="display-wide block text-[5.5rem] leading-none tracking-[-0.04em] text-ember-text">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="mt-5 block font-display text-[2rem] font-bold leading-tight tracking-[-0.02em] text-ink">
+                {step.title}
+              </span>
+              <span className="mt-3 block max-w-[30ch] text-[19px] leading-relaxed text-ink-muted">{step.text}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div className="col-span-6">
+        <div className="sticky top-[calc(50vh-300px)] mx-auto h-[600px] w-[338px] rounded-[38px] bg-ink p-[7px]">
+          <div className="relative h-full w-full overflow-hidden rounded-[31px] bg-paper">
+            {steps.map((step, index) => (
+              <motion.div
+                key={step.img}
+                aria-hidden={active !== index || undefined}
+                className="absolute inset-0"
+                initial={false}
+                animate={{
+                  opacity: active === index ? 1 : 0,
+                  y: reduceMotion || active === index ? 0 : index > active ? 40 : -40,
+                  scale: reduceMotion || active === index ? 1 : 0.96,
+                }}
+                transition={{ duration: 0.5, ease: EASE_OUT }}
+              >
+                <Shot step={step} eager={index === 0} />
+              </motion.div>
+            ))}
+          </div>
+          {/* Três tracinhos embaixo do celular: em que passo a pessoa está. */}
+          <div aria-hidden="true" className="absolute -bottom-8 left-1/2 flex -translate-x-1/2 gap-2">
+            {steps.map((step, index) => (
+              <span
+                key={step.img}
+                className={`block h-1.5 rounded-full transition-all duration-500 ${active === index ? 'w-8 bg-ember' : 'w-1.5 bg-line-strong'}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const HowItWorks = () => {
   const reduceMotion = useReducedMotion();
   // No celular os passos empilham: cada um entra quando ele chega na
@@ -62,7 +164,7 @@ const HowItWorks = () => {
     : {};
 
   return (
-    <section id="pra-quem-compra" className="section bg-paper text-ink">
+    <section id="pra-quem-compra" className="section grain bg-paper text-ink lg:pb-24">
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
         <SectionHeading title="Do mapa à barraca em três passos" />
 
@@ -71,7 +173,7 @@ const HowItWorks = () => {
           initial={reduceMotion ? false : 'hidden'}
           whileInView="shown"
           viewport={{ once: true, amount: 0.25 }}
-          className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6 lg:gap-8"
+          className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6 lg:hidden"
         >
           {steps.map((step, index) => (
             <motion.li key={step.title} variants={card} {...own} className="flex flex-col">
@@ -104,6 +206,8 @@ const HowItWorks = () => {
             </motion.li>
           ))}
         </motion.ol>
+
+        <StickySteps />
       </div>
     </section>
   );

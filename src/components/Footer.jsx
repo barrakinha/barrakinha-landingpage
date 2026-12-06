@@ -66,7 +66,7 @@ const Footer = ({ modelCredit = false }) => {
     '-my-1 block rounded py-1 text-left text-[15px] text-night-muted transition-colors duration-150 hover:text-cream active:text-cream';
 
   return (
-    <footer className="bg-night text-cream">
+    <footer className="grain-light bg-night text-cream">
       {/* `pb-28` no celular reserva a faixa que a barra de ação fixa
           ocupa (ver MobileCTABar) — sem essa reserva ela cobriria os
           últimos links do rodapé. */}

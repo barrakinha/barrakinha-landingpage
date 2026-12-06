@@ -4,6 +4,7 @@ import HeroStall from '@/components/HeroStall';
 import Magnetic from '@/components/Magnetic';
 import WordCycle from '@/components/fluid/WordCycle';
 import SpringPress from '@/components/fluid/SpringPress';
+import Scribble from '@/components/Scribble';
 
 /*
   O hero: título de um lado, a barraquinha do app do outro.
@@ -35,7 +36,7 @@ const Hero = () => {
   const words = TITLE.split(' ');
 
   return (
-    <section id="top" className="relative bg-paper pt-16 text-ink">
+    <section id="top" className="grain relative bg-paper pt-16 text-ink">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 pb-14 pt-10 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:pb-20 lg:pt-16">
         <div className="lg:col-span-6">
           <h1 className="display-wide max-w-[13ch] text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-balance sm:text-[4rem] lg:text-[4.6rem]">
@@ -47,8 +48,15 @@ const Hero = () => {
                     style={{ animationDelay: `${60 + index * 55}ms` }}
                   >
                     {index === words.length - 1 ? (
-                      <span className="text-ember-text">
+                      <span className="relative inline-block text-ember-text">
                         <WordCycle words={CYCLE} every={2.4} delay={1.2} />
+                        {/* Sublinhado à mão por baixo da palavra que troca. */}
+                        <Scribble
+                          onMount
+                          delay={0.9}
+                          width={5}
+                          className="pointer-events-none absolute -bottom-[0.02em] left-0 h-[0.2em] w-[74%] text-ember"
+                        />
                       </span>
                     ) : (
                       word

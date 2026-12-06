@@ -18,8 +18,8 @@ import Reveal from '@/components/Reveal';
   larga, logo abaixo do toldo do hero. É o que diz, antes de qualquer
   explicação, de que tipo de comida a página está falando.
 
-  Duas linhas em sentidos opostos — a de cima cheia, a de baixo só no
-  contorno — e as duas respondem à rolagem: rolar rápido acelera o
+  Duas faixas cruzadas em sentidos opostos — a de cima em noite, a de
+  baixo no laranja, sem letra vazada — e as duas respondem à rolagem: rolar rápido acelera o
   letreiro e o inclina na direção do movimento; rolar pra cima inverte
   o sentido. Parado, volta pro passo de letreiro.
 
@@ -124,13 +124,12 @@ const FoodIcon = ({ food }) => {
   );
 };
 
-const Row = ({ hidden, outline }) => (
+const Row = ({ hidden, ember }) => (
   <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
     {foods.map((food) => (
       <li key={food} className="flex items-center">
         <span
-          className="display-wide whitespace-nowrap px-4 text-[1.6rem] leading-[1.1] tracking-[-0.02em] transition-colors duration-200 hover:text-ember sm:px-6 sm:text-[2.1rem] lg:text-[2.75rem]"
-          style={outline ? { color: 'transparent', WebkitTextStroke: '1px #FBF7F2' } : undefined}
+          className={`display-wide whitespace-nowrap px-4 text-[1.6rem] leading-[1.1] tracking-[-0.02em] transition-colors duration-200 sm:px-6 sm:text-[2.1rem] lg:text-[2.75rem] ${ember ? 'hover:text-cream' : 'hover:text-ember'}`}
         >
           {food}
         </span>
@@ -140,7 +139,7 @@ const Row = ({ hidden, outline }) => (
   </ul>
 );
 
-const Track = ({ direction, outline, speedFactor, skew, running }) => {
+const Track = ({ direction, ember, speedFactor, skew, running }) => {
   const x = useMotionValue(0);
   const position = useTransform(x, (value) => `${wrap(-50, 0, value)}%`);
 
@@ -154,8 +153,8 @@ const Track = ({ direction, outline, speedFactor, skew, running }) => {
 
   return (
     <motion.div className="flex w-max" style={{ x: position, skewX: skew }}>
-      <Row hidden={outline} outline={outline} />
-      <Row hidden outline={outline} />
+      <Row hidden={ember} ember={ember} />
+      <Row hidden ember={ember} />
     </motion.div>
   );
 };
@@ -179,10 +178,16 @@ const FoodMarquee = () => {
       aria-label="Comidas de rua"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
-      className="flex flex-col gap-1 overflow-hidden bg-night py-6 text-cream sm:gap-2 sm:py-8"
+      className="grain relative overflow-hidden bg-paper py-8 sm:py-12 lg:py-14"
     >
-      <Reveal x={-48} y={0}><Track direction={1} speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
-      <Reveal x={48} y={0} delay={0.08}><Track direction={-1} outline speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
+      {/* Duas faixas tortas, como faixa de pano esticada na rua: a de
+          cima em noite, a de baixo no laranja, cada uma num ângulo. */}
+      <div className="relative z-10 -mx-[5%] -rotate-[1.6deg] bg-night py-3 text-cream grain-light sm:py-4">
+        <Reveal x={-48} y={0}><Track direction={1} speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
+      </div>
+      <div className="relative -mx-[5%] mt-2 rotate-[1.2deg] bg-ember py-3 text-night grain sm:py-4 lg:mt-3">
+        <Reveal x={48} y={0} delay={0.08}><Track direction={-1} ember speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
+      </div>
     </section>
   );
 };
