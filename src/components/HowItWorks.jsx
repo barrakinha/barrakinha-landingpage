@@ -197,7 +197,7 @@ const PinnedSteps = () => {
 
 const HowItWorks = () => {
   return (
-    <section id="pra-quem-compra" className="section grain bg-paper text-ink lg:!pt-12 lg:pb-24">
+    <section id="pra-quem-compra" className="section grain bg-paper text-ink max-lg:bg-paper-raised lg:!pt-12 lg:pb-24">
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
         <SectionHeading title="Do mapa à barraca em três passos" />
 

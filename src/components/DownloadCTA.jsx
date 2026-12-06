@@ -24,8 +24,8 @@ const DownloadCTA = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink">
-      <div className="section">
+    <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink max-lg:bg-paper-raised">
+      <div className="section max-lg:flex max-lg:min-h-[calc(100svh-4rem)] max-lg:items-center">
         <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
           <RevealText
             text="Já dá pra baixar."
