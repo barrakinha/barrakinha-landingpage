@@ -47,7 +47,7 @@ const rows = [
 /* Uma palavra do jeito novo: sai do quase apagado pro inteiro quando
    a rolagem passa pela vez dela. */
 const Word = ({ progress, range, children }) => {
-  const opacity = useTransform(progress, range, [0.12, 1]);
+  const opacity = useTransform(progress, range, [0.32, 1]);
   const y = useTransform(progress, range, [6, 0]);
   return (
     <motion.span className="inline-block" style={{ opacity, y }}>
@@ -62,7 +62,7 @@ const Row = ({ row, index }) => {
   const [live, setLive] = useState(false);
   useEffect(() => setLive(!reduceMotion), [reduceMotion]);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'start 30%'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 62%'] });
   /* Primeira metade: o risco. Segunda: o texto novo. */
   const strike = useTransform(scrollYProgress, [0, 0.45], ['0% 3px', '100% 3px']);
   /* Só o texto esmaece; o risco laranja continua cheio. */

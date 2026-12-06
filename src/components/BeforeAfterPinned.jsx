@@ -43,7 +43,7 @@ export const rows = [
 const N = rows.length;
 
 const Word = ({ progress, range, children }) => {
-  const opacity = useTransform(progress, range, [0.12, 1]);
+  const opacity = useTransform(progress, range, [0.22, 1]);
   const y = useTransform(progress, range, [6, 0]);
   return (
     <motion.span className="inline-block" style={{ opacity, y }}>
