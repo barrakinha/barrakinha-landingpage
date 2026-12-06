@@ -62,7 +62,7 @@ const Row = ({ row, index }) => {
   const [live, setLive] = useState(false);
   useEffect(() => setLive(!reduceMotion), [reduceMotion]);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 62%'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 100%', 'start 76%'] });
   /* Primeira metade: o risco. Segunda: o texto novo. */
   const strike = useTransform(scrollYProgress, [0, 0.45], ['0% 3px', '100% 3px']);
   /* Só o texto esmaece; o risco laranja continua cheio. */
