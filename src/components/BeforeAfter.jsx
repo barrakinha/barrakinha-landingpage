@@ -1,8 +1,7 @@
-import React, { useRef } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { EASE_OUT } from '@/lib/motion';
 import SectionHeading from '@/components/SectionHeading';
-import Reveal from '@/components/Reveal';
 
 /*
   "O que muda com a Barrakinha" — o jeito de hoje riscado, e o jeito
@@ -14,9 +13,14 @@ import Reveal from '@/components/Reveal';
   linha chega na tela, como quem corrige à mão uma lista de papel) e o
   jeito com o app, em negrito.
 
-  No celular a linha empilha: assunto, riscado, novo. Com menos
-  movimento o risco já nasce feito. O HTML pré-renderizado sai sem
-  risco e com o texto inteiro legível.
+  A linha anda com a rolagem, não com o relógio: conforme ela sobe na
+  tela, o risco corre pelo jeito de hoje junto com o dedo, e logo
+  depois o jeito novo acende palavra por palavra. Voltar a rolagem
+  desfaz. No celular, onde a lista é longa e empilhada, é isso que faz
+  cada linha ser lida em vez de passada.
+
+  Com menos movimento, e no HTML pré-renderizado, tudo já nasce no
+  estado final: riscado e com o texto novo inteiro.
 */
 const rows = [
   {
@@ -41,19 +45,37 @@ const rows = [
   },
 ];
 
+/* Uma palavra do jeito novo: sai do quase apagado pro inteiro quando
+   a rolagem passa pela vez dela. */
+const Word = ({ progress, range, children }) => {
+  const opacity = useTransform(progress, range, [0.12, 1]);
+  const y = useTransform(progress, range, [6, 0]);
+  return (
+    <motion.span className="inline-block" style={{ opacity, y }}>
+      {children}
+    </motion.span>
+  );
+};
+
 const Row = ({ row, index }) => {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
-  const seen = useInView(ref, { once: true, amount: 1, margin: '0px 0px -15% 0px' });
-  const struck = seen || reduceMotion;
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(!reduceMotion), [reduceMotion]);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'start 30%'] });
+  /* Primeira metade: o risco. Segunda: o texto novo. */
+  const strike = useTransform(scrollYProgress, [0, 0.45], ['0% 3px', '100% 3px']);
+  /* Só o texto esmaece; o risco laranja continua cheio. */
+  const beforeColor = useTransform(scrollYProgress, (v) => {
+    const t = Math.min(1, Math.max(0, (v - 0.1) / 0.35));
+    return `rgb(var(--ink-muted) / ${1 - 0.4 * t})`;
+  });
+  const words = row.after.split(' ');
+  const span = 0.5 / words.length;
 
   return (
-    <Reveal
-      as="li"
-      y={16}
-      delay={index * 0.05}
-      className="relative grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
-    >
+    <li ref={ref} className="relative grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8">
       {/* O filete de cima se desenha da esquerda quando a linha chega. */}
       <motion.span
         aria-hidden="true"
@@ -67,20 +89,26 @@ const Row = ({ row, index }) => {
         {row.topic}
       </h3>
       <p className="text-[17px] leading-snug md:col-span-4 md:text-[18px]">
-        <span
-          ref={ref}
-          className={`strike ${struck ? 'is-struck text-ink-muted/70' : 'text-ink-muted'}`}
-          style={{ transitionDelay: reduceMotion ? '0ms' : `${150 + index * 60}ms` }}
+        <motion.span
+          className="strike text-ink-muted"
+          style={live ? { backgroundSize: strike, color: beforeColor, transition: 'none' } : { backgroundSize: '100% 3px', color: 'rgb(var(--ink-muted) / 0.6)' }}
         >
           <span className="sr-only">Sem a Barrakinha: </span>
           {row.before}
-        </span>
+        </motion.span>
       </p>
-      <p className="font-display text-[20px] font-bold leading-snug tracking-[-0.01em] text-ink md:col-span-5 md:text-[24px]">
+      <p className="font-display text-[22px] font-bold leading-snug tracking-[-0.01em] text-ink md:col-span-5 md:text-[24px]">
         <span className="sr-only">Com a Barrakinha: </span>
-        {row.after}
+        {live
+          ? words.map((word, i) => (
+              <React.Fragment key={i}>
+                <Word progress={scrollYProgress} range={[0.45 + i * span, 0.45 + (i + 1.6) * span]}>{word}</Word>
+                {i < words.length - 1 ? ' ' : null}
+              </React.Fragment>
+            ))
+          : row.after}
       </p>
-    </Reveal>
+    </li>
   );
 };
 
