@@ -11,23 +11,21 @@ import {
   useVelocity,
 } from 'framer-motion';
 import { FOOD_ICONS, HOT } from '@/components/FoodIcons';
-import Reveal from '@/components/Reveal';
 
 /*
-  A faixa do cardápio da rua: o nome das comidas passando em letra
-  larga, logo abaixo do toldo do hero. É o que diz, antes de qualquer
-  explicação, de que tipo de comida a página está falando.
+  A faixa das comidas: uma linha reta e discreta entre o hero e os
+  passos, com o nome das comidas de rua e o desenho de cada uma. É o
+  que diz, antes de qualquer explicação, de que comida a página fala.
 
-  Duas faixas cruzadas em sentidos opostos — a de cima em noite, a de
-  baixo no laranja, sem letra vazada — e as duas respondem à rolagem: rolar rápido acelera o
-  letreiro e o inclina na direção do movimento; rolar pra cima inverte
-  o sentido. Parado, volta pro passo de letreiro.
+  Já foi letra larga gigante em duas faixas (uma vazada, depois duas
+  tortas); ficou pesado. Agora é texto do tamanho de subtítulo, em
+  tinta, entre dois filetes.
 
-  O deslocamento é calculado por quadro (`useAnimationFrame`) porque
-  depende da velocidade da rolagem, que CSS não enxerga. Só roda
-  enquanto a faixa está na tela, para no hover (dá pra ler) e fica
-  parada com `prefers-reduced-motion`. O texto aparece uma vez pra
-  quem ouve a página; as cópias que fecham o laço são `aria-hidden`.
+  Anda devagar sozinha e acelera um pouco com a rolagem (rolar pra
+  cima inverte o sentido). Só roda enquanto está na tela, para no
+  hover (dá pra ler e brincar com as comidas) e fica parada com
+  `prefers-reduced-motion`. O texto aparece uma vez pra quem ouve a
+  página; a cópia que fecha o laço é `aria-hidden`.
 */
 const foods = [
   'Pastel',
@@ -68,7 +66,7 @@ const FoodIcon = ({ food }) => {
       aria-hidden="true"
       onPointerEnter={hop}
       onClick={hop}
-      className="relative mx-1 block h-8 w-8 shrink-0 cursor-pointer sm:h-10 sm:w-10 lg:h-12 lg:w-12"
+      className="relative mx-1 block h-7 w-7 shrink-0 cursor-pointer sm:h-8 sm:w-8"
     >
       <motion.span
         key={hops}
@@ -124,12 +122,12 @@ const FoodIcon = ({ food }) => {
   );
 };
 
-const Row = ({ hidden, ember }) => (
+const Row = ({ hidden }) => (
   <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
     {foods.map((food) => (
       <li key={food} className="flex items-center">
         <span
-          className={`display-wide whitespace-nowrap px-4 text-[1.6rem] leading-[1.1] tracking-[-0.02em] transition-colors duration-200 sm:px-6 sm:text-[2.1rem] lg:text-[2.75rem] ${ember ? 'hover:text-cream' : 'hover:text-ember'}`}
+          className="whitespace-nowrap px-4 font-display text-[19px] font-bold leading-none tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-ember-text sm:px-5 sm:text-[22px] lg:px-6 lg:text-[24px]"
         >
           {food}
         </span>
@@ -139,7 +137,7 @@ const Row = ({ hidden, ember }) => (
   </ul>
 );
 
-const Track = ({ direction, ember, speedFactor, skew, running }) => {
+const Track = ({ direction, speedFactor, skew, running }) => {
   const x = useMotionValue(0);
   const position = useTransform(x, (value) => `${wrap(-50, 0, value)}%`);
 
@@ -153,8 +151,8 @@ const Track = ({ direction, ember, speedFactor, skew, running }) => {
 
   return (
     <motion.div className="flex w-max" style={{ x: position, skewX: skew }}>
-      <Row hidden={ember} ember={ember} />
-      <Row hidden ember={ember} />
+      <Row />
+      <Row hidden />
     </motion.div>
   );
 };
@@ -169,13 +167,7 @@ const FoodMarquee = () => {
 
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const speedFactor = useTransform(velocity, [-2000, 0, 2000], [-6, 0, 6], { clamp: false });
-  const skew = useTransform(velocity, [-2500, 2500], [6, -6]);
-  /* As faixas "assentam" enquanto passam pela tela: entram mais tortas
-     e vão endireitando, como pano que estica. */
-  const { scrollYProgress: pass } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const tiltTop = useTransform(pass, [0, 1], [-3.2, -0.8]);
-  const tiltBottom = useTransform(pass, [0, 1], [2.6, 0.6]);
+  const speedFactor = useTransform(velocity, [-2000, 0, 2000], [-3, 0, 3], { clamp: false });
 
   return (
     <section
@@ -183,16 +175,14 @@ const FoodMarquee = () => {
       aria-label="Comidas de rua"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
-      className="grain relative overflow-hidden bg-paper py-8 sm:py-12 lg:py-14"
+      className="grain bg-paper"
     >
-      {/* Duas faixas tortas, como faixa de pano esticada na rua: a de
-          cima em noite, a de baixo no laranja, cada uma num ângulo. */}
-      <motion.div style={{ rotate: reduceMotion ? -1.6 : tiltTop }} className="relative z-10 -mx-[5%] bg-night py-3 text-cream grain-light sm:py-4">
-        <Reveal x={-48} y={0}><Track direction={1} speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
-      </motion.div>
-      <motion.div style={{ rotate: reduceMotion ? 1.2 : tiltBottom }} className="relative -mx-[5%] mt-2 bg-ember py-3 text-night grain sm:py-4 lg:mt-3">
-        <Reveal x={48} y={0} delay={0.08}><Track direction={-1} ember speedFactor={speedFactor} skew={reduceMotion ? 0 : skew} running={running} /></Reveal>
-      </motion.div>
+      {/* Uma linha só, reta, entre dois filetes — como a régua de
+          cardápio pintada na frente da barraca. As pontas somem num
+          esmaecido pra faixa não parecer cortada. */}
+      <div className="border-y border-line-strong py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] sm:py-6">
+        <Track direction={1} speedFactor={speedFactor} skew={0} running={running} />
+      </div>
     </section>
   );
 };
