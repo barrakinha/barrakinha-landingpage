@@ -1,34 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import WaitlistForm from '@/components/WaitlistForm';
 import RevealText from '@/components/fluid/TextReveal';
 import Reveal from '@/components/Reveal';
 import SpringPress from '@/components/fluid/SpringPress';
+import { EASE_OUT } from '@/lib/motion';
 import { config } from '@/config';
 
 /*
-  O fechamento é papel, como o resto da página: título em tinta, sem
-  sombra nem contorno, o botão do Google Play em laranja (o único
-  laranja da tela) e, separado por um filete, o aviso pra quem tem
-  iPhone, bem mais quieto. Antes era um bloco laranja inteiro com o
-  título em branco e sombra de letreiro, barulhento no celular.
+  O fechamento é papel, como o resto da página, e quase só o convite:
+  título, uma linha e o botão do Google Play (o único laranja da tela).
 
-  O app já está no Google Play, então o convite principal é baixar. O
-  campo de e-mail ficou só pra quem tem iPhone: ainda não há versão na
-  App Store, e a gente avisa quando houver (ver PinBurst pra rajada de
-  pinos de quem se inscreve).
+  O aviso pra quem tem iPhone não ocupa a tela: é um link discreto
+  embaixo do botão, e o campo de e-mail só abre quando a pessoa toca
+  (ver PinBurst pra rajada de pinos de quem se inscreve). O app ainda
+  não existe na App Store, então isso é secundário. Antes o campo, o
+  rótulo e o texto de apoio apareciam todos de uma vez e a tela ficava
+  carregada.
 */
-const DownloadCTA = () => (
-  <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink">
-    <div className="section">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-8">
-        <div className="lg:col-span-7">
+const DownloadCTA = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink">
+      <div className="section">
+        <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
           <RevealText
             text="Já dá pra baixar."
             className="display-wide max-w-[13ch] text-ink text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-balance sm:text-[4rem] lg:text-[5rem]"
           />
           <Reveal as="p" delay={0.1} className="mt-6 max-w-[40ch] text-[18px] leading-relaxed text-ink-muted text-pretty">
-            A Barrakinha está no Google Play. É um app só, pra quem compra e
-            pra quem vende.
+            Um app só, pra quem compra e pra quem vende.
           </Reveal>
           <Reveal delay={0.12} className="mt-8">
             <SpringPress
@@ -41,26 +43,44 @@ const DownloadCTA = () => (
               Baixar no Google Play
             </SpringPress>
           </Reveal>
-        </div>
 
-        <Reveal delay={0.15} className="border-t border-line-strong pt-8 lg:col-span-5 lg:border-t-0 lg:pt-0">
-          <p className="mb-4 max-w-[36ch] text-[16px] font-semibold leading-snug text-ink">
-            Tem iPhone? A versão pra iOS ainda não saiu. Deixe seu e-mail e a
-            gente avisa.
-          </p>
-          <WaitlistForm
-            label="Me avisar"
-            helper="A gente manda um e-mail só, quando o app chegar na App Store."
-            messages={{
-              successTitle: 'Combinado',
-              successDescription:
-                'Quando o app chegar no iPhone, o aviso chega no seu e-mail.',
-            }}
-          />
-        </Reveal>
+          <Reveal delay={0.15} className="mt-7 max-w-md">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="rounded text-[16px] text-ink-muted underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ember"
+            >
+              Tem iPhone? Me avise quando sair
+            </button>
+            <AnimatePresence initial={false}>
+              {open ? (
+                <motion.div
+                  key="aviso"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: EASE_OUT }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-5">
+                    <WaitlistForm
+                      label="Me avisar"
+                      messages={{
+                        successTitle: 'Combinado',
+                        successDescription:
+                          'Quando o app chegar no iPhone, o aviso chega no seu e-mail.',
+                      }}
+                    />
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </Reveal>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default DownloadCTA;
