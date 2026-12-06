@@ -255,7 +255,9 @@ const BarrakinhaXIfood = () => (
       <Header />
       <main>
         <Hero />
-        <FomeRace />
+        <div className="hidden md:block">
+          <FomeRace />
+        </div>
         <Comparison />
         <ForVendors />
         <Faq />
