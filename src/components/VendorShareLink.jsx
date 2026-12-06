@@ -43,7 +43,7 @@ const Typing = () => (
 );
 
 /*
-  A conversa: a barraca manda o link com um recado, a pessoa do outro
+  A conversa: a barraca manda só o link, a pessoa do outro
   lado lê (os dois tracinhos ficam azuis), aparece "digitando" e chega a
   resposta dizendo que já pediu. Uma vez só, quando a cena chega na
   tela. Com menos movimento, a conversa já nasce inteira.
@@ -103,7 +103,6 @@ const Bubble = () => {
             </div>
           </div>
           <p className="px-1.5 pt-2 text-[14px] leading-snug">
-            Hoje tô na praça até as 22h. Pede pelo app que já sai pronto 👇{' '}
             <span className="text-[#027EB5] underline underline-offset-2">barrakinha.com.br/b/…</span>
           </p>
           <p className="px-1.5 text-right text-[11px] text-ink-muted">
