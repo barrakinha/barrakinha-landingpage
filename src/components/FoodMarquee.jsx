@@ -18,8 +18,10 @@ import { FOOD_ICONS, HOT } from '@/components/FoodIcons';
   que diz, antes de qualquer explicação, de que comida a página fala.
 
   Já foi letra larga gigante em duas faixas (uma vazada, depois duas
-  tortas); ficou pesado. Agora é texto do tamanho de subtítulo, em
-  tinta, entre dois filetes.
+  tortas), e depois uma faixa de subtítulo entre dois filetes; ainda
+  brigava com o hero. Agora é uma linha miúda, cinza, sem filete,
+  dentro da mesma largura do conteúdo: parece o rodapé do hero, não
+  uma seção nova. Só o desenho de cada comida tem cor.
 
   Anda devagar sozinha e acelera um pouco com a rolagem (rolar pra
   cima inverte o sentido). Só roda enquanto está na tela, para no
@@ -41,7 +43,7 @@ const foods = [
 ];
 
 /* Passo de letreiro, em % da largura de uma cópia por segundo. */
-const BASE_SPEED = 2.2;
+const BASE_SPEED = 1.4;
 
 const wrap = (min, max, value) => {
   const range = max - min;
@@ -66,7 +68,7 @@ const FoodIcon = ({ food }) => {
       aria-hidden="true"
       onPointerEnter={hop}
       onClick={hop}
-      className="relative mx-1 block h-7 w-7 shrink-0 cursor-pointer sm:h-8 sm:w-8"
+      className="relative mx-0.5 block h-5 w-5 shrink-0 cursor-pointer"
     >
       <motion.span
         key={hops}
@@ -127,7 +129,7 @@ const Row = ({ hidden }) => (
     {foods.map((food) => (
       <li key={food} className="flex items-center">
         <span
-          className="whitespace-nowrap px-4 font-display text-[19px] font-bold leading-none tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-ember-text sm:px-5 sm:text-[22px] lg:px-6 lg:text-[24px]"
+          className="whitespace-nowrap pl-6 pr-2 text-[15px] font-semibold leading-none text-ink-muted transition-colors duration-200 hover:text-ink sm:pl-8"
         >
           {food}
         </span>
@@ -167,7 +169,7 @@ const FoodMarquee = () => {
 
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const speedFactor = useTransform(velocity, [-2000, 0, 2000], [-3, 0, 3], { clamp: false });
+  const speedFactor = useTransform(velocity, [-2000, 0, 2000], [-2, 0, 2], { clamp: false });
 
   return (
     <section
@@ -177,11 +179,12 @@ const FoodMarquee = () => {
       onPointerLeave={() => setHovered(false)}
       className="grain bg-paper"
     >
-      {/* Uma linha só, reta, entre dois filetes — como a régua de
-          cardápio pintada na frente da barraca. As pontas somem num
+      {/* Uma linha só, na largura do conteúdo. As pontas somem num
           esmaecido pra faixa não parecer cortada. */}
-      <div className="border-y border-line-strong py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] sm:py-6">
-        <Track direction={1} speedFactor={speedFactor} skew={0} running={running} />
+      <div className="mx-auto w-full max-w-6xl px-5 pb-10 lg:px-8 lg:pb-14">
+        <div className="overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <Track direction={1} speedFactor={speedFactor} skew={0} running={running} />
+        </div>
       </div>
     </section>
   );
