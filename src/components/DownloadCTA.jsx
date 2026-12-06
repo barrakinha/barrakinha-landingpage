@@ -6,9 +6,11 @@ import SpringPress from '@/components/fluid/SpringPress';
 import { config } from '@/config';
 
 /*
-  O fechamento é laranja chapado, como o header: o título grande em
-  branco com sombra chapada de tinta, estilo letreiro; o texto menor e
-  os botões em tinta, onde o contraste precisa ser maior.
+  O fechamento é papel, como o resto da página: título em tinta, sem
+  sombra nem contorno, o botão do Google Play em laranja (o único
+  laranja da tela) e, separado por um filete, o aviso pra quem tem
+  iPhone, bem mais quieto. Antes era um bloco laranja inteiro com o
+  título em branco e sombra de letreiro, barulhento no celular.
 
   O app já está no Google Play, então o convite principal é baixar. O
   campo de e-mail ficou só pra quem tem iPhone: ainda não há versão na
@@ -16,15 +18,15 @@ import { config } from '@/config';
   pinos de quem se inscreve).
 */
 const DownloadCTA = () => (
-  <section id="baixar" className="grain scroll-mt-16 bg-ember text-night">
+  <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink">
     <div className="section">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-8">
         <div className="lg:col-span-7">
           <RevealText
             text="Já dá pra baixar."
-            className="display-wide max-w-[13ch] text-white [text-shadow:3px_3px_0_#1D1611] sm:[text-shadow:5px_5px_0_#1D1611] text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-balance sm:text-[4rem] lg:text-[5rem]"
+            className="display-wide max-w-[13ch] text-ink text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-balance sm:text-[4rem] lg:text-[5rem]"
           />
-          <Reveal as="p" delay={0.1} className="mt-6 max-w-[40ch] text-[18px] font-medium leading-relaxed text-night/80 text-pretty">
+          <Reveal as="p" delay={0.1} className="mt-6 max-w-[40ch] text-[18px] leading-relaxed text-ink-muted text-pretty">
             A Barrakinha está no Google Play. É um app só, pra quem compra e
             pra quem vende.
           </Reveal>
@@ -34,20 +36,19 @@ const DownloadCTA = () => (
               href={config.playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-night h-14 w-full text-base sm:h-12 sm:w-auto"
+              className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
             >
               Baixar no Google Play
             </SpringPress>
           </Reveal>
         </div>
 
-        <Reveal delay={0.15} className="lg:col-span-5">
-          <p className="mb-4 max-w-[36ch] text-[16px] font-semibold leading-snug text-night">
+        <Reveal delay={0.15} className="border-t border-line-strong pt-8 lg:col-span-5 lg:border-t-0 lg:pt-0">
+          <p className="mb-4 max-w-[36ch] text-[16px] font-semibold leading-snug text-ink">
             Tem iPhone? A versão pra iOS ainda não saiu. Deixe seu e-mail e a
             gente avisa.
           </p>
           <WaitlistForm
-            tone="ember"
             label="Me avisar"
             helper="A gente manda um e-mail só, quando o app chegar na App Store."
             messages={{
