@@ -150,34 +150,36 @@ const VendorMap = ({ className }) => {
         {/* O cartão da barraca, copiado da tela inicial do app de quem
             vende: fechada é bege com o botão laranja "Abrir a barraca";
             aberta vira laranja com o botão branco "Fechar a barraca".
+            Numa linha só, compacto, pra não tampar o mapa.
             O botão funciona de verdade: tira e põe o pino no mapa. */}
         <motion.div
-          className="absolute inset-x-3 bottom-3 rounded-[16px] px-4 pb-4 pt-3.5 sm:inset-x-5 sm:bottom-5 sm:px-5 sm:pb-5 sm:pt-4"
+          className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-[14px] py-2.5 pl-4 pr-2.5 sm:inset-x-4 sm:bottom-4 sm:gap-4 sm:py-3 sm:pl-5 sm:pr-3"
           initial={false}
           animate={{ backgroundColor: open ? '#EE5716' : '#F4EFEA' }}
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
         >
-          <div aria-live="polite">
-            <p className={`font-display text-[18px] font-bold leading-tight tracking-[-0.01em] transition-colors duration-300 sm:text-[21px] ${open ? 'text-white' : 'text-ink'}`}>
+          <div className="min-w-0 flex-1" aria-live="polite">
+            <p className={`font-display text-[15px] font-bold leading-tight tracking-[-0.01em] transition-colors duration-300 sm:text-[16px] ${open ? 'text-white' : 'text-ink'}`}>
               {open ? 'Sua barraca está aberta' : 'Sua barraca está fechada'}
             </p>
-            <p className={`mt-1 text-[14px] leading-snug transition-colors duration-300 sm:text-[15px] ${open ? 'font-semibold text-white' : 'text-ink-muted'}`}>
-              {open ? 'Os clientes por perto estão vendo você no mapa.' : 'Abra a barraca para aparecer no mapa e receber pedidos.'}
+            <p className={`mt-0.5 text-[12px] leading-snug transition-colors duration-300 sm:text-[13px] ${open ? 'font-semibold text-white/90' : 'text-ink-muted'}`}>
+              {open ? 'Quem está por perto vê você.' : 'Abra para aparecer no mapa.'}
             </p>
           </div>
           <motion.button
             type="button"
             aria-pressed={open}
+            aria-label={open ? 'Fechar a barraca' : 'Abrir a barraca'}
             onClick={() => setOpen((v) => !v)}
-            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-            className={`mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold transition-colors duration-300 sm:h-12 sm:text-[16px] ${open ? 'bg-white text-ink' : 'bg-[#EE5716] text-white'}`}
+            whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+            className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-bold transition-colors duration-300 ${open ? 'bg-white text-ink' : 'bg-[#EE5716] text-white'}`}
           >
             {open ? (
-              <span aria-hidden="true" className="block h-3 w-3 rounded-[2px] bg-ink" />
+              <span aria-hidden="true" className="block h-2.5 w-2.5 rounded-[2px] bg-ink" />
             ) : (
-              <svg aria-hidden="true" viewBox="0 0 12 14" className="h-3.5 w-3"><path d="M1.5 1.2 L11 7 L1.5 12.8 Z" fill="currentColor" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 12 14" className="h-3 w-2.5"><path d="M1.5 1.2 L11 7 L1.5 12.8 Z" fill="currentColor" strokeLinejoin="round" stroke="currentColor" strokeWidth="1.5" /></svg>
             )}
-            {open ? 'Fechar a barraca' : 'Abrir a barraca'}
+            {open ? 'Fechar' : 'Abrir'}
           </motion.button>
         </motion.div>
 
