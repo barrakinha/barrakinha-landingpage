@@ -11,7 +11,6 @@ import Magnetic from '@/components/Magnetic';
 import Reveal from '@/components/Reveal';
 import PlayButton from '@/components/PlayButton';
 import PracaMap from '@/components/praca/PracaMap';
-import MorphLogo from '@/components/fluid/MorphLogo';
 import FomeRace from '@/components/praca/FomeRace';
 
 
@@ -52,9 +51,8 @@ const Hero = () => (
           Com fome na <span className="text-ember-text">praça</span>, ninguém pede iFood.
         </h1>
         <p className="mt-6 max-w-[42ch] animate-enter text-[18px] leading-relaxed text-ink-muted text-pretty [animation-delay:200ms] lg:text-[19px]">
-          Você abre a Barrakinha e vê as barracas abertas aí do lado, com a
-          distância até cada uma. Pede, paga no Pix e busca. Sem entregador
-          e sem taxa de entrega.
+          Veja as barracas abertas aí do lado, peça, pague no Pix e busque.
+          Sem entregador e sem taxa de entrega.
         </p>
         <div className="mt-8 flex animate-enter flex-col gap-5 [animation-delay:300ms] sm:flex-row sm:items-center sm:gap-7">
           <Magnetic className="w-full sm:w-auto">
@@ -67,88 +65,13 @@ const Hero = () => (
   </section>
 );
 
-/*
-  O "x" do título, grande: o selo da Barrakinha de um lado, "iFood"
-  escrito do outro. O iFood vai só em texto, na cor neutra: logo e
-  vermelho deles são marca registrada, e a página não usa.
-
-  O "x" gira com a rolagem, e os dois nomes se aproximam até se
-  encostarem no meio da faixa.
-*/
-const Versus = () => {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const rotate = useTransform(scrollYProgress, [0, 1], [-90, 270]);
-  const left = useTransform(scrollYProgress, [0, 0.5], ['-12%', '0%']);
-  const right = useTransform(scrollYProgress, [0, 0.5], ['12%', '0%']);
-
-  return (
-    <section ref={ref} aria-label="Barrakinha x iFood" className="overflow-hidden border-y border-line bg-paper-raised">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2.5 px-4 py-14 sm:gap-10 lg:py-20">
-        <motion.div style={reduce ? undefined : { x: left }} className="flex items-center gap-3 sm:gap-5">
-          <MorphLogo size={72} start="view" label="Barrakinha" className="hidden text-ember sm:block" />
-          <MorphLogo size={34} start="view" label="Barrakinha" className="text-ember sm:hidden" />
-          <span className="display-wide text-[22px] leading-none tracking-[-0.03em] text-ink sm:text-[56px] lg:text-[72px]">
-            Barrakinha
-          </span>
-        </motion.div>
-        <motion.span
-          aria-hidden="true"
-          style={reduce ? undefined : { rotate }}
-          className="display-wide inline-block text-[34px] leading-none text-ember sm:text-[88px] lg:text-[112px]"
-        >
-          x
-        </motion.span>
-        <motion.span
-          style={reduce ? undefined : { x: right }}
-          className="display-wide text-[22px] leading-none tracking-[-0.03em] text-ink-muted sm:text-[56px] lg:text-[72px]"
-        >
-          iFood
-        </motion.span>
-      </div>
-    </section>
-  );
-};
-
 /* Cada linha: o que se compara, o nosso lado e o lado do delivery. O
    lado do iFood fica em texto neutro, no cinza; o nosso em tinta. */
 const rows = [
-  {
-    label: 'Pra que serve',
-    us: 'Comer na rua, perto de onde você está agora',
-    them: 'Receber comida onde você estiver',
-  },
-  {
-    label: 'Quem vende',
-    us: 'Barracas, food trucks e ambulantes do bairro',
-    them: 'Restaurantes, mercados e lojas',
-  },
-  {
-    label: 'Como chega',
-    us: 'Você busca na barraca, e o app avisa quando fica pronto',
-    them: 'Um entregador leva até você',
-  },
-  {
-    label: 'Taxa de entrega',
-    us: 'Não tem, porque não tem entrega',
-    them: 'Pode ter, conforme a loja e a distância',
-  },
-  {
-    label: 'O que você paga',
-    us: 'O preço do cardápio da barraca, sem taxa extra',
-    them: 'O pedido mais as taxas do app, quando houver',
-  },
-  {
-    label: 'Como achar',
-    us: 'Mapa com quem está aberto agora e a distância até lá',
-    them: 'Lista das lojas que entregam no seu endereço',
-  },
-  {
-    label: 'Pra quem vende',
-    us: '5% por pedido pago, nunca menos de R$1,25 nem mais de R$3. Sem mensalidade',
-    them: 'A partir de 12% do pedido, mais taxa de pagamento online e mensalidade a partir de R$110. Mais caro no plano em que o iFood entrega*',
-  },
+  { label: 'Como chega', us: 'Você busca na barraca', them: 'Um entregador leva até você' },
+  { label: 'Taxa de entrega', us: 'Não tem', them: 'Depende da loja' },
+  { label: 'Como achar', us: 'Mapa de quem está aberto agora', them: 'Lista de lojas que entregam aí' },
+  { label: 'Pra quem vende', us: '5% por pedido, no máximo R$3', them: 'A partir de 12% e mensalidade*' },
 ];
 
 /*
@@ -164,7 +87,6 @@ const Comparison = () => (
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
         <SectionHeading
           title="Lado a lado"
-          description="Não é um contra o outro. São apps pra momentos diferentes do dia."
         />
 
         <div className="mt-12 grid grid-cols-2 gap-x-6 md:grid-cols-[200px_1fr_1fr] md:gap-x-10">
@@ -207,158 +129,32 @@ const Comparison = () => (
         </div>
 
         <p className="mt-8 max-w-[70ch] text-[14px] leading-relaxed text-ink-muted">
-          * Comissão cobrada de restaurantes, segundo a{' '}
+          * Plano Básico do iFood, segundo a{' '}
           <a href={FEE_SOURCE} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
             Saipos
           </a>
-          : plano Básico, 12% sobre o pedido mais a taxa de pagamento online, e mensalidade de R$110 depois do
-          primeiro mês (para quem vende mais de R$1.800 por mês); o plano com entrega do iFood é mais alto, com
-          mensalidade de R$180. Os valores mudam conforme plano, cidade e contrato, então confira no iFood.
-          Conferido em 24/11/2026.
+          , conferido em 24/11/2026. Os valores mudam por plano, cidade e contrato.
         </p>
       </div>
     </div>
   </section>
 );
 
-const moments = [
-  {
-    title: 'Hora de iFood',
-    items: [
-      'Está chovendo e você não quer sair de casa.',
-      'Quer pedir de um restaurante longe de você.',
-      'Vai receber gente em casa e precisa de entrega.',
-    ],
-  },
-  {
-    title: 'Hora de Barrakinha',
-    items: [
-      'Saiu do trabalho e bateu a fome no caminho.',
-      'Está na praça, na feira ou no evento e quer saber o que tem ali.',
-      'Quer o pastel quentinho, sem esperar entregador.',
-    ],
-    ours: true,
-  },
-];
-
-const WhenToUse = () => (
-  <section className="border-t border-line bg-paper-raised text-ink">
-    <div className="section">
-      <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
-        <SectionHeading title="Cada um na sua hora" />
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {moments.map((moment, index) => (
-            <Reveal
-              key={moment.title}
-              delay={0.08 * index}
-              className={
-                moment.ours
-                  ? 'relative rounded border-2 border-ember bg-ember/[0.09] p-7 text-ink sm:p-9'
-                  : 'rounded border border-line-strong bg-paper p-7 sm:p-9'
-              }
-            >
-              {/* O selo da Barrakinha como carimbo: no laranja de texto, no canto
-                  de cima, inteiro e um pouco torto. */}
-              {moment.ours ? (
-                <MorphLogo
-                  size={96}
-                  start="view"
-                  label="Barrakinha"
-                  className="pointer-events-none absolute right-4 top-4 h-16 w-16 -rotate-12 text-ember-text sm:right-6 sm:top-6 sm:h-24 sm:w-24"
-                />
-              ) : null}
-              <h3
-                className={`relative display-wide text-[26px] leading-none tracking-[-0.02em] sm:text-[32px] ${moment.ours ? 'pr-20 sm:pr-28' : ''}`}
-              >
-                {moment.title}
-              </h3>
-              <ul className="relative mt-6 space-y-4">
-                {moment.items.map((item) => (
-                  <li
-                    key={item}
-                    className={
-                      moment.ours
-                        ? 'border-t border-ember/30 pt-4 text-[17px] font-medium leading-snug'
-                        : 'border-t border-line-strong pt-4 text-[17px] leading-snug text-ink-muted'
-                    }
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-/*
-  Seção da barraca, enxuta: o título com a promessa, uma frase e UMA
-  comparação (as duas barras). Sem lista de benefícios nem cartão de
-  exemplo: o que importa é os 5% com teto de R$3 contra o resto.
-*/
-const FEE_ROWS = [
-  { label: 'Por pedido', them: '12%', us: '5%' },
-  { label: 'Teto por pedido', them: 'sem teto', us: 'R$3', small: true },
-  { label: 'Mensalidade', them: 'R$110', us: 'R$0' },
-  { label: 'Pagamento online', them: 'taxa extra', us: 'incluso', small: true },
-];
-
-/* Sem conta pra fazer: o que cada um cobra, linha por linha. */
-const FeeCompare = () => (
-  <Reveal className="rounded border border-night-line p-6 sm:p-8" amount={0.4}>
-    <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-x-4">
-      <span />
-      <span className="pb-4 text-right text-[15px] font-semibold text-night-muted">iFood*</span>
-      <span className="pb-4 text-right text-[15px] font-semibold text-ember">Barrakinha</span>
-      {FEE_ROWS.map((row) => (
-        <React.Fragment key={row.label}>
-          <span className="border-t border-night-line py-5 text-[15px] text-night-muted">{row.label}</span>
-          <span
-            className={`display-wide border-t border-night-line py-5 text-right leading-none tracking-[-0.02em] text-cream/55 ${row.small ? 'text-[15px] sm:text-[18px]' : 'text-[24px] sm:text-[30px]'}`}
-          >
-            {row.them}
-          </span>
-          <span
-            className={`display-wide border-t border-night-line py-5 text-right leading-none tracking-[-0.02em] text-cream ${row.small ? 'text-[15px] sm:text-[18px]' : 'text-[24px] sm:text-[30px]'}`}
-          >
-            {row.us}
-          </span>
-        </React.Fragment>
-      ))}
-    </div>
-    <p className="mt-2 text-[13px] leading-relaxed text-night-muted">
-      *Plano Básico do iFood, segundo a{' '}
-      <a href={FEE_SOURCE} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">
-        Saipos
-      </a>
-      . Os valores mudam por plano, cidade e contrato.
-    </p>
-  </Reveal>
-);
-
 const ForVendors = () => (
   <section id="pra-quem-vende" className="bg-night text-cream">
     <div className="section">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        <div className="lg:col-span-6">
-          <SectionHeading
-            tone="night"
-            title="Pra barraca: 5% por pedido, no máximo R$3."
-            description="Sem mensalidade e sem entregador. Você recebe o valor do cardápio, menos 5% por pedido pago no Pix: nunca menos de R$1,25 nem mais de R$3."
-          />
-          <a
-            href="/vendedores"
-            className="mt-8 inline-block rounded text-[16px] font-semibold text-cream underline decoration-night-line underline-offset-[6px] hover:decoration-ember"
-          >
-            Ver tudo pra quem vende
-          </a>
-        </div>
-        <div className="lg:col-span-5 lg:col-start-8">
-          <FeeCompare />
-        </div>
+      <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
+        <SectionHeading
+          tone="night"
+          title="Pra barraca: 5% por pedido, no máximo R$3."
+          description="Sem mensalidade e sem entregador. Mínimo de R$1,25 por pedido."
+        />
+        <a
+          href="/vendedores"
+          className="mt-8 inline-block rounded text-[16px] font-semibold text-cream underline decoration-night-line underline-offset-[6px] hover:decoration-ember"
+        >
+          Ver tudo pra quem vende
+        </a>
       </div>
     </div>
   </section>
@@ -369,23 +165,11 @@ const ForVendors = () => (
 export const faq = [
   {
     q: 'A Barrakinha é um iFood de barraca?',
-    a: 'Não, é outra coisa. A Barrakinha é uma forma de facilitar a vida de quem gosta de comida de rua e de quem vende ela. Você abre o app, vê quais barracas estão abertas perto de você, pede e paga no Pix. Sem fila e sem ficar esperando: quando fica pronto, o app avisa e é só buscar e comer na hora, quentinho. A comida não vem até você: você vai até a barraca.',
+    a: 'Não, é outra coisa. Você abre o app, vê quais barracas estão abertas perto de você, pede e paga no Pix. Quando fica pronto, o app avisa e você busca na barraca. A comida não vem até você: você vai até ela.',
   },
   {
     q: 'A Barrakinha entrega?',
-    a: 'Não. A ideia é justamente comer na rua, perto de onde você está. Sem entregador, não tem taxa de entrega nem espera pelo motoboy.',
-  },
-  {
-    q: 'Quem compra paga alguma taxa?',
-    a: 'Não. Você paga o preço do cardápio da barraca. A tarifa por pedido sai da parte da barraca.',
-  },
-  {
-    q: 'Quanto a barraca paga pra usar?',
-    a: '5% de cada pedido pago no Pix, com mínimo de R$1,25 e máximo de R$3 por pedido, e isso já inclui o custo do Pix. Não tem mensalidade.',
-  },
-  {
-    q: 'A Barrakinha é mais barata que o iFood pra quem vende?',
-    a: 'É. A Barrakinha cobra 5% por pedido pago, com mínimo de R$1,25 e máximo de R$3, e sem mensalidade. O iFood cobra do restaurante a partir de 12% do pedido, mais a taxa de pagamento online e uma mensalidade a partir de R$110, segundo a Saipos. Num pedido de R$25, são R$3,00 ou mais só de comissão no iFood, contra R$1,25 na Barrakinha. Os valores do iFood mudam por plano, cidade e contrato.',
+    a: 'Não. A ideia é comer na rua, perto de onde você está. Sem entregador, não tem taxa de entrega, e quem compra paga só o preço do cardápio da barraca.',
   },
   {
     q: 'É Barrakinha com K mesmo?',
@@ -471,10 +255,8 @@ const BarrakinhaXIfood = () => (
       <Header />
       <main>
         <Hero />
-        <Versus />
         <FomeRace />
         <Comparison />
-        <WhenToUse />
         <ForVendors />
         <Faq />
         <DownloadCTA />
