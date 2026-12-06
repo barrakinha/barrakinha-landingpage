@@ -62,7 +62,7 @@ const Hero = () => (
           </Magnetic>
         </div>
       </div>
-      <PracaMap className="mx-auto w-full max-w-[540px] lg:col-span-6 lg:max-w-none" />
+      <PracaMap className="mx-auto hidden w-full sm:block max-w-[540px] lg:col-span-6 lg:max-w-none" />
     </div>
   </section>
 );
