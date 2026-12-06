@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import SectionHeading from '@/components/SectionHeading';
+import { CENTER, MAJOR, MINOR, PARK } from '@/lib/pracaStreets';
 
 /*
   Versão de celular (abaixo de md) de "O que muda com a Barrakinha".
@@ -52,21 +53,77 @@ const Word = ({ progress, range, children }) => {
   );
 };
 
-/* Um ícone chapado por assunto, em laranja, pra a tela não ficar vazia:
-   mapa, relógio, cardápio, sacola. */
-const ICONS = [
-  <g key="mapa"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 1 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></g>,
-  <g key="relogio"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></g>,
-  <g key="cardapio"><rect x="5.5" y="3.5" width="13" height="17" rx="2" /><path d="M9 8.5h6M9 12.5h6M9 16.5h3.5" /></g>,
-  <g key="sacola"><path d="M6 8.5h12l-1 11.5H7L6 8.5z" /><path d="M9 8.5a3 3 0 0 1 6 0" /></g>,
-];
+/* Um pedaço do app por assunto, no lugar de um ícone: o mapa com a
+   barraca, o "aberta agora", o cardápio com preço e o pedido pronto.
+   Desenhados em SVG/HTML, sem imagem, no mesmo traço do resto. */
+const CARD = 'h-[148px] w-full max-w-[340px] overflow-hidden rounded-[10px] border border-line-strong bg-white';
+const [CX, CY] = CENTER;
+
+const Visual = ({ index }) => {
+  if (index === 0) {
+    return (
+      <div aria-hidden="true" className={`relative ${CARD} bg-[#EFE7DE]`}>
+        <svg viewBox={`${CX - 150} ${CY - 20 - 74} 300 148`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+          <path d={PARK} fill="#DCE0C4" />
+          <path d={MINOR} fill="none" stroke="#FBF7F2" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={MAJOR} fill="none" stroke="#DFD5C9" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={MAJOR} fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+          <g transform={`translate(${CX + 20} ${CY - 5})`}>
+            <path d="M0 0 C -3 -8, -15 -15, -15 -27 A 15 15 0 1 1 15 -27 C 15 -15, 3 -8, 0 0 Z" fill="#F85A35" stroke="#FBF7F2" strokeWidth="2.5" />
+            <g transform="translate(-7.5 -34)" fill="#FBF7F2"><path d="M0 4.5 L2.2 0 H12.8 L15 4.5 Z" /><rect x="1.5" y="6" width="12" height="7.5" rx="1.2" /></g>
+          </g>
+          <g transform={`translate(${CX - 70} ${CY + 25})`}>
+            <path d="M0 0 C -3 -8, -15 -15, -15 -27 A 15 15 0 1 1 15 -27 C 15 -15, 3 -8, 0 0 Z" fill="#fff" stroke="#F85A35" strokeWidth="2.5" />
+            <g transform="translate(-7.5 -34)" fill="#F85A35"><path d="M0 4.5 L2.2 0 H12.8 L15 4.5 Z" /><rect x="1.5" y="6" width="12" height="7.5" rx="1.2" /></g>
+          </g>
+        </svg>
+      </div>
+    );
+  }
+  if (index === 1) {
+    return (
+      <div aria-hidden="true" className={`${CARD} flex flex-col justify-center gap-3 px-4`}>
+        {[['Espetinho', true], ['Pastel', true], ['Açaí', false]].map(([name, open]) => (
+          <div key={name} className="flex items-center justify-between">
+            <span className={`font-display text-[17px] font-bold ${open ? 'text-ink' : 'text-ink-muted'}`}>{name}</span>
+            <span className={`flex items-center gap-1.5 text-[14px] font-semibold ${open ? 'text-[#1E7B46]' : 'text-ink-muted'}`}>
+              <span className={`h-2 w-2 rounded-full ${open ? 'bg-[#1E7B46]' : 'bg-ink/25'}`} />
+              {open ? 'Aberta agora' : 'Fechada'}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (index === 2) {
+    return (
+      <div aria-hidden="true" className={`${CARD} flex flex-col justify-center gap-3 px-4`}>
+        {[['Espetinho de carne', 'R$ 10,00'], ['Espetinho de frango', 'R$ 9,00'], ['Refrigerante', 'R$ 5,00']].map(([name, price]) => (
+          <div key={name} className="flex items-center justify-between text-[16px]">
+            <span className="font-semibold text-ink">{name}</span>
+            <span className="text-ink-muted">{price}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden="true" className={`${CARD} flex items-center gap-4 px-4`}>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1E7B46] text-white">
+        <svg viewBox="0 0 16 16" className="h-6 w-6"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+      <div>
+        <p className="font-display text-[18px] font-bold leading-tight text-ink">Pedido pronto</p>
+        <p className="mt-0.5 text-[14px] text-ink-muted">Pago no Pix · é só retirar</p>
+      </div>
+    </div>
+  );
+};
 
 const Icon = ({ index }) => (
-  <span aria-hidden="true" className="mb-9 grid h-20 w-20 place-items-center rounded-[10px] bg-ember text-white">
-    <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {ICONS[index]}
-    </svg>
-  </span>
+  <div className="mb-8">
+    <Visual index={index} />
+  </div>
 );
 
 const Slide = ({ row, index, progress }) => {
