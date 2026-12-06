@@ -20,7 +20,7 @@ const PlayButton = ({ className = '' }) => (
     rel="noopener noreferrer"
     data-play-cta
     aria-label="Baixar no Google Play"
-    className={`inline-flex h-14 w-full items-center justify-center gap-3.5 rounded bg-ink px-6 text-paper transition-colors duration-150 hover:bg-night active:scale-[0.97] sm:w-auto ${className}`}
+    className={`inline-flex h-14 w-full items-center justify-start gap-3.5 sm:justify-center rounded bg-ink px-6 text-paper transition-colors duration-150 hover:bg-night active:scale-[0.97] sm:w-auto ${className}`}
   >
     <svg viewBox="0 0 24 26" aria-hidden="true" className="h-[26px] w-6 shrink-0 text-ember">
       <path

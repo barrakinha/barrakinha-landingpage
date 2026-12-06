@@ -101,7 +101,7 @@ const Hero = () => {
             </Magnetic>
             <a
               href="/vendedores"
-              className="group relative self-center rounded text-[16px] font-semibold sm:self-auto"
+              className="group relative self-start rounded text-[16px] font-semibold"
             >
               Tenho uma barraca
               {/* Sublinhado que se redesenha da esquerda no hover. */}
@@ -115,7 +115,7 @@ const Hero = () => {
 
           <a
             href="/barrakinha-x-ifood"
-            className="mx-auto mt-7 block w-fit rounded text-center text-[15px] sm:mx-0 sm:text-left text-ink-muted underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ember"
+            className="mt-7 block w-fit rounded text-[15px] text-ink-muted underline decoration-ink/25 underline-offset-4 hover:text-ink hover:decoration-ember"
           >
             Compare a Barrakinha com a concorrência
           </a>
