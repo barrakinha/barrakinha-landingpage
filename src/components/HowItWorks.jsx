@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import SectionHeading from '@/components/SectionHeading';
 import { EASE_OUT } from '@/lib/motion';
 
@@ -56,92 +56,141 @@ const Shot = ({ step, eager }) => (
   </picture>
 );
 
-/*
-  Um celular só, preso na tela, e os três passos passando por ele. O
-  passo da vez acende e o celular troca pra tela dele, como quem mostra
-  o app na mão, um passo de cada vez.
+/* A moldura de celular com as três telas, trocando pela da vez. */
+const Phone = ({ active, className }) => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <div className={className}>
+      <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-paper lg:rounded-[31px]">
+        {steps.map((step, index) => (
+          <motion.div
+            key={step.img}
+            aria-hidden={active !== index || undefined}
+            className="absolute inset-0"
+            initial={false}
+            animate={{
+              opacity: active === index ? 1 : 0,
+              y: reduceMotion || active === index ? 0 : index > active ? 40 : -40,
+              scale: reduceMotion || active === index ? 1 : 0.96,
+            }}
+            transition={{ duration: 0.5, ease: EASE_OUT }}
+          >
+            <Shot step={step} eager={index === 0} />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
-  Desktop: passos à esquerda, celular à direita, preso no meio da tela.
-  Celular: o celular fica preso no alto (num painel de papel) e os
-  passos sobem por baixo dele; o texto que passa some atrás do painel.
-  O passo "da vez" é o que cruza uma faixa fina da tela: no meio no
-  desktop, logo abaixo do celular no celular.
+/* Três tracinhos: em que passo a pessoa está. */
+const Dots = ({ active, className }) => (
+  <div aria-hidden="true" className={`flex gap-2 ${className}`}>
+    {steps.map((step, index) => (
+      <span
+        key={step.img}
+        className={`block h-1.5 rounded-full transition-all duration-500 ${active === index ? 'w-8 bg-ember' : 'w-1.5 bg-line-strong'}`}
+      />
+    ))}
+  </div>
+);
+
+/*
+  Desktop: um celular só, preso no meio da tela, e os três passos
+  passando do lado. O passo que cruza o meio da tela acende e o celular
+  troca pra tela dele, como quem mostra o app na mão.
 */
 const StickySteps = () => {
   const [active, setActive] = useState(0);
   const refs = useRef([]);
-  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 1024px)').matches;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActive(Number(entry.target.dataset.index));
         });
       },
-      { rootMargin: wide ? '-45% 0px -45% 0px' : '-68% 0px -28% 0px' },
+      { rootMargin: '-45% 0px -45% 0px' },
     );
     refs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="mt-8 lg:mt-6 lg:grid lg:grid-cols-12 lg:gap-8">
-      {/* No celular este painel é o que fica preso no alto; no desktop
-          ele some como painel e o próprio celular é que gruda. */}
-      <div className="grain sticky top-16 z-10 -mx-5 bg-paper px-5 pb-10 pt-4 lg:static lg:order-2 lg:col-span-6 lg:m-0 lg:bg-transparent lg:bg-none lg:p-0">
-        <div className="relative mx-auto h-[min(48vh,440px)] w-[calc(min(48vh,440px)*0.5633)] rounded-[30px] bg-ink p-[6px] lg:sticky lg:top-[calc(50vh-300px)] lg:h-[600px] lg:w-[338px] lg:rounded-[38px] lg:p-[7px]">
-          <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-paper lg:rounded-[31px]">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.img}
-                aria-hidden={active !== index || undefined}
-                className="absolute inset-0"
-                initial={false}
-                animate={{
-                  opacity: active === index ? 1 : 0,
-                  y: reduceMotion || active === index ? 0 : index > active ? 40 : -40,
-                  scale: reduceMotion || active === index ? 1 : 0.96,
-                }}
-                transition={{ duration: 0.5, ease: EASE_OUT }}
-              >
-                <Shot step={step} eager={index === 0} />
-              </motion.div>
-            ))}
-          </div>
-          {/* Três tracinhos embaixo do celular: em que passo a pessoa está. */}
-          <div aria-hidden="true" className="absolute -bottom-6 left-1/2 flex -translate-x-1/2 gap-2 lg:-bottom-8">
-            {steps.map((step, index) => (
-              <span
-                key={step.img}
-                className={`block h-1.5 rounded-full transition-all duration-500 ${active === index ? 'w-8 bg-ember' : 'w-1.5 bg-line-strong'}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <ol className="lg:order-1 lg:col-span-6">
+    <div className="mt-6 hidden grid-cols-12 gap-8 lg:grid">
+      <ol className="col-span-6">
         {steps.map((step, index) => (
           <li
             key={step.title}
             ref={(el) => { refs.current[index] = el; }}
             data-index={index}
-            className="flex min-h-[46vh] items-start pt-6 last:min-h-[34vh] lg:min-h-[66vh] lg:items-center lg:pt-0 lg:last:min-h-[66vh]"
+            className="flex min-h-[66vh] items-center"
           >
             <div className={`transition-opacity duration-500 ${active === index ? 'opacity-100' : 'opacity-30'}`}>
-              <span aria-hidden="true" className="display-wide block text-[2.75rem] leading-none tracking-[-0.03em] text-ember-text lg:text-[5.5rem] lg:tracking-[-0.04em]">
+              <span aria-hidden="true" className="display-wide block text-[5.5rem] leading-none tracking-[-0.04em] text-ember-text">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-3 text-[22px] font-bold leading-tight tracking-[-0.02em] text-ink lg:mt-5 lg:text-[2rem]">
-                {step.title}
-              </h3>
-              <p className="mt-2 max-w-[30ch] text-[17px] leading-relaxed text-ink-muted lg:mt-3 lg:text-[19px]">{step.text}</p>
+              <h3 className="mt-5 text-[2rem] font-bold leading-tight tracking-[-0.02em] text-ink">{step.title}</h3>
+              <p className="mt-3 max-w-[30ch] text-[19px] leading-relaxed text-ink-muted">{step.text}</p>
             </div>
           </li>
         ))}
       </ol>
+
+      <div className="col-span-6">
+        <div className="sticky top-[calc(50vh-300px)] mx-auto h-[600px] w-[338px]">
+          <Phone active={active} className="h-full w-full rounded-[38px] bg-ink p-[7px]" />
+          <Dots active={active} className="absolute -bottom-8 left-1/2 -translate-x-1/2" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/*
+  Celular: a cena inteira fica parada na tela (celular, tracinhos e o
+  texto do passo embaixo) e a rolagem só troca o passo. Nada sobe nem
+  passa por trás de nada: o texto troca no lugar, com um esmaecer curto,
+  junto com a tela do celular. São uns dois palmos de rolagem por passo;
+  depois do terceiro a página segue normal.
+*/
+const PinnedSteps = () => {
+  const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 64px', 'end end'] });
+  useMotionValueEvent(scrollYProgress, 'change', (v) => setActive(Math.min(steps.length - 1, Math.max(0, Math.floor(v * steps.length)))));
+
+  return (
+    <div ref={ref} className="relative mt-8 h-[240vh] lg:hidden">
+      <div className="sticky top-16 flex h-[calc(100svh-4rem-72px)] flex-col justify-center gap-5 py-4">
+        <div className="relative mx-auto">
+          <Phone active={active} className="h-[min(48svh,440px)] w-[calc(min(48svh,440px)*0.5633)] rounded-[30px] bg-ink p-[6px]" />
+        </div>
+        <Dots active={active} className="mx-auto" />
+        <ol className="grid">
+          {steps.map((step, index) => (
+            <motion.li
+              key={step.title}
+              aria-hidden={active !== index || undefined}
+              style={{ gridArea: '1 / 1' }}
+              initial={false}
+              animate={{ opacity: active === index ? 1 : 0, y: reduceMotion || active === index ? 0 : 6 }}
+              transition={{ duration: 0.35, ease: EASE_OUT }}
+              className="flex items-baseline gap-4"
+            >
+              <span aria-hidden="true" className="display-wide shrink-0 text-[1.75rem] leading-none tracking-[-0.03em] text-ember-text">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-[20px] font-bold leading-tight tracking-[-0.02em] text-ink">{step.title}</h3>
+                <p className="mt-1 text-[16px] leading-snug text-ink-muted">{step.text}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 };
@@ -153,6 +202,7 @@ const HowItWorks = () => {
         <SectionHeading title="Do mapa à barraca em três passos" />
 
         <StickySteps />
+        <PinnedSteps />
       </div>
     </section>
   );

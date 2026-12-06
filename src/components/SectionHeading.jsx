@@ -41,7 +41,7 @@ const SectionHeading = ({ kicker, title, description, tone = 'paper', className 
       <RevealText
         text={title}
         className={cn(
-          'display-wide max-w-[16ch] text-[2.25rem] leading-[1.0] tracking-[-0.03em] text-balance sm:text-[2.75rem] lg:text-[3.25rem]',
+          'display-wide max-w-[20ch] text-[1.75rem] leading-[1.05] tracking-[-0.03em] text-balance sm:text-[2.125rem] lg:text-[2.5rem]',
           night ? 'text-cream' : 'text-ink',
           kicker && 'mt-4',
         )}
