@@ -43,8 +43,20 @@ const Hero = () => {
   const desktop = useFinePointer();
   const { scrollY } = useScroll();
   const stallY = useTransform(scrollY, [0, 700], [0, 90]);
-  /* O convite pra descer some assim que a pessoa começa a rolar. */
-  const cueOpacity = useTransform(scrollY, [0, 120], [1, 0]);
+  /* Sem seta nem "role pra baixo": o convite pra descer é o título da
+     seção seguinte aparecendo no pé da primeira tela (o hero não ocupa
+     a tela toda e os passos começam logo). Conteúdo cortado pela borda
+     puxa mais a rolagem que uma seta, e não é mais um enfeite.
+     Só em tela de notebook baixa, em que o título de baixo não chega a
+     aparecer, entra a reserva: uma setinha sem texto no pé da tela,
+     que some no primeiro movimento. */
+  const [needsCue, setNeedsCue] = React.useState(false);
+  React.useEffect(() => {
+    const next = document.querySelector('#pra-quem-compra h2');
+    if (!next || !window.matchMedia('(min-width: 1024px)').matches) return;
+    setNeedsCue(next.getBoundingClientRect().top > window.innerHeight - 32);
+  }, []);
+  const cueOpacity = useTransform(scrollY, [0, 80], [1, 0]);
 
   return (
     <section id="top" className="grain relative bg-paper pt-16 text-ink">
@@ -126,41 +138,31 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Onde antes ficava a faixa das comidas: o pé do hero. Um filete
-          fino na largura do conteúdo, que se desenha da esquerda, e
-          embaixo dele, alinhado com o texto, "Veja como funciona" com
-          uma setinha que escorre pra baixo dentro da própria caixa (sai
-          por baixo e volta por cima), como quem aponta a próxima seção.
-          Some quando a pessoa rola. Só no desktop: no celular a
-          barraquinha já fica embaixo do texto e puxa a rolagem. */}
-      <motion.div
-        style={{ opacity: cueOpacity }}
-        className="mx-auto hidden w-full max-w-6xl px-8 pb-10 lg:block"
-      >
-        <motion.span
-          aria-hidden="true"
-          className="block h-px origin-left bg-line-strong"
-          initial={reduceMotion ? false : { scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1.2, delay: 1.1, ease: [0.23, 1, 0.32, 1] }}
-        />
-        <a
+      {needsCue ? (
+        <motion.a
           href="#pra-quem-compra"
-          className="group mt-5 inline-flex items-center gap-3 rounded text-[15px] font-semibold text-ink-muted transition-colors hover:text-ink"
+          aria-label="Ver como funciona"
+          className="fixed bottom-5 left-1/2 z-20 hidden -translate-x-1/2 p-2 text-ink-muted transition-colors hover:text-ink lg:block"
+          style={{ opacity: cueOpacity }}
         >
-          <span aria-hidden="true" className="relative block h-5 w-3 overflow-hidden text-ember-text">
-            <motion.svg
-              viewBox="0 0 12 20"
-              className="absolute inset-0 h-full w-full"
-              animate={reduceMotion ? undefined : { y: ['-105%', '0%', '0%', '105%'] }}
-              transition={{ duration: 2.4, times: [0, 0.2, 0.85, 1], repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <path d="M6 1 V18 M1.5 13.5 L6 18 L10.5 13.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </motion.svg>
-          </span>
-          Veja como funciona
-        </a>
-      </motion.div>
+          <motion.span
+            className="block"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.6, duration: 0.6 }}
+          >
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 20 12"
+            className="block h-3 w-5"
+            animate={reduceMotion ? undefined : { y: [0, 4, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <path d="M2 2 L10 10 L18 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </motion.svg>
+          </motion.span>
+        </motion.a>
+      ) : null}
     </section>
   );
 };
