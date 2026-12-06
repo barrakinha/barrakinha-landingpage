@@ -10,9 +10,9 @@ import { EASE_OUT } from '@/lib/motion';
   barraca no app, ou cai na Play Store se ainda não tem o app.
 
   A cena é uma conversa: primeiro os três pontinhos de quem está
-  digitando, depois a mensagem com a prévia do link. A capa imita a de
-  verdade (laranja, nome em creme, "Peça pelo app"), com "Sua barraca"
-  no lugar do nome — nada de barraca inventada.
+  digitando, depois a mensagem com a prévia do link. A capa, o título e
+  a descrição são os de verdade, gerados pra barraca de teste das
+  capturas do app (Espetinhos do Pedro, na Praça Cívica).
 */
 const Bubble = () => {
   const ref = useRef(null);
@@ -49,16 +49,24 @@ const Bubble = () => {
           style={{ transformOrigin: 'bottom right' }}
         >
           <div className="overflow-hidden rounded-[8px] bg-white/70">
-            <div className="flex aspect-[1.91/1] flex-col justify-between bg-ember p-4">
-              <img src="/logo/barrakinha-logo-branca.svg" alt="" className="h-9 w-9" />
-              <div>
-                <p className="text-[12px] font-medium text-night/80">Peça pelo app</p>
-                <p className="display-wide text-[1.6rem] leading-none tracking-[-0.02em] text-cream">Sua barraca</p>
-              </div>
-            </div>
+            {/* A capa de verdade: saída do mesmo gerador de api/og, com a
+                barraca de teste das capturas do app. */}
+            <picture className="block aspect-[1.91/1] bg-ember">
+              <source type="image/webp" srcSet="/models/link-capa.webp" />
+              <img
+                src="/models/link-capa.png"
+                alt="Capa do link da barraca Espetinhos do Pedro: foto do espetinho, o nome da barraca e Peça pelo app"
+                width={800}
+                height={420}
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover"
+              />
+            </picture>
             <div className="px-3 py-2">
-              <p className="text-[13px] font-semibold leading-snug">Sua barraca · Barrakinha</p>
-              <p className="text-[12px] text-ink-muted">barrakinha.com.br</p>
+              <p className="text-[13px] font-semibold leading-snug">Espetinhos do Pedro na Barrakinha</p>
+              <p className="text-[12px] leading-snug text-ink-muted">Faça seu pedido pelo app da Barrakinha e retire na barraca.</p>
+              <p className="mt-0.5 text-[12px] text-ink-muted">barrakinha.com.br</p>
             </div>
           </div>
           <p className="px-1.5 pb-1 pt-2 text-[14px] leading-snug">
