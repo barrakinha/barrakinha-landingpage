@@ -24,8 +24,8 @@ const DownloadCTA = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink max-lg:bg-paper-raised">
-      <div className="section max-lg:flex max-lg:min-h-[calc(100svh-4rem)] max-lg:items-center">
+    <section id="baixar" className="grain scroll-mt-16 bg-paper text-ink max-lg:flex max-lg:min-h-[calc(100svh-4rem)] max-lg:flex-col max-lg:bg-paper-raised">
+      <div className="section max-lg:flex max-lg:flex-1 max-lg:items-center max-lg:!pb-8">
         <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
           <RevealText
             text="Já dá pra baixar."
@@ -111,6 +111,18 @@ const DownloadCTA = () => {
               </AnimatePresence>
             </Dialog.Root>
           </Reveal>
+        </div>
+      </div>
+
+      {/* No celular, o app de verdade sobe do pé da tela, cortado, pra
+          a última tela não ficar vazia. Só a ponta do celular aparece. */}
+      <div aria-hidden="true" className="mx-auto h-[240px] w-[250px] shrink-0 overflow-hidden lg:hidden">
+        <div className="h-[450px] w-full rounded-[34px] bg-ink p-[7px]">
+          <picture className="block h-full w-full overflow-hidden rounded-[28px]">
+            <source type="image/avif" srcSet="/models/passo-mapa.avif" />
+            <source type="image/webp" srcSet="/models/passo-mapa.webp" />
+            <img src="/models/passo-mapa.png" alt="" width={720} height={1278} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
+          </picture>
         </div>
       </div>
     </section>
