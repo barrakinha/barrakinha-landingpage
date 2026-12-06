@@ -50,6 +50,7 @@ const VendorHero = () => (
             href={config.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-play-cta
             className="btn-ember h-14 w-full text-base sm:h-12 sm:w-auto"
           >
             Baixar no Google Play

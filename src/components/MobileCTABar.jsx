@@ -13,7 +13,10 @@ import { config } from '@/config';
 
   1. Só entra depois que o hero sai — antes disso o botão do hero já
      está na tela.
-  2. Some quando o fecho (#baixar) entra na tela.
+  2. Some enquanto qualquer botão grande do Google Play
+     (`data-play-cta`: o do hero e o do fecho) estiver inteiro na tela,
+     já descontando a altura da própria barra. Antes olhava só a seção
+     do fecho, e a barra ficava embaixo do botão que ela repetia.
 
   As duas decisões saem de `IntersectionObserver`, não de contas com
   `scrollY`: o navegador responde "esse elemento está visível?" sem
@@ -30,12 +33,12 @@ import { config } from '@/config';
 */
 const MobileCTABar = () => {
   const [pastHero, setPastHero] = useState(false);
-  const [atForm, setAtForm] = useState(false);
+  const [seen, setSeen] = useState(0);
 
   useEffect(() => {
     const hero = document.querySelector('#top');
-    const form = document.querySelector('#baixar');
-    if (!hero || !form) return undefined;
+    const buttons = [...document.querySelectorAll('[data-play-cta]')];
+    if (!hero || !buttons.length) return undefined;
 
     const heroObserver = new IntersectionObserver(
       ([entry]) => setPastHero(!entry.isIntersecting),
@@ -43,19 +46,26 @@ const MobileCTABar = () => {
     );
     heroObserver.observe(hero);
 
-    const formObserver = new IntersectionObserver(
-      ([entry]) => setAtForm(entry.isIntersecting),
-      { threshold: 0.25 },
+    const visibleButtons = new Set();
+    const buttonObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleButtons.add(entry.target);
+          else visibleButtons.delete(entry.target);
+        });
+        setSeen(visibleButtons.size);
+      },
+      { threshold: 0.6, rootMargin: '0px 0px -72px 0px' },
     );
-    formObserver.observe(form);
+    buttons.forEach((button) => buttonObserver.observe(button));
 
     return () => {
       heroObserver.disconnect();
-      formObserver.disconnect();
+      buttonObserver.disconnect();
     };
   }, []);
 
-  const visible = pastHero && !atForm;
+  const visible = pastHero && seen === 0;
 
   return (
     <AnimatePresence>
