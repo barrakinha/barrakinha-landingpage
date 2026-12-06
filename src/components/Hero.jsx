@@ -43,10 +43,12 @@ const Hero = () => {
   const desktop = useFinePointer();
   const { scrollY } = useScroll();
   const stallY = useTransform(scrollY, [0, 700], [0, 90]);
+  /* O convite pra descer some assim que a pessoa começa a rolar. */
+  const cueOpacity = useTransform(scrollY, [0, 120], [1, 0]);
 
   return (
     <section id="top" className="grain relative bg-paper pt-16 text-ink">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 pb-16 pt-10 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 pb-12 pt-10 lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16">
         <div className="lg:col-span-6">
           <h1 className="display-wide max-w-[13ch] text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-balance sm:text-[4rem] lg:text-[4.6rem]">
             {words.map((word, index) => (
@@ -123,6 +125,27 @@ const Hero = () => {
           <HeroStall className="w-full" />
         </motion.div>
       </div>
+
+      {/* Onde antes ficava a faixa das comidas: um convite pequeno pra
+          descer até os passos. Só uma seta que respira devagar e o
+          texto; some quando a pessoa rola. Só no desktop: no celular a
+          barraquinha já fica embaixo do texto e puxa a rolagem. */}
+      <motion.a
+        href="#pra-quem-compra"
+        style={{ opacity: cueOpacity }}
+        className="group mx-auto -mt-2 hidden w-fit lg:flex flex-col items-center gap-2 rounded pb-8 text-[14px] font-semibold text-ink-muted transition-colors hover:text-ink lg:-mt-6 lg:pb-10"
+      >
+        Veja como funciona
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 16 22"
+          className="h-[22px] w-4 text-ember-text"
+          animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <path d="M8 1 V20 M1.5 13.5 L8 20 L14.5 13.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </motion.svg>
+      </motion.a>
     </section>
   );
 };

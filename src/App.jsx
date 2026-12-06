@@ -3,7 +3,6 @@ import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import FoodMarquee from '@/components/FoodMarquee';
 import HowItWorks from '@/components/HowItWorks';
 import BeforeAfter from '@/components/BeforeAfter';
 import DownloadCTA from '@/components/DownloadCTA';
@@ -12,7 +11,8 @@ import MobileCTABar from '@/components/MobileCTABar';
 
 /*
   A página alterna as três superfícies da marca: header laranja → hero
-  em papel com o mapa → faixa das comidas em noite (corte reto) → pra quem compra (os três passos do app) em papel → antes e
+  em papel com a barraquinha (e um "Veja como funciona" no pé, no
+  lugar da antiga faixa das comidas) → pra quem compra (os três passos do app) em papel → antes e
   depois em papel → lista de espera no laranja → rodapé noite.
 
   Sem barra de progresso de rolagem: o navegador já mostra onde a
@@ -26,7 +26,6 @@ function App() {
         <Header />
         <main>
           <Hero />
-          <FoodMarquee />
           <HowItWorks />
           <BeforeAfter />
           <DownloadCTA />
