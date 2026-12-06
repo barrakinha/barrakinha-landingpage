@@ -23,24 +23,24 @@ import { EASE_OUT } from '@/lib/motion';
 */
 const rows = [
   {
-    topic: 'Achar a barraca',
-    before: 'Só encontra quem passa na frente.',
-    after: 'Toda barraca aberta aparece no mapa.',
+    topic: 'Achar',
+    before: 'Rodar a praça atrás de uma barraca.',
+    after: 'Abre o app e vê todas, no mapa.',
   },
   {
     topic: 'Saber se abriu',
-    before: 'Vai até lá pra descobrir que fechou.',
-    after: 'O app mostra quem está aberto agora.',
+    before: 'Chegar lá e dar de cara com ela fechada.',
+    after: 'Só aparece no mapa quem está aberto.',
   },
   {
     topic: 'Escolher',
-    before: 'Cardápio e preço, só quando chega lá.',
-    after: 'Cardápio e preço antes de sair de casa.',
+    before: 'Ler o cardápio na fila, na hora de pedir.',
+    after: 'Cardápio e preço na mão, antes de sair.',
   },
   {
     topic: 'Pedir',
-    before: 'Fila, espera e conta de troco.',
-    after: 'Pede pelo app e retira pronto.',
+    before: 'Esperar a vez e contar o troco.',
+    after: 'Pede no app, paga no Pix e só busca.',
   },
 ];
 
