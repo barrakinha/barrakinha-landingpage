@@ -120,11 +120,22 @@ const Visual = ({ index }) => {
   );
 };
 
-const Icon = ({ index }) => (
-  <div className="mb-8">
-    <Visual index={index} />
-  </div>
-);
+/* O cartão do app em perspectiva: entra deitado, endireita quando o
+   assunto chega e vai girando um pouco enquanto a rolagem passa por
+   ele. É profundidade de verdade (rotateX/rotateY com perspective), mas
+   a peça é o próprio cartão do app, não uma ilustração em 3D. */
+const Icon = ({ index, t, first, last }) => {
+  const rotateX = useTransform(t, [0, 0.14, 0.86, 1], [first ? 0 : 38, 0, 0, last ? 0 : -30]);
+  const rotateY = useTransform(t, [0, 0.14, 0.5, 0.86, 1], [first ? -8 : -22, -8, 0, 8, last ? 8 : 20]);
+  const scale = useTransform(t, [0, 0.14, 0.86, 1], [first ? 1 : 0.92, 1, 1, last ? 1 : 0.94]);
+  return (
+    <div className="mb-8" style={{ perspective: 800 }}>
+      <motion.div style={{ rotateX, rotateY, scale, transformStyle: 'preserve-3d', transformOrigin: '50% 60%' }} className="drop-shadow-[0_18px_22px_rgba(29,22,17,0.14)]">
+        <Visual index={index} />
+      </motion.div>
+    </div>
+  );
+};
 
 const Slide = ({ row, index, progress }) => {
   const a = index / N;
@@ -153,7 +164,7 @@ const Slide = ({ row, index, progress }) => {
 
   return (
     <motion.li className="[grid-area:1/1]" style={{ opacity, y }} aria-hidden={undefined}>
-      <Icon index={index} />
+      <Icon index={index} t={t} first={first} last={last} />
       <p className="text-[21px] leading-snug">
         <motion.span className="strike text-ink-muted" style={{ backgroundSize: strike, color: beforeColor, transition: 'none' }}>
           <span className="sr-only">Sem a Barrakinha: </span>
