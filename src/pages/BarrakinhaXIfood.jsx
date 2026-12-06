@@ -10,7 +10,7 @@ import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import Reveal from '@/components/Reveal';
 import PlayButton from '@/components/PlayButton';
-import PracaMap from '@/components/praca/PracaMap';
+
 import FomeRace from '@/components/praca/FomeRace';
 
 
@@ -60,7 +60,6 @@ const Hero = () => (
           </Magnetic>
         </div>
       </div>
-      <PracaMap className="mx-auto hidden w-full sm:block max-w-[540px] lg:col-span-6 lg:max-w-none" />
     </div>
   </section>
 );
