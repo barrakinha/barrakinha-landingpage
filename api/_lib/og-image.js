@@ -8,6 +8,7 @@
 */
 
 import { readFile } from 'node:fs/promises';
+import { ORDERS_OPEN } from '../../src/config.js';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -192,7 +193,7 @@ export function buildStoreOgElement({ name, photoDataUri, logoDataUri }) {
             el(
               'div',
               { fontFamily: 'Archivo Body', fontSize: 30, color: NIGHT, opacity: 0.8 },
-              'Peça pelo app',
+              ORDERS_OPEN ? 'Peça pelo app' : 'Veja o cardápio no app',
             ),
             el(
               'div',

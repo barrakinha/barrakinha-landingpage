@@ -10,6 +10,7 @@ import MobileCTABar from '@/components/MobileCTABar';
 import Magnetic from '@/components/Magnetic';
 import Reveal from '@/components/Reveal';
 import PlayButton from '@/components/PlayButton';
+import { ORDERS_OPEN } from '@/config';
 
 import FomeRace from '@/components/praca/FomeRace';
 
@@ -32,9 +33,9 @@ import FomeRace from '@/components/praca/FomeRace';
   ("pode ter taxa de entrega", "depende do plano").
 
   Do nosso lado, só o que é verdade hoje: retirada na barraca, Pix no
-  app, 5% por pedido pago (mínimo R$1,25, máximo R$3) descontado da
-  barraca, sem mensalidade e
-  sem taxa pra quem compra.
+  app, e pra barraca grátis até R$1.000 em pedidos por mês (acima disso,
+  R$29,90 de mensalidade). Quem compra paga uma taxa de serviço no app:
+  não escrever "sem taxa" nem "só o preço do cardápio".
 
   Também serve pro buscador: o título tem "Barrakinha" e "iFood", e o
   FAQ responde "é com K mesmo?", que é a busca que o Google troca por
@@ -53,6 +54,7 @@ const Hero = () => (
         <p className="mt-6 max-w-[42ch] animate-enter text-[18px] leading-relaxed text-ink-muted text-pretty [animation-delay:200ms] lg:text-[19px]">
           Veja as barracas abertas aí do lado, peça, pague no Pix e busque.
           Sem entregador e sem taxa de entrega.
+          {ORDERS_OPEN ? null : ' Os pedidos pelo app chegam em breve.'}
         </p>
         <div className="mt-8 flex animate-enter flex-col gap-5 [animation-delay:300ms] sm:flex-row sm:items-center sm:gap-7">
           <Magnetic className="w-full sm:w-auto">
@@ -76,7 +78,7 @@ const rows = [
   { label: 'Como chega', us: 'Você busca na barraca', them: 'Um entregador leva até você' },
   { label: 'Taxa de entrega', us: 'Não tem', them: 'Depende da loja' },
   { label: 'Como achar', us: 'Mapa de quem está aberto agora', them: 'Lista de lojas que entregam aí' },
-  { label: 'Pra quem vende', us: '5% por pedido, no máximo R$3', them: 'A partir de 12% e mensalidade*' },
+  { label: 'Pra quem vende', us: 'Grátis até R$1.000 em pedidos por mês', them: 'A partir de 12% e mensalidade*' },
 ];
 
 /*
@@ -151,8 +153,10 @@ const ForVendors = () => (
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
         <SectionHeading
           tone="night"
-          title="Pra barraca: 5% por pedido, no máximo R$3."
-          description="Sem mensalidade e sem entregador. Mínimo de R$1,25 por pedido."
+          title="Pra barraca: grátis até R$1.000 em pedidos por mês."
+          description={ORDERS_OPEN
+            ? 'Passou disso, a mensalidade é de R$29,90.'
+            : 'Passou disso, a mensalidade é de R$29,90. Criar a conta é grátis, e hoje, antes de os pedidos abrirem, ninguém paga nada.'}
         />
         <a
           href="/vendedores"
@@ -170,11 +174,11 @@ const ForVendors = () => (
 export const faq = [
   {
     q: 'A Barrakinha é um iFood de barraca?',
-    a: 'Não, é outra coisa. Você abre o app, vê quais barracas estão abertas perto de você, pede e paga no Pix. Quando fica pronto, o app avisa e você busca na barraca. A comida não vem até você: você vai até ela.',
+    a: 'Não, é outra coisa. Você abre o app, vê quais barracas estão abertas perto de você, pede e paga no Pix. Quando fica pronto, o app avisa e você busca na barraca. A comida não vem até você: você vai até ela.' + (ORDERS_OPEN ? '' : ' Os pedidos pelo app chegam em breve.'),
   },
   {
     q: 'A Barrakinha entrega?',
-    a: 'Não. A ideia é comer na rua, perto de onde você está. Sem entregador, não tem taxa de entrega, e quem compra paga só o preço do cardápio da barraca.',
+    a: 'Não. A ideia é comer na rua, perto de onde você está. Sem entregador, não tem taxa de entrega.',
   },
   {
     q: 'É Barrakinha com K mesmo?',

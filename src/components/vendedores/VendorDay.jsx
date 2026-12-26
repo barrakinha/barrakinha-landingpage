@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import PlayButton from '@/components/PlayButton';
+import Soon from '@/components/Soon';
 import PhoneShell from '@/components/home/PhoneShell';
 import Skyline from '@/components/home/Skyline';
 import { BULBS } from '@/components/home/roteiro';
@@ -100,7 +101,7 @@ const VendorDay = () => {
             <Words text="Sua barraca no mapa do bairro." />
           </h1>
           <div className="jr-intro-side">
-            <p>Abriu a barraca, ela aparece pra quem está por perto. Sem ponto fixo e sem mensalidade.</p>
+            <p>Abriu a barraca, ela aparece pra quem está por perto. Criar a conta é grátis, sem burocracia.</p>
             <div className="jr-actions">
               <PlayButton tone="white" />
               <a href="/" className="hm-link">Quero comprar</a>
@@ -114,7 +115,7 @@ const VendorDay = () => {
               <h2>
                 <Words text={c.title} />
               </h2>
-              <p>{c.text}</p>
+              <p>{c.order ? <Soon /> : null}{c.text}</p>
             </div>
           ))}
         </div>

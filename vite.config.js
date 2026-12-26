@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { DARK_MODE_ENABLED } from './src/config.js';
+import { DARK_MODE_ENABLED, ORDERS_OPEN } from './src/config.js';
 
 /* No `npm run dev`, /vendedores (sem barra) cairia na home: o Vite só
    acha vendedores/index.html com a barra no fim. Em produção quem faz
@@ -50,8 +50,26 @@ const colorScheme = {
   },
 };
 
+/* Pedidos ainda fechados (ORDERS_OPEN em src/config.js): as descrições
+   que o buscador e o WhatsApp leem no HTML também não prometem pedido. Se
+   o texto da home mudar e a troca não achar mais o trecho, o build para. */
+const ordersSoon = {
+  name: 'orders-soon',
+  transformIndexHtml(html, { filename }) {
+    if (ORDERS_OPEN) return html;
+    const out = html
+      .replaceAll('peça pelo app e retire o pedido pronto.', 'veja o cardápio e, em breve, peça pelo app.')
+      .replaceAll('peça pelo app e retire pronto.', 'veja o cardápio e, em breve, peça pelo app.')
+      .replaceAll('pra pedir, pagar no Pix e buscar.', 'pra ver o cardápio e ir buscar. Pedido pelo app, em breve.');
+    if (out === html && filename === path.resolve(__dirname, 'index.html')) {
+      throw new Error('orders-soon: o texto da home mudou, atualize as trocas em vite.config.js');
+    }
+    return out;
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), vendorRoute, colorScheme],
+  plugins: [react(), vendorRoute, colorScheme, ordersSoon],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

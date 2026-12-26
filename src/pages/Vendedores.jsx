@@ -17,7 +17,7 @@ import MobileCTABar from '@/components/MobileCTABar';
   vista do balcão.
 
   VendorDay: abrir a barraca acende a barraca, e um pedido vai do
-  "aceitar" ao "entregue". Keep: a taxa, arrastando o valor do pedido.
+  "aceitar" ao "entregue". Keep: a notinha de quanto custa.
   SoldOut: o cardápio, com o "Acabou" funcionando. VendorShareLink: o
   link da barraca no WhatsApp. Closing: o convite.
 */
