@@ -184,7 +184,7 @@ const Journey = () => {
             <Words text="O mapa da comida de rua do seu bairro." />
           </h1>
           <div className="jr-intro-side">
-            <p>Veja quais barracas estão abertas agora perto de você, {ORDERS_OPEN ? 'peça pelo app e retire o pedido pronto na barraca.' : 'olhe o cardápio e escolha onde comer.'}</p>
+            <p>{ORDERS_OPEN ? 'Escolha uma barraca, peça pelo app e retire quando estiver pronto.' : 'Veja as barracas abertas por perto e confira o cardápio.'}</p>
             <div className="jr-actions">
               <PlayButton tone="ink" />
               <a href="/vendedores" className="hm-link">Tenho uma barraca</a>

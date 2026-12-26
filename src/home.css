@@ -1003,7 +1003,7 @@
   .jr-actions { justify-content: center; margin-top: 1.1rem; gap: 1rem; }
   .jr-actions > :first-child { width: auto; }
   .jr-actions [data-play-cta] { padding-inline: 1.15rem; gap: .625rem; }
-  .jr-actions .hm-link { font-size: .94rem; }
+  .jr-actions .hm-link { font-size: .94rem; text-decoration: none; }
   .jr-hint { display: none; }
   .jr-food-a { left: 1.4%; top: 55%; width: min(18vw, 16svh); }
   .jr-food-b { right: 1%; top: 67%; width: min(17vw, 17svh); }
