@@ -1,6 +1,5 @@
 import React from 'react';
 import { config } from '@/config';
-import { useToast } from '@/components/ui/use-toast';
 import MorphLogo from '@/components/fluid/MorphLogo';
 import { jump } from '@/lib/nav';
 import Reveal from '@/components/Reveal';
@@ -20,17 +19,6 @@ import Reveal from '@/components/Reveal';
   aparece.
 */
 const Footer = ({ modelCredit = false }) => {
-  const { toast } = useToast();
-
-
-
-  const soon = (label) => {
-    toast({
-      title: 'Ainda não está no ar',
-      description: 'Em breve.',
-    });
-  };
-
   const sections = [
     {
       title: 'Navegar',
@@ -44,14 +32,12 @@ const Footer = ({ modelCredit = false }) => {
     {
       title: 'Legal',
       items: [
-        { label: 'Termos de uso', onClick: () => soon('Os termos de uso') },
         { label: 'Política de privacidade', href: '/privacidade.html' },
       ],
     },
   ];
 
-  /* Rede que já existe leva `href` e vira link de verdade; a que não
-     existe continua avisando que ainda não está no ar. O link associa
+  /* O link associa
      o site ao perfil — é o que faz um buscador entender "Barrakinha"
      como nome próprio e não como erro de digitação de "barraquinha".
      O `sameAs` do JSON-LD em index.html declara a mesma coisa. */
@@ -59,7 +45,6 @@ const Footer = ({ modelCredit = false }) => {
     { label: 'Instagram', href: 'https://www.instagram.com/barrakinha.app/' },
     /* `x.com` e não `twitter.com`: o antigo redireciona pro novo. */
     { label: 'X', href: 'https://x.com/barrakinha_app' },
-    { label: 'TikTok' },
   ];
 
   const linkClass =
@@ -132,15 +117,7 @@ const Footer = ({ modelCredit = false }) => {
                   >
                     {social.label}
                   </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => soon(`O nosso ${social.label}`)}
-                    className="rounded text-[14px] text-night-muted/70 transition-colors duration-150 hover:text-cream"
-                  >
-                    {social.label} (em breve)
-                  </button>
-                )}
+                ) : null}
               </li>
             ))}
           </ul>

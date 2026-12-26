@@ -55,13 +55,6 @@ const sections = [
     body: (
       <>
         <p>
-          <strong className="text-ink-900">Aviso do iPhone, neste site.</strong>{' '}
-          Só o e-mail que você digita no formulário "Me avisar" (pra quem quer saber quando o app chegar no iPhone). Ele é
-          enviado a uma planilha através do Sheet Monkey, que grava os
-          dados no Google Sheets — os dois são processadores nossos, não
-          têm outro uso para o seu e-mail.
-        </p>
-        <p>
           <strong className="text-ink-900">Visitas a este site.</strong>{' '}
           Páginas abertas, botões tocados, de onde você veio (o link ou a
           campanha, como um QR code) e o tipo de aparelho e navegador.
@@ -117,9 +110,6 @@ const sections = [
         </li>
         <li>Processar pagamentos e o repasse a vendedores.</li>
         <li>Avisar sobre o andamento de um pedido.</li>
-        <li>
-          Avisar quem deixou o e-mail quando o app chegar no iPhone.
-        </li>
         <li>Saber quantas pessoas visitam o site e por onde chegam.</li>
         <li>Corrigir problemas e melhorar os serviços.</li>
         <li>Cumprir obrigações legais, fiscais e regulatórias.</li>
@@ -140,10 +130,6 @@ const sections = [
           <li>
             <strong className="text-ink-900">Expo</strong> — envio das
             notificações push.
-          </li>
-          <li>
-            <strong className="text-ink-900">Sheet Monkey e Google Sheets</strong>{' '}
-            — recebimento e guarda dos e-mails do aviso do iPhone deste site.
           </li>
           <li>
             <strong className="text-ink-900">PostHog e Vercel</strong> —
@@ -183,9 +169,7 @@ const sections = [
       <p>
         Dados de conta ficam guardados enquanto ela estiver ativa. Dados de
         pedido e pagamento são mantidos pelo prazo exigido pela legislação
-        fiscal e cível aplicável, mesmo após o encerramento da conta. O
-        e-mail do aviso do iPhone fica guardado até o app chegar na App
-        Store ou até você pedir a remoção, o que vier primeiro. Depois desses
+        fiscal e cível aplicável, mesmo após o encerramento da conta. Depois desses
         prazos, os dados são apagados ou anonimizados.
       </p>
     ),
