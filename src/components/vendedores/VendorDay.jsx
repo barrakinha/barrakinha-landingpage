@@ -101,7 +101,7 @@ const VendorDay = () => {
             <Words text="Sua barraca no mapa do bairro." />
           </h1>
           <div className="jr-intro-side">
-            <p>Abriu a barraca, ela aparece pra quem está por perto. Sem ponto fixo e sem mensalidade.</p>
+            <p>Abriu a barraca, ela aparece pra quem está por perto. Sem ponto fixo e sem burocracia.</p>
             <div className="jr-actions">
               <PlayButton tone="white" />
               <a href="/" className="hm-link">Quero comprar</a>

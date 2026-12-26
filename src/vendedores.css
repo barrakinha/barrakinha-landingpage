@@ -84,7 +84,7 @@
   left: calc(var(--u) * 20);
   top: calc(var(--u) * 617.6);
   width: calc(var(--u) * 371.4);
-  height: calc(var(--u) * 158.7);
+  height: calc(var(--u) * 52);
   border-radius: calc(var(--u) * 16);
   background: calc(var(--u) * -20) calc(var(--u) * -617.6) / calc(var(--u) * 411.43) auto no-repeat;
 }
@@ -94,7 +94,7 @@
   transition-delay: 0.45s;
 }
 
-/* --------------------------------------------------------------- a taxa */
+/* ----------------------------------------------------------- a mensalidade */
 .kp {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 400px);

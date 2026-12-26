@@ -33,9 +33,9 @@ import FomeRace from '@/components/praca/FomeRace';
   ("pode ter taxa de entrega", "depende do plano").
 
   Do nosso lado, só o que é verdade hoje: retirada na barraca, Pix no
-  app, 5% por pedido pago (mínimo R$1,25, máximo R$3) descontado da
-  barraca, sem mensalidade e
-  sem taxa pra quem compra.
+  app, e pra barraca grátis até R$1.000 em pedidos por mês (acima disso,
+  R$29,90 de mensalidade). Quem compra paga uma taxa de serviço no app:
+  não escrever "sem taxa" nem "só o preço do cardápio".
 
   Também serve pro buscador: o título tem "Barrakinha" e "iFood", e o
   FAQ responde "é com K mesmo?", que é a busca que o Google troca por
@@ -78,7 +78,7 @@ const rows = [
   { label: 'Como chega', us: 'Você busca na barraca', them: 'Um entregador leva até você' },
   { label: 'Taxa de entrega', us: 'Não tem', them: 'Depende da loja' },
   { label: 'Como achar', us: 'Mapa de quem está aberto agora', them: 'Lista de lojas que entregam aí' },
-  { label: 'Pra quem vende', us: '5% por pedido, no máximo R$3', them: 'A partir de 12% e mensalidade*' },
+  { label: 'Pra quem vende', us: 'Grátis até R$1.000 em pedidos por mês', them: 'A partir de 12% e mensalidade*' },
 ];
 
 /*
@@ -153,8 +153,8 @@ const ForVendors = () => (
       <div className="mx-auto w-full max-w-6xl px-5 lg:px-8">
         <SectionHeading
           tone="night"
-          title="Pra barraca: 5% por pedido, no máximo R$3."
-          description="Sem mensalidade e sem entregador. Mínimo de R$1,25 por pedido."
+          title="Pra barraca: grátis até R$1.000 em pedidos por mês."
+          description="Passou disso, a mensalidade é de R$29,90."
         />
         <a
           href="/vendedores"
@@ -176,7 +176,7 @@ export const faq = [
   },
   {
     q: 'A Barrakinha entrega?',
-    a: 'Não. A ideia é comer na rua, perto de onde você está. Sem entregador, não tem taxa de entrega, e quem compra paga só o preço do cardápio da barraca.',
+    a: 'Não. A ideia é comer na rua, perto de onde você está. Sem entregador, não tem taxa de entrega.',
   },
   {
     q: 'É Barrakinha com K mesmo?',
