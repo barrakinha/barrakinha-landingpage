@@ -96,94 +96,107 @@
 
 /* --------------------------------------------------------------- a taxa */
 .kp {
-  padding: clamp(6rem, 17svh, 10rem) max(32px, calc((100vw - 1216px) / 2)) clamp(6rem, 16svh, 10rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: 3rem clamp(3rem, 6vw, 6rem);
+  min-height: 100svh;
+  padding: 7rem max(32px, calc((100vw - 1216px) / 2)) 6rem;
+  overflow: hidden;
   background: var(--mustard);
 }
-.hm .kp h2 { font-size: clamp(1.75rem, 2.7vw, 2.6rem); letter-spacing: -0.025em; }
-.kp-net {
-  display: block;
-  margin: 0.12em 0 0.2em -0.05em;
-  font: 800 min(17vw, 260px) / 0.92 Archivo, system-ui, sans-serif;
-  font-stretch: 125%;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
+.kp h2 { font-size: min(5.4vw, 88px); }
+.kp-foods {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: clamp(1.75rem, 5svh, 3.5rem) -0.75rem clamp(1.75rem, 5svh, 3.25rem);
 }
-.kp-bar {
-  --h: clamp(64px, 7vw, 96px);
-  --x: calc(var(--h) + (100% - var(--h)) * var(--at));
+.kp-food {
   position: relative;
-  height: var(--h);
-  border-radius: 99px;
-  background: #ffdc8c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
 }
-.kp-bar:has(:focus-visible) { outline: 3px solid var(--night); outline-offset: 4px; }
-.kp-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--x);
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--night);
-}
-/* a taxa é a fatia laranja, em escala, encostada no botão */
-.kp-fill i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: var(--h);
-  width: calc((100% - var(--h)) * var(--fee));
-  background: var(--brasa);
-}
-.kp-knob {
-  position: absolute;
-  top: 0;
-  left: calc(var(--x) - var(--h));
-  width: var(--h);
-  height: var(--h);
-  border: 7px solid var(--night);
-  border-radius: 50%;
-  background: #fff;
-  pointer-events: none;
-}
-.kp-knob::before,
-.kp-knob::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  margin-top: -5.5px;
-  border: solid var(--night);
-  border-width: 3px 0 0 3px;
-}
-.kp-knob::before { left: 28%; rotate: -45deg; }
-.kp-knob::after { right: 28%; rotate: 135deg; }
-.kp-bar input {
+.kp-food b { font-weight: 700; }
+.kp-food > span:last-child { font-weight: 500; font-variant-numeric: tabular-nums; }
+.kp-pic { position: relative; width: 100%; height: min(13vw, 24svh, 190px); margin-bottom: 0.6rem; }
+.kp-pic img {
   position: absolute;
   inset: 0;
-  z-index: 1;
   width: 100%;
   height: 100%;
-  margin: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 14px rgb(110 50 0 / 0.3));
+  scale: 0.4;
   opacity: 0;
-  cursor: grab;
-  touch-action: pan-y;
+  transition: scale 0.7s calc(0.1s + var(--i) * 70ms) var(--spring), opacity 0.2s calc(0.1s + var(--i) * 70ms), translate 0.35s var(--swift);
 }
-.kp-bar input:active { cursor: grabbing; }
-.kp-bar input::-webkit-slider-thumb { width: var(--h); height: var(--h); }
-.kp-bar input::-moz-range-thumb { width: var(--h); height: var(--h); }
-.kp-foot {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 27em);
-  gap: 2rem 4rem;
-  margin-top: 1.75rem;
-  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+.kp.is-seen .kp-pic img { scale: 0.94; opacity: 1; }
+@media (hover: hover) { .kp-food:hover img { translate: 0 -8px; } }
+.kp-pic .jr-hand { z-index: 1; --u: 1px; left: 50%; top: 50%; margin: -4px 0 0 -25px; transform: none; }
+.kp-rule {
+  max-width: 36em;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   font-weight: 500;
   line-height: 1.45;
+  text-wrap: pretty;
 }
-.kp-sum { display: flex; flex-wrap: wrap; align-content: start; gap: 0.25rem 2.5rem; }
-.kp-sum b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* a notinha: papel serrilhado em cima e embaixo */
+.kp-note {
+  filter: drop-shadow(0 26px 26px rgb(110 50 0 / 0.26));
+  transform: translateY(60px) rotate(9deg);
+  opacity: 0;
+  transition: transform 1s 0.15s var(--spring), opacity 0.25s 0.15s;
+}
+.kp.is-seen .kp-note { transform: rotate(2.5deg); opacity: 1; }
+.kp-paper {
+  --t: 12px;
+  padding: 2.4rem 1.75rem 2.6rem;
+  background: #fff;
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--t) * 2) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--t) * 2) 51% repeat-x;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(var(--t) * 2) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--t) * 2) 51% repeat-x;
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.kp-paper li { overflow: hidden; }
+.kp-paper li div { display: flex; align-items: center; height: 44px; }
+.kp-paper li span:last-child { margin-left: auto; }
+.kp-paper li button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  border-radius: 50%;
+}
+.kp-paper li button::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: linear-gradient(var(--night), var(--night)) 50% 50% / 10px 2px no-repeat #f6f1ed;
+  transition: background-color 0.15s;
+}
+@media (hover: hover) { .kp-paper li button:hover::before { background-color: #ffdfcf; } }
+.kp-paper dl { margin-top: 0.75rem; padding-top: 1rem; border-top: 2px dashed #dccfc5; }
+.kp-paper dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; }
+.kp-paper .kp-net { display: block; padding-top: 1.1rem; }
+.kp-net dt { font-weight: 700; }
+.kp-net dd {
+  color: #b23a0a;
+  font: 800 clamp(2.9rem, 4.4vw, 4rem) / 1.05 Archivo, system-ui, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transform-origin: 0 60%;
+  animation: kp-count 0.45s var(--spring);
+}
+@keyframes kp-count { from { transform: scale(0.88); } }
 
 /* ------------------------------------------------------------- o cardápio */
 .so,
@@ -253,9 +266,9 @@
   height: calc(var(--u) * 24);
   background: url(/app/vd-count.webp) 0 calc(var(--u) * -24 * var(--n)) / 100% auto;
 }
-.so-phone[data-idle] .jr-hand { opacity: 1; translate: 0; transition: opacity 0.25s 1.2s, translate 0.7s 1.2s var(--swift); }
-.so-phone[data-idle] .jr-hand svg { animation: jr-press 2.4s 1.8s ease-in-out infinite; }
-.so-phone[data-idle] .jr-hand i { animation: jr-touch 2.4s 1.8s ease-out infinite; }
+[data-idle]:not(.jr-stage) .jr-hand { opacity: 1; translate: 0; transition: opacity 0.25s 1.2s, translate 0.7s 1.2s var(--swift); }
+[data-idle]:not(.jr-stage) .jr-hand svg { animation: jr-press 2.4s 1.8s ease-in-out infinite; }
+[data-idle]:not(.jr-stage) .jr-hand i { animation: jr-touch 2.4s 1.8s ease-out infinite; }
 
 /* ----------------------------------------------------------------- o link */
 .sl { background: var(--brasa); }
@@ -285,10 +298,16 @@
   .vd .jr-chapter h2 { font-size: min(9.6vw, 5.6svh, 64px); }
   .vd-stall { width: min(98vw, 56svh); }
 
-  .kp { padding: 6rem 20px; }
-  .kp-net { font-size: 18vw; margin: 0.2em 0 0.3em -0.04em; }
-  .kp-foot { grid-template-columns: 1fr; gap: 1.25rem; }
-  .kp-sum { justify-content: space-between; gap: 0.25rem 1rem; }
+  .kp { grid-template-columns: 1fr; gap: 2rem; min-height: 0; padding: 5.5rem 20px; }
+  .kp h2 { font-size: min(11.4vw, 76px); }
+  .kp-main { display: contents; }
+  .kp-foods { margin: 0 -8px; }
+  .kp-food { font-size: clamp(0.8125rem, 2.4vw, 1.0625rem); }
+  .kp-pic { height: min(22vw, 170px); margin-bottom: 0.35rem; }
+  .kp-pic .jr-hand { --u: 0.72px; margin: -2px 0 0 -18px; }
+  .kp-note { width: min(100%, 400px); margin: 0 auto; }
+  .kp-paper { padding: 1.9rem 1.4rem 2.1rem; }
+  .kp-rule { order: 1; }
 
   .so, .sl { grid-template-columns: 1fr; gap: 3.5rem; padding: 6rem 20px; }
   .so h2, .sl h2 { font-size: min(11.4vw, 76px); }
@@ -305,6 +324,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .so-phone .ph { transform: none !important; }
-  .so-row, .cl-stall, .so-phone .jr-hand { transition: none !important; }
+  .kp-net dd { animation: none; }
+  .so-row, .cl-stall, .kp-note, .kp-pic img, .so-phone .jr-hand, .kp .jr-hand { transition: none !important; }
   .vd-row, .vd-stall .jr-stall { animation-duration: 1ms !important; animation-delay: 0s !important; }
 }
