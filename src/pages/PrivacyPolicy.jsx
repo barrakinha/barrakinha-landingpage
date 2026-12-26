@@ -20,14 +20,14 @@ import MorphLogo from '@/components/fluid/MorphLogo';
   IMPORTANTE — antes de publicar:
   Pedir revisão de um advogado. Este texto foi redigido com base no
   que o produto faz hoje (cadastro por nome/e-mail/telefone, login por
-  código, localização, pedidos, pagamento via Stripe, push via Expo,
+  código, localização, pedidos, Pix via AbacatePay, push via Expo,
   lista de espera via Sheet Monkey/Google Sheets) — não é
   aconselhamento jurídico.
 */
 
 const LEGAL_ENTITY_PLACEHOLDER = 'MATEUS T SARTORIO, CNPJ 68.383.640/0001-61';
 const CONTACT_EMAIL = 'contato@barrakinha.com';
-const LAST_UPDATED = '1º de dezembro de 2026';
+const LAST_UPDATED = '26 de dezembro de 2026';
 
 const sections = [
   {
@@ -62,6 +62,13 @@ const sections = [
           têm outro uso para o seu e-mail.
         </p>
         <p>
+          <strong className="text-ink-900">Visitas a este site.</strong>{' '}
+          Páginas abertas, botões tocados, de onde você veio (o link ou a
+          campanha, como um QR code) e o tipo de aparelho e navegador.
+          Serve pra contar visitas, sem dizer quem você é. Fica com o
+          PostHog e a Vercel Analytics.
+        </p>
+        <p>
           <strong className="text-ink-900">Cadastro no app.</strong> Nome,
           e-mail e telefone, para criar sua conta. O login é por código
           enviado por SMS ao seu telefone — não guardamos senha.
@@ -79,12 +86,10 @@ const sections = [
           e horários de cada pedido feito pelo app.
         </p>
         <p>
-          <strong className="text-ink-900">Pagamento.</strong> Pagamentos
-          são processados diretamente pela Stripe. Não guardamos número de
-          cartão — esses dados ficam só com a Stripe, sob as políticas de
-          segurança dela (padrão PCI-DSS). Para vendedores, o cadastro de
-          recebimento é feito pela própria Stripe (Stripe Connect), que
-          coleta os dados bancários e de identificação necessários.
+          <strong className="text-ink-900">Pagamento.</strong> O pagamento é
+          por Pix, processado pela AbacatePay. Para vendedores, enviamos a
+          ela o nome e o CPF ou CNPJ, pra criar a conta que recebe o valor
+          das vendas.
         </p>
         <p>
           <strong className="text-ink-900">Notificações.</strong> Um token
@@ -115,6 +120,7 @@ const sections = [
         <li>
           Avisar quem deixou o e-mail quando o app chegar no iPhone.
         </li>
+        <li>Saber quantas pessoas visitam o site e por onde chegam.</li>
         <li>Corrigir problemas e melhorar os serviços.</li>
         <li>Cumprir obrigações legais, fiscais e regulatórias.</li>
       </ul>
@@ -128,7 +134,7 @@ const sections = [
         <p>Compartilhamos dados só com quem precisa deles para o serviço funcionar:</p>
         <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-sand-300">
           <li>
-            <strong className="text-ink-900">Stripe</strong> — processamento
+            <strong className="text-ink-900">AbacatePay</strong> — processamento
             de pagamento e repasse a vendedores.
           </li>
           <li>
@@ -138,6 +144,10 @@ const sections = [
           <li>
             <strong className="text-ink-900">Sheet Monkey e Google Sheets</strong>{' '}
             — recebimento e guarda dos e-mails do aviso do iPhone deste site.
+          </li>
+          <li>
+            <strong className="text-ink-900">PostHog e Vercel</strong> —
+            contagem das visitas a este site.
           </li>
           <li>
             <strong className="text-ink-900">Autoridades</strong> — quando
@@ -157,9 +167,9 @@ const sections = [
     title: 'Transferência internacional',
     body: (
       <p>
-        Alguns desses fornecedores processam dados fora do Brasil (Stripe e
-        Expo têm infraestrutura nos Estados Unidos, por exemplo). Nesses
-        casos, exigimos que a transferência siga um dos mecanismos
+        Alguns desses fornecedores processam dados fora do Brasil (Expo,
+        PostHog e Vercel têm infraestrutura nos Estados Unidos, por
+        exemplo). Nesses casos, exigimos que a transferência siga um dos mecanismos
         previstos no art. 33 da LGPD — como cláusulas contratuais
         padrão ou a adesão do fornecedor a um nível de proteção
         equivalente.
@@ -232,11 +242,10 @@ const sections = [
     title: 'Cookies neste site',
     body: (
       <p>
-        Este site não usa cookies de rastreamento ou de publicidade. O
-        único dado tratado aqui é o e-mail que você mesmo digita no
-        formulário do aviso do iPhone. Se isso mudar — por exemplo, com a
-        entrada de uma ferramenta de análise de audiência —, esta seção é
-        atualizada antes.
+        Este site não usa cookies de rastreamento ou de publicidade. As
+        ferramentas que contam as visitas (PostHog e Vercel Analytics)
+        funcionam sem gravar cookies no seu aparelho. Se isso mudar, esta
+        seção é atualizada antes.
       </p>
     ),
   },
