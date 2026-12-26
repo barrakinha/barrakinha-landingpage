@@ -105,6 +105,9 @@ export const PINS = [
   { id: 'tapioca', x: 134, y: 58 },
 ].map((pin) => ({ ...pin, left: ORIGIN[0] + pin.x - 31, top: ORIGIN[1] + pin.y - 60 }));
 
+/* As lâmpadas do varal da barraca, em % da imagem. */
+export const BULBS = [[6.6, 21.7], [14.5, 24], [22.8, 25.9], [31.3, 27.1], [40.2, 27.5], [49.5, 27.2], [59.2, 26.4]];
+
 /*
   A luz do dia. A página começa às cinco da tarde e termina de noite:
   o céu escurece, o sol desce atrás das casas e as janelas acendem.

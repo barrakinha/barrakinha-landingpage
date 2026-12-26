@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
-import SectionHeading from '@/components/SectionHeading';
 import { EASE_OUT } from '@/lib/motion';
 
 /*
@@ -9,7 +8,8 @@ import { EASE_OUT } from '@/lib/motion';
   e a capa da barraca (a capa é gerada em api/og). Quem toca abre a
   barraca no app, ou cai na Play Store se ainda não tem o app.
 
-  A cena é uma conversa (ver Bubble): a barraca manda o link, a pessoa
+  A cena é uma conversa (ver Bubble): alguém pergunta se está aberto,
+  a barraca manda o link, a pessoa
   lê, digita e responde que já pediu. A capa, o título e
   a descrição são os de verdade, gerados pra barraca de teste das
   capturas do app (Espetinhos do Pedro, na Praça Cívica).
@@ -23,10 +23,11 @@ const Ticks = ({ read }) => (
   </svg>
 );
 
-const Typing = () => (
+const Typing = forwardRef((_, ref) => (
   <motion.div
+    ref={ref}
     aria-hidden="true"
-    className="mr-auto mt-2 flex w-fit gap-1 rounded-[10px] bg-white px-3 py-2.5"
+    className="mr-auto mt-2 flex w-fit gap-1 rounded-[18px] bg-white px-3 py-2.5"
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, transition: { duration: 0.1 } }}
@@ -40,7 +41,8 @@ const Typing = () => (
       />
     ))}
   </motion.div>
-);
+));
+Typing.displayName = 'Typing';
 
 /*
   A conversa: a barraca manda só o link, a pessoa do outro
@@ -77,11 +79,15 @@ const Bubble = () => {
   const read = stage >= 1;
 
   return (
-    <div ref={ref} className="mx-auto w-full max-w-[380px] rounded-[10px] bg-[#E9E1D6] p-4 sm:p-5">
+    <div ref={ref} className="mx-auto w-full max-w-[420px] rounded-[32px] bg-[#E9E1D6] p-4 sm:p-5">
       <div className="flex min-h-[470px] flex-col justify-end">
+        <div className="mb-2 mr-auto max-w-[80%] rounded-[18px] bg-white px-3 py-2 text-ink">
+          <p className="text-[14px] leading-snug">Oi! Tá aberto hoje?</p>
+          <p className="text-right text-[11px] text-ink-muted">18:01</p>
+        </div>
         {/* A barraca manda o link. */}
-        <motion.div className="ml-auto w-[88%] rounded-[10px] bg-[#D9FDD3] p-1.5 text-ink" {...enter(T.link, 'bottom right')}>
-          <div className="overflow-hidden rounded-[8px] bg-white/70">
+        <motion.div className="ml-auto w-[88%] rounded-[18px] bg-[#D9FDD3] p-1.5 text-ink" {...enter(T.link, 'bottom right')}>
+          <div className="overflow-hidden rounded-[13px] bg-white/70">
             {/* A capa de verdade: saída do mesmo gerador de api/og, com a
                 barraca de teste das capturas do app. */}
             <picture className="block aspect-[1.91/1] bg-ember">
@@ -117,7 +123,7 @@ const Bubble = () => {
             /* Quem recebeu responde. */
             <motion.div
               key="resposta"
-              className="mr-auto mt-2 max-w-[80%] rounded-[10px] bg-white px-3 py-2 text-ink"
+              className="mr-auto mt-2 max-w-[80%] rounded-[18px] bg-white px-3 py-2 text-ink"
               initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.45, ease: EASE_OUT }}
@@ -134,18 +140,12 @@ const Bubble = () => {
 };
 
 const VendorShareLink = () => (
-  <section className="section grain bg-paper text-ink">
-    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 lg:grid-cols-12 lg:gap-10 lg:px-8">
-      <div className="lg:col-span-6">
-        <SectionHeading
-          title="Um link só da sua barraca"
-          description="Mande no WhatsApp, no Instagram ou no status. O link aparece com o nome e a capa da barraca, e quem toca abre ela direto no app."
-        />
-      </div>
-      <div className="lg:col-span-5 lg:col-start-8">
-        <Bubble />
-      </div>
+  <section className="sl" data-tone="brasa">
+    <div className="sl-copy">
+      <h2>Um link só da sua barraca.</h2>
+      <p>Mande no WhatsApp, no Instagram ou no status. Ele aparece com o nome e a capa da barraca, e quem toca abre ela direto no app.</p>
     </div>
+    <Bubble />
   </section>
 );
 

@@ -691,7 +691,7 @@
   transform-origin: 50% 100%;
   transition: transform 0.6s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.35s, visibility 0s 0.6s;
 }
-.jr-stage.is-night .jr-stall {
+.jr-stage[data-night] .jr-stall {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -699,7 +699,7 @@
 }
 .jr-stall img { position: relative; width: 100%; height: auto; }
 .jr-stall .jr-stall-on { position: absolute; inset: 0; opacity: 0; }
-.jr-stage.is-night .jr-stall-on { animation: jr-power 0.9s 0.75s linear both; }
+.jr-stage[data-night] .jr-stall-on { animation: jr-power 0.9s 0.75s linear both; }
 @keyframes jr-power {
   0% { opacity: 0; } 12% { opacity: 0.9; } 18% { opacity: 0.15; } 34% { opacity: 0.2; } 42% { opacity: 1; } 50% { opacity: 0.55; } 62%, 100% { opacity: 1; }
 }
@@ -713,7 +713,7 @@
   background: radial-gradient(closest-side, rgb(255 168 66 / 0.34), rgb(255 150 50 / 0.12) 55%, transparent);
   opacity: 0;
 }
-.jr-stage.is-night .jr-stall-floor { animation: jr-power 0.9s 0.75s linear both; }
+.jr-stage[data-night] .jr-stall-floor { animation: jr-power 0.9s 0.75s linear both; }
 .jr-stall i {
   position: absolute;
   width: 17%;
@@ -724,7 +724,7 @@
   mix-blend-mode: screen;
   opacity: 0;
 }
-.jr-stage.is-night .jr-stall i { animation: jr-power 0.8s calc(0.72s + var(--i) * 70ms) linear both; }
+.jr-stage[data-night] .jr-stall i { animation: jr-power 0.8s calc(0.72s + var(--i) * 70ms) linear both; }
 
 .jr-stage[data-away] * { animation-play-state: paused !important; }
 
