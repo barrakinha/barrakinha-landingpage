@@ -112,8 +112,7 @@ export const Touch = ({ step, hot, tap, nudge, travel, onPin }) => (
    quadro. Os dois primeiros precisam ser constantes de módulo. */
 export const useCena = ({ root, stage, steps, last, paint }) => {
   const live = useRef({ p: 0, step: 0, chapter: 0 });
-  const travelling = useRef(0);
-  const waiting = useRef(0);
+  const cancelTravel = useRef(null);
 
   const [step, setStep] = useState(0);
   const [chapter, setChapter] = useState(0);
@@ -215,7 +214,15 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
       pointer.y = (event.clientY / size.h) * 2 - 1;
       if (visible) wake();
     };
+    const resetPointer = () => {
+      pointer.x = pointer.y = 0;
+      if (visible) wake();
+    };
     const onReduce = () => {
+      if (reduce.matches) {
+        resetPointer();
+        pointer.sx = pointer.sy = 0;
+      }
       setStill(reduce.matches);
       wake();
     };
@@ -236,17 +243,18 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener('pointermove', onPointer, { passive: true });
+    document.documentElement.addEventListener('pointerleave', resetPointer);
     reduce.addEventListener('change', onReduce);
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(waiting.current);
+      cancelTravel.current?.();
       clearTimeout(quiet);
-      travelling.current += 1;
       watcher.disconnect();
       resizer.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointer);
+      document.documentElement.removeEventListener('pointerleave', resetPointer);
       reduce.removeEventListener('change', onReduce);
     };
   }, [root, stage, steps, last]);
@@ -254,38 +262,40 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
   /* Leva a rolagem até um ponto da história. Qualquer gesto da pessoa
      cancela a viagem: quem manda na página é ela. */
   const travel = useCallback((to) => {
-    clearTimeout(waiting.current);
+    cancelTravel.current?.();
     const el = root.current;
     const start = window.scrollY;
     const end = el.getBoundingClientRect().top + start + (to / last) * (el.offsetHeight - stage.current.clientHeight);
-    const id = (travelling.current += 1);
+    let frame;
+    let waiting;
     const jump = (y) => window.scrollTo({ top: y, behavior: 'instant' });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       jump(end);
       return;
     }
-    const time = clamp(Math.abs(end - start) * 1.1, 420, 1300);
+    const time = clamp(Math.abs(end - start) * 0.85, 360, 1100);
     const stop = () => {
-      travelling.current += 1;
-      clearTimeout(waiting.current);
+      cancelAnimationFrame(frame);
+      cancelTravel.current = null;
+      clearTimeout(waiting);
       ['wheel', 'touchstart', 'keydown'].forEach((name) => window.removeEventListener(name, stop));
     };
+    cancelTravel.current = stop;
     ['wheel', 'touchstart', 'keydown'].forEach((name) => window.addEventListener(name, stop, { passive: true }));
     const began = performance.now();
     const move = (now) => {
-      if (travelling.current !== id) return;
       const t = clamp((now - began) / time);
-      jump(lerp(start, end, t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2));
-      if (t < 1) requestAnimationFrame(move);
+      jump(lerp(start, end, smooth(t)));
+      if (t < 1) frame = requestAnimationFrame(move);
       else {
-        waiting.current = setTimeout(() => {
+        waiting = setTimeout(() => {
           const { hot } = steps[live.current.step];
           stop();
           if (hot.quiet && hot.to > to) travel(hot.to);
         }, 1900);
       }
     };
-    requestAnimationFrame(move);
+    frame = requestAnimationFrame(move);
   }, [root, stage, steps, last]);
 
   /* Tocou fora do botão: a mão aparece na hora e balança. */

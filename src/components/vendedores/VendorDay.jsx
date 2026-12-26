@@ -28,8 +28,8 @@ const VendorDay = () => {
     const pose = poseAt(POSES[mode], p);
     if (calm) Object.assign(pose, { rx: 0, ry: 0, rz: 0 });
     const loose = calm ? 0 : 1;
-    const rx = pose.rx - pointer.sy * 5 * loose;
-    const ry = pose.ry + pointer.sx * 7 * loose;
+    const rx = pose.rx - pointer.sy * 2.5 * loose;
+    const ry = pose.ry + pointer.sx * 4 * loose;
     phone.current.style.transform = `translate3d(${(pose.x * size.w) / 100}px, ${(pose.y * size.h) / 100}px, 0) perspective(1500px) scale(${pose.s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${pose.rz}deg)`;
 
     const at = poseAt(STALL[mode], p);

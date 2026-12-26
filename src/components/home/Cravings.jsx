@@ -7,10 +7,10 @@ import React, { useEffect, useRef, useState } from 'react';
   cardápio: por isso nada de preço nem de nome de barraca.
 */
 const ITEMS = [
-  { id: 'espetinho', name: 'Espetinho', turn: 14 },
+  { id: 'espetinho', name: 'Espetinho', turn: 5 },
   { id: 'pastel', name: 'Pastel', turn: -8 },
-  { id: 'acai', name: 'Açaí', turn: 6 },
-  { id: 'milho', name: 'Milho', turn: -14 },
+  { id: 'acai', name: 'Açaí', turn: -3 },
+  { id: 'milho', name: 'Milho', turn: -4 },
   { id: 'coxinha', name: 'Coxinha', turn: 8 },
 ];
 
@@ -28,7 +28,7 @@ const Cravings = () => {
 
   useEffect(() => {
     if (!seen || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = setInterval(() => setActive((i) => (i + 1) % ITEMS.length), 1900);
+    const timer = setInterval(() => setActive((i) => (i + 1) % ITEMS.length), 2900);
     return () => clearInterval(timer);
   }, [seen, held]);
 

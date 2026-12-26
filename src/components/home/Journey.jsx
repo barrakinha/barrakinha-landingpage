@@ -23,7 +23,6 @@ const FOODS = [
   { id: 'acai', className: 'jr-food-b', drift: [18, -34, 26] },
   { id: 'coxinha', className: 'jr-food-c', drift: [-26, -20, 60] },
   { id: 'milho', className: 'jr-food-d', drift: [24, -58, -50] },
-  { id: 'pastel', className: 'jr-food-e', drift: [30, -14, 44] },
 ];
 
 const Journey = () => {
@@ -38,8 +37,8 @@ const Journey = () => {
     const pose = poseAt(size.tall ? POSES.tall : POSES.wide, p);
     if (calm) Object.assign(pose, { rx: 0, ry: 0, rz: 0 });
     const loose = calm ? 0 : 1 - smooth(clamp(p - 5.3));
-    const rx = pose.rx - pointer.sy * 5 * loose;
-    const ry = pose.ry + pointer.sx * 7 * loose;
+    const rx = pose.rx - pointer.sy * 2.5 * loose;
+    const ry = pose.ry + pointer.sx * 4 * loose;
     phone.current.style.transform = `translate3d(${(pose.x * size.w) / 100}px, ${(pose.y * size.h) / 100}px, 0) perspective(1500px) scale(${pose.s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${pose.rz}deg)`;
     // no capítulo do mapa os pinos ficam de pé sobre a tela deitada
     const stand = calm ? 0 : smooth(clamp(p / 0.82)) * (1 - smooth(clamp((p - 1.3) / 0.48)));
@@ -64,17 +63,17 @@ const Journey = () => {
 
     const out = clamp((p - 0.06) / 0.4);
     intro.current.style.opacity = String(1 - out);
-    intro.current.style.transform = calm ? '' : `translate3d(0, ${-out * size.h * 0.16}px, 0)`;
+    intro.current.style.transform = calm ? '' : `translate3d(0, ${-smooth(out) * size.h * 0.09}px, 0)`;
     intro.current.style.visibility = out >= 1 ? 'hidden' : '';
 
-    const go = calm ? 0 : clamp(p / 0.95);
+    const go = calm ? 0 : smooth(clamp(p / 0.86));
     foods.current.forEach((el, i) => {
       if (!el) return;
       const [dx, dy, turn] = FOODS[i].drift;
       const lean = (i % 2 ? 1 : -1) * (0.7 + i * 0.25);
-      el.style.transform = `translate3d(${(dx * go * size.w) / 100 + pointer.sx * lean * 14}px, ${(dy * go * size.h) / 100 + pointer.sy * lean * 12}px, 0) rotate(${turn * go}deg)`;
-      el.style.opacity = String(1 - clamp((p - 0.5) / 0.4));
-      el.style.visibility = p > 0.92 ? 'hidden' : '';
+      el.style.transform = `translate3d(${(dx * go * size.w) / 100 + pointer.sx * lean * 8}px, ${(dy * go * size.h) / 100 + pointer.sy * lean * 7}px, 0) rotate(${turn * go}deg)`;
+      el.style.opacity = String(1 - smooth(clamp((p - 0.16) / 0.47)));
+      el.style.visibility = p > 0.63 ? 'hidden' : '';
     });
   };
 
@@ -96,11 +95,11 @@ const Journey = () => {
     const flight = img.animate(
       [
         { transform: `translate3d(${312 * u}px, ${370 * u}px, 60px) rotate(20deg) scale(.55)`, opacity: 0 },
-        { transform: `translate3d(${282 * u}px, ${270 * u}px, 150px) rotate(-60deg) scale(1.15)`, opacity: 1, offset: 0.38, easing: 'cubic-bezier(.5,0,.9,.5)' },
-        { transform: `translate3d(${30 * u}px, ${715 * u}px, 40px) rotate(-250deg) scale(.22)`, opacity: 1, offset: 0.94 },
-        { transform: `translate3d(${30 * u}px, ${715 * u}px, 20px) rotate(-260deg) scale(.1)`, opacity: 0 },
+        { transform: `translate3d(${282 * u}px, ${270 * u}px, 150px) rotate(-16deg) scale(1.04)`, opacity: 1, offset: 0.38, easing: 'cubic-bezier(.5,0,.9,.5)' },
+        { transform: `translate3d(${30 * u}px, ${715 * u}px, 40px) rotate(-62deg) scale(.22)`, opacity: 1, offset: 0.94 },
+        { transform: `translate3d(${30 * u}px, ${715 * u}px, 20px) rotate(-66deg) scale(.1)`, opacity: 0 },
       ],
-      { duration: 820, delay: 90, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' },
+      { duration: 630, delay: 60, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' },
     );
     flight.onfinish = () => img.remove();
     flight.oncancel = () => img.remove();
@@ -130,7 +129,9 @@ const Journey = () => {
             }}
           >
             <i />
-            <img src={`/app/pin_${pin.id === 'espeto' ? 'espeto_big' : pin.id}.webp`} alt="" width="62" height="72" />
+            <span className="jr-marker">
+              <img src="/app/stall-on.webp" alt="" width="1253" height="1081" />
+            </span>
           </span>
         ))}
       </div>

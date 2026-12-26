@@ -106,13 +106,16 @@ const ORIGIN = [205.7, 454];
 export const PINS = [
   { id: 'espeto', x: 62, y: -78 },
   { id: 'pastel', x: -104, y: -168 },
-  { id: 'acai', x: 118, y: -196 },
+  { id: 'acai', x: 111, y: -225 },
   { id: 'milho', x: -128, y: 22 },
   { id: 'tapioca', x: 134, y: 58 },
 ].map((pin) => ({ ...pin, left: ORIGIN[0] + pin.x - 31, top: ORIGIN[1] + pin.y - 60 }));
 
 /* As lâmpadas do varal da barraca, em % da imagem. */
-export const BULBS = [[6.6, 21.7], [14.5, 24], [22.8, 25.9], [31.3, 27.1], [40.2, 27.5], [49.5, 27.2], [59.2, 26.4]];
+export const BULBS = [
+  [17.03, 29.07], [25.68, 32.25], [34.33, 34.58], [42.99, 36.06],
+  [51.64, 36.69], [60.29, 36.46], [68.95, 35.39],
+];
 
 /*
   A luz do dia. A página começa às cinco da tarde e termina de noite:
@@ -144,22 +147,22 @@ export const DARK_FROM = 2.52;
 */
 export const POSES = {
   wide: [
-    { x: 0, y: 40, s: 1, rx: 10, ry: 0, rz: 0 },
-    { x: 19, y: 2, s: 1.04, rx: 50, ry: 0, rz: -28 },
+    { x: 0, y: 37, s: 1, rx: 6, ry: 0, rz: 0 },
+    { x: 19, y: 2, s: 1, rx: 46, ry: 0, rz: -22 },
     { x: -20, y: 3.5, s: 1, rx: 6, ry: 20, rz: -2 },
     { x: 20, y: 3.5, s: 1, rx: 6, ry: -20, rz: 2 },
     { x: -20, y: 3.5, s: 1, rx: 6, ry: 20, rz: -2 },
     { x: 20, y: 3.5, s: 1, rx: 6, ry: -20, rz: 2 },
-    { x: 39.5, y: 13, s: 0.62, rx: 6, ry: -24, rz: 4 },
+    { x: 38, y: 12, s: 0.58, rx: 6, ry: -24, rz: 4 },
   ],
   tall: [
-    { x: 0, y: 47, s: 1, rx: 8, ry: 0, rz: 0 },
-    { x: 0, y: 11, s: 0.87, rx: 48, ry: 0, rz: -24 },
+    { x: 0, y: 39, s: 0.96, rx: 5, ry: 0, rz: 0 },
+    { x: 0, y: 11, s: 0.85, rx: 44, ry: 0, rz: -18 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: 12, rz: -1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: -12, rz: 1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: 12, rz: -1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: -12, rz: 1.5 },
-    { x: 28, y: 11, s: 0.52, rx: 5, ry: -18, rz: 4 },
+    { x: 28, y: 14, s: 0.5, rx: 5, ry: -18, rz: 4 },
   ],
 };
 
