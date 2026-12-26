@@ -15,7 +15,6 @@ const ITEMS = [
   ['Barraca no mapa', 'Grátis'],
   ['Cardápio no app', 'Grátis'],
   ['Link pra divulgar', 'Grátis'],
-  ['Pedidos pelo app', ORDERS_OPEN ? 'Grátis' : 'Em breve'],
 ];
 const FOODS = ['milho', 'espetinho', 'acai', 'pastel', 'coxinha'];
 
