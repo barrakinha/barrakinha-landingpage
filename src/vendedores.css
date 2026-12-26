@@ -193,36 +193,43 @@
   transition: transform 1.4s var(--swift);
 }
 .so.is-seen .so-phone .ph { transform: perspective(1500px) rotateX(7deg) rotateY(-18deg) rotateZ(3deg); }
+/* A área de toque fica no vidro. Só o cartão sobe, sem passar por trás
+   da captura do cardápio quando volta ao repouso. */
 .so-row {
   position: absolute;
   left: calc(var(--u) * 20);
   top: calc(var(--u) * var(--y));
   width: calc(var(--u) * 371.4);
   height: calc(var(--u) * 106);
-  overflow: hidden;
   border-radius: calc(var(--u) * 16);
+  transform-style: preserve-3d;
   transform: translateZ(2px);
-  transition: transform 0.6s var(--spring), box-shadow 0.4s;
 }
-.so-row span {
+.so-tile, .so-tile::after {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   background: url(/app/vd-menu0.webp) calc(var(--u) * -20) calc(var(--u) * var(--y) * -1) / calc(var(--u) * 411.43) auto;
 }
-.so-row span + span { background-image: url(/app/vd-menu4.webp); opacity: 0; transition: opacity 0.25s; }
-.so-row.is-out span + span { opacity: 1; }
-.so-row.is-hit,
-.so-row:focus-visible {
-  transform: translateZ(calc(var(--u) * 46)) scale(1.06);
-  box-shadow: 0 calc(var(--u) * 22) calc(var(--u) * 40) rgb(31 12 4 / 0.34);
+.so-tile {
+  transition: transform 0.24s var(--swift), box-shadow 0.24s;
 }
+.so-tile::after {
+  content: '';
+  background-image: url(/app/vd-menu4.webp);
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.so-row[aria-pressed="true"] .so-tile::after { opacity: 1; }
 @media (hover: hover) {
-  .so-row:hover {
-    transform: translateZ(calc(var(--u) * 46)) scale(1.06);
-    box-shadow: 0 calc(var(--u) * 22) calc(var(--u) * 40) rgb(31 12 4 / 0.34);
+  .so-row:hover .so-tile {
+    transform: translateZ(calc(var(--u) * 30)) scale(1.035);
+    box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 26) rgb(31 12 4 / 0.24);
   }
 }
-.so-row:active { transform: translateZ(calc(var(--u) * 20)) scale(1.02); transition-duration: 0.12s; }
+.so-row:active .so-tile { transform: translateZ(calc(var(--u) * 10)) scale(1.01); transition-duration: 0.1s; }
+.hm .so-row:focus-visible { outline: 2px solid var(--brasa); outline-offset: 1px; }
 .so-count {
   position: absolute;
   left: calc(var(--u) * 16);
@@ -279,6 +286,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .so-phone .ph { transform: none !important; }
-  .so-row, .cl-stall, .kp-note, .kp-foods img, .kp-net dd, .so-phone .jr-hand { transition: none !important; }
+  .so-tile, .so-tile::after, .cl-stall, .kp-note, .kp-foods img, .kp-net dd, .so-phone .jr-hand { transition: none !important; }
   .vd-row, .vd-stall .jr-stall { animation-duration: 1ms !important; animation-delay: 0s !important; }
 }

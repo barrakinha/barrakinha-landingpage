@@ -22,7 +22,7 @@ const SoldOut = () => {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
   const [out, setOut] = useState([false, false, false, false]);
-  const [last, setLast] = useState(null);
+  const [touched, setTouched] = useState(false);
   const count = out.filter(Boolean).length;
 
   useEffect(() => {
@@ -33,7 +33,7 @@ const SoldOut = () => {
 
   const toggle = (i) => {
     setOut((list) => list.map((v, k) => (k === i ? !v : v)));
-    setLast({ i, key: performance.now() });
+    setTouched(true);
   };
 
   return (
@@ -45,7 +45,7 @@ const SoldOut = () => {
         </h2>
         <p>Fez mais, outro toque e volta. Fotos, itens e preços você também muda pelo celular.</p>
       </div>
-      <div className="so-phone" data-idle={seen && last === null ? '' : undefined}>
+      <div className="so-phone" data-idle={seen && !touched ? '' : undefined}>
         <PhoneShell
           lifted={
             <>
@@ -53,17 +53,16 @@ const SoldOut = () => {
                 <button
                   key={item.name}
                   type="button"
-                  className={`so-row ${out[i] ? 'is-out' : ''} ${last?.i === i ? 'is-hit' : ''}`}
+                  className="so-row"
                   style={{ '--y': item.y }}
                   aria-pressed={out[i]}
                   aria-label={`${item.name}: ${out[i] ? 'esgotado, tocar pra voltar' : 'disponível, tocar quando acabar'}`}
                   onClick={() => toggle(i)}
                 >
-                  <span />
-                  <span />
+                  <span className="so-tile" />
                 </button>
               ))}
-              {last === null ? <Hand hot={HINT} /> : null}
+              {!touched ? <Hand hot={HINT} /> : null}
             </>
           }
         >
