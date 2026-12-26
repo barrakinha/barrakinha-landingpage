@@ -54,7 +54,6 @@ const Hero = () => (
         <p className="mt-6 max-w-[42ch] animate-enter text-[18px] leading-relaxed text-ink-muted text-pretty [animation-delay:200ms] lg:text-[19px]">
           Veja as barracas abertas aí do lado, peça, pague no Pix e busque.
           Sem entregador e sem taxa de entrega.
-          {ORDERS_OPEN ? null : ' Os pedidos pelo app chegam em breve.'}
         </p>
         <div className="mt-8 flex animate-enter flex-col gap-5 [animation-delay:300ms] sm:flex-row sm:items-center sm:gap-7">
           <Magnetic className="w-full sm:w-auto">
@@ -156,7 +155,7 @@ const ForVendors = () => (
           title="Pra barraca: grátis até R$1.000 em pedidos por mês."
           description={ORDERS_OPEN
             ? 'Passou disso, a mensalidade é de R$29,90.'
-            : 'Passou disso, a mensalidade é de R$29,90. Criar a conta é grátis, e hoje, antes de os pedidos abrirem, ninguém paga nada.'}
+            : 'Passou disso, a mensalidade é de R$29,90. Criar a conta é grátis.'}
         />
         <a
           href="/vendedores"
@@ -174,7 +173,7 @@ const ForVendors = () => (
 export const faq = [
   {
     q: 'A Barrakinha é um iFood de barraca?',
-    a: 'Não, é outra coisa. Você abre o app, vê quais barracas estão abertas perto de você, pede e paga no Pix. Quando fica pronto, o app avisa e você busca na barraca. A comida não vem até você: você vai até ela.' + (ORDERS_OPEN ? '' : ' Os pedidos pelo app chegam em breve.'),
+    a: 'Não, é outra coisa. Você abre o app, vê quais barracas estão abertas perto de você, pede e paga no Pix. Quando fica pronto, o app avisa e você busca na barraca. A comida não vem até você: você vai até ela.',
   },
   {
     q: 'A Barrakinha entrega?',

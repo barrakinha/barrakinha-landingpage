@@ -39,7 +39,7 @@ const VendorCall = () => {
         <p>
           {ORDERS_OPEN
             ? 'Abriu a barraca, ela aparece pra quem está por perto, e os pedidos chegam no seu celular.'
-            : 'Criar a conta é grátis. Abriu a barraca, ela aparece pra quem está por perto. Em breve, os pedidos também chegam no seu celular.'}
+            : 'Criar a conta é grátis. Abriu a barraca, ela aparece pra quem está por perto.'}
         </p>
         <a href="/vendedores" className="hm-button">Ver como funciona pra quem vende</a>
       </div>
