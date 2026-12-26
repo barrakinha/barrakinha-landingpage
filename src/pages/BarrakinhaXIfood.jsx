@@ -154,7 +154,9 @@ const ForVendors = () => (
         <SectionHeading
           tone="night"
           title="Pra barraca: grátis até R$1.000 em pedidos por mês."
-          description="Passou disso, a mensalidade é de R$29,90."
+          description={ORDERS_OPEN
+            ? 'Passou disso, a mensalidade é de R$29,90.'
+            : 'Passou disso, a mensalidade é de R$29,90. Criar a conta é grátis, e hoje, antes de os pedidos abrirem, ninguém paga nada.'}
         />
         <a
           href="/vendedores"

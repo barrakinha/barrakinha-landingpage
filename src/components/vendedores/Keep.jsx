@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Hand } from '@/components/home/cena';
+import { ORDERS_OPEN } from '@/config';
 
 /*
   "Quanto custa pra você": a pessoa toca nas comidas, os pedidos do mês
@@ -72,7 +73,10 @@ const Keep = () => {
           ))}
         </div>
         <p className="kp-rule">
-          Grátis até R$&nbsp;1.000 em pedidos por mês. Passou disso, a mensalidade é
+          {ORDERS_OPEN
+            ? 'Criar a conta é grátis, e continua grátis'
+            : 'Criar a conta é grátis, e hoje você não paga nada. Quando os pedidos pelo app abrirem, continua grátis'}{' '}
+          até R$&nbsp;1.000 em pedidos por mês. Passou disso, a mensalidade é
           de R$&nbsp;29,90.
         </p>
       </div>
