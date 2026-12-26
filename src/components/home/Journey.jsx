@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import PlayButton from '@/components/PlayButton';
 import { ORDERS_OPEN } from '@/config';
 import PhoneShell from './PhoneShell';
-import { Touch, Words, clamp, css, palette, poseAt, shade, smooth, useCena } from './cena';
+import { Touch, Words, clamp, css, palette, poseAt, sceneScroll, shade, smooth, useCena } from './cena';
 import QrCheck from './QrCheck';
 import Skyline from './Skyline';
 import { BULBS, CHAPTERS, DARK_FROM, LAST, ORDERS, PINS, POSES, SCREENS, SKY, STEPS, SUN } from './roteiro';
@@ -14,6 +14,7 @@ import { BULBS, CHAPTERS, DARK_FROM, LAST, ORDERS, PINS, POSES, SCREENS, SKY, ST
   O motor (rolagem, toque, mão) está em cena.jsx; aqui ficam o desenho
   da cena e o que aparece em cada passo.
 */
+const scroll = sceneScroll(LAST, STEPS.find((step) => step.screen === 'vendor').at, STEPS[STEPS.length - 1].at);
 const sky = palette(SKY);
 const sun = palette(SUN);
 
@@ -76,7 +77,7 @@ const Journey = () => {
     });
   };
 
-  const { step, chapter, ready, still, tap, nudge, setNudge, travel } = useCena({ root, stage, steps: STEPS, last: LAST, paint });
+  const { step, chapter, ready, still, tap, nudge, setNudge, travel } = useCena({ root, stage, steps: STEPS, scroll, paint });
   const s = STEPS[step];
 
   /* Item somado: um espetinho pula da foto pra sacola. */
@@ -164,7 +165,7 @@ const Journey = () => {
   );
 
   return (
-    <section ref={root} id="top" className="jr jr-home" data-tone="sky">
+    <section ref={root} style={scroll.style} id="top" className="jr jr-home" data-tone="sky">
       <span id="pra-quem-compra" className="jr-anchor" />
       <div ref={stage} className={`jr-stage ${ready ? 'is-ready' : ''} ${step >= 5 ? 'is-dark' : ''}`}>
         <div aria-hidden="true" className="jr-sun" />

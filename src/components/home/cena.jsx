@@ -25,6 +25,19 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 
+// Reserva mais rolagem só no trecho com várias ações consecutivas.
+// A conversão inversa mantém os toques alinhados aos passos do roteiro.
+export function sceneScroll(last, from, to) {
+  const extra = (to - from) * 0.3;
+  const length = last + extra;
+  return {
+    style: { '--extra-scroll': extra / last },
+    length,
+    position: (p) => p + clamp((p - from) / (to - from)) * extra,
+    progress: (distance) => distance - clamp((distance - from) / (to - from + extra)) * extra,
+  };
+}
+
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 export const palette = (stops) => {
   const list = stops.map(([p, hex]) => [p, rgb(hex)]);
@@ -108,9 +121,9 @@ export const Touch = ({ step, hot, tap, nudge, travel, onPin }) => (
   </>
 );
 
-/* `steps` e `last` vêm do roteiro da cena; `paint(p, ctx)` desenha o
+/* `steps` e `scroll` vêm do roteiro da cena; `paint(p, ctx)` desenha o
    quadro. Os dois primeiros precisam ser constantes de módulo. */
-export const useCena = ({ root, stage, steps, last, paint }) => {
+export const useCena = ({ root, stage, steps, scroll, paint }) => {
   const live = useRef({ p: 0, step: 0, chapter: 0 });
   const cancelTravel = useRef(null);
 
@@ -153,7 +166,7 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
         tall: window.matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)').matches,
       };
     };
-    const target = () => clamp((window.scrollY - size.top) / size.span) * last;
+    const target = () => scroll.progress(clamp((window.scrollY - size.top) / size.span) * scroll.length);
 
     const sync = (p) => {
       let next = 0;
@@ -259,7 +272,7 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
       document.documentElement.removeEventListener('pointerleave', resetPointer);
       reduce.removeEventListener('change', onReduce);
     };
-  }, [root, stage, steps, last]);
+  }, [root, stage, steps, scroll]);
 
   /* Leva a rolagem até um ponto da história. Qualquer gesto da pessoa
      cancela a viagem: quem manda na página é ela. */
@@ -267,7 +280,10 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
     cancelTravel.current?.();
     const el = root.current;
     const start = window.scrollY;
-    const end = el.getBoundingClientRect().top + start + (to / last) * (el.offsetHeight - stage.current.clientHeight);
+    const top = el.getBoundingClientRect().top + start;
+    const unit = (el.offsetHeight - stage.current.clientHeight) / scroll.length;
+    const from = scroll.progress((start - top) / unit);
+    const end = top + scroll.position(to) * unit;
     let frame;
     let waiting;
     const jump = (y) => window.scrollTo({ top: y, behavior: 'instant' });
@@ -275,7 +291,7 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
       jump(end);
       return;
     }
-    const time = clamp(Math.abs(end - start) * 1.1, 420, 1300);
+    const time = clamp(Math.abs(to - from) * unit * 1.1, 420, 1300);
     const stop = () => {
       cancelAnimationFrame(frame);
       cancelTravel.current = null;
@@ -288,7 +304,7 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
     const move = (now) => {
       const t = clamp((now - began) / time);
       const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-      jump(lerp(start, end, eased));
+      jump(top + scroll.position(lerp(from, to, eased)) * unit);
       if (t < 1) frame = requestAnimationFrame(move);
       else {
         waiting = setTimeout(() => {
@@ -299,7 +315,7 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
       }
     };
     frame = requestAnimationFrame(move);
-  }, [root, stage, steps, last]);
+  }, [root, stage, steps, scroll]);
 
   /* Tocou fora do botão: a mão aparece na hora e balança. */
   useEffect(() => {

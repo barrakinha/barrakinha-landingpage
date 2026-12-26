@@ -195,15 +195,17 @@
 /* ------------------------------------------------- palco e horizonte */
 .jr {
   position: relative;
-  height: 780vh;
+  --base-height: 780vh;
+  --stage-height: max(560px, 100svh);
+  height: calc(var(--base-height) + (var(--base-height) - var(--stage-height)) * var(--extra-scroll, 0));
 }
-.jr-anchor { position: absolute; top: calc((780vh - 100vh) / 6); }
+.jr-anchor { position: absolute; top: calc((var(--base-height) - var(--stage-height)) / 6); }
 .jr-stage {
   --u: calc(min(76svh, 60vw, 780px) / 914.29);
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: var(--stage-height);
   min-height: 560px;
   overflow: hidden;
   background: var(--mustard);
@@ -913,8 +915,7 @@
 
 /* ------------------------------------------------- tela em pé (celular) */
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-  .jr { height: 700vh; }
-  .jr-anchor { top: 100vh; }
+  .jr { --base-height: 700vh; }
   .jr-stage {
     --pin-angle: 18deg;
     --u: calc(min(clamp(48svh, 100svh - 330px, 62svh), 144vw, 760px) / 914.29);
@@ -987,8 +988,8 @@
 }
 @media (max-width: 899px) and (orientation: portrait) {
   /* A barra do navegador muda de altura durante a rolagem. */
+  .jr { --stage-height: max(560px, 100dvh); }
   .jr-home .jr-stage {
-    height: 100dvh;
     --u: calc(min(124vw, 64dvh, 100dvh - 250px) / 914.29);
   }
   .jr-home .jr-chapter { top: max(70px, 9dvh); }

@@ -3,7 +3,7 @@ import PlayButton from '@/components/PlayButton';
 import PhoneShell from '@/components/home/PhoneShell';
 import Skyline from '@/components/home/Skyline';
 import { BULBS } from '@/components/home/roteiro';
-import { Touch, Words, clamp, css, palette, poseAt, shade, smooth, useCena } from '@/components/home/cena';
+import { Touch, Words, clamp, css, palette, poseAt, sceneScroll, shade, smooth, useCena } from '@/components/home/cena';
 import { CARD, CHAPTERS, HOME, LAST, ORDER, POSES, SKY, STALL, STEPS, SUN } from './roteiro';
 
 /*
@@ -12,6 +12,7 @@ import { CARD, CHAPTERS, HOME, LAST, ORDER, POSES, SKY, STALL, STEPS, SUN } from
   diante os dois andam juntos: o pedido chega no app, o espetinho sai
   no balcão. O motor é o mesmo da home (home/cena.jsx).
 */
+const scroll = sceneScroll(LAST, STEPS.find((step) => step.screen === 'new').at, STEPS[STEPS.length - 1].at);
 const sky = palette(SKY);
 const sun = palette(SUN);
 
@@ -55,7 +56,7 @@ const VendorDay = () => {
     intro.current.style.visibility = out >= 1 ? 'hidden' : '';
   };
 
-  const { step, chapter, ready, tap, nudge, setNudge, travel } = useCena({ root, stage, steps: STEPS, last: LAST, paint });
+  const { step, chapter, ready, tap, nudge, setNudge, travel } = useCena({ root, stage, steps: STEPS, scroll, paint });
   const { screen, hot } = STEPS[step];
   const inOrder = ORDER.includes(screen);
   const order = inOrder ? screen : 'ask';
@@ -76,7 +77,7 @@ const VendorDay = () => {
   );
 
   return (
-    <section ref={root} id="top" className="jr vd" data-tone="sky">
+    <section ref={root} style={scroll.style} id="top" className="jr vd" data-tone="sky">
       <div ref={stage} className={`jr-stage is-dark ${ready ? 'is-ready' : ''} ${step ? 'is-open' : ''}`}>
         <div aria-hidden="true" className="jr-sun" />
         <Skyline />

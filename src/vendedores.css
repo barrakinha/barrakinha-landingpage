@@ -6,7 +6,7 @@
 */
 
 /* --------------------------------------------------------------- a cena */
-.vd { height: 660vh; }
+.vd { --base-height: 660vh; }
 .vd .jr-stage { background: #7a2509; }
 .vd .jr-intro h1 { max-width: 10.5em; font-size: min(7.4vw, 13.4svh, 140px); }
 .vd .jr-chapter { width: min(37vw, 600px); }
@@ -263,7 +263,7 @@
 .is-seen .cl-stall { transform: translate(-50%, 0); }
 
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-  .vd { height: 600vh; }
+  .vd { --base-height: 600vh; }
   .vd .jr-intro h1 { font-size: min(11vw, 7.2svh, 78px); }
   .vd .jr-chapter { width: auto; }
   .vd .jr-chapter h2 { font-size: min(9.3vw, 5.1svh, 64px); }
@@ -282,6 +282,15 @@
 
   .cl-vendor { padding-bottom: 82vw; }
   .cl-stall { width: 96vw; bottom: -4%; }
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  .vd .jr-stage {
+    --u: calc(min(134vw, 64dvh, 100dvh - 250px) / 914.29);
+  }
+  .vd .jr-chapter { top: max(70px, 9dvh); }
+  .vd .jr-chapter h2 { font-size: min(8.4vw, 4.15dvh, 56px); font-stretch: 108%; }
+  .vd .jr-chapter p { margin-top: .5rem; font-size: clamp(.9rem, 3.9vw, 1.15rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
