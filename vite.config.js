@@ -44,7 +44,7 @@ const colorScheme = {
         '<meta name="color-scheme" content="light dark" />',
       )
       .replace(
-        '<meta name="theme-color" content="#F85A35" />',
+        '<meta name="theme-color" content="#EC5512" />',
         '<meta name="theme-color" content="#F85A35" media="(prefers-color-scheme: light)" />\n    <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)" />',
       );
   },

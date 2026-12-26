@@ -9,7 +9,8 @@
 
   1. Sem degradê, sem sombra, sem brilho. Separação é filete
      (1px de `--line`), espaço ou troca de superfície, nunca elevação.
-  2. Um raio só, 10px, em tudo que tem canto.
+  2. Um raio só, 10px, em tudo que tem canto; botão é cápsula, como
+     no app.
   3. Três superfícies: papel, laranja chapado e noite. O laranja pinta
      só os dois momentos de convite (hero e lista de espera); no resto
      ele é acento.
@@ -19,17 +20,37 @@
      normal no resto.
 */
 
+/*
+  Archivo (títulos, com o eixo de largura) e Figtree (texto), as duas
+  fontes do app, servidas daqui mesmo: sem pedido a outro domínio antes
+  do título aparecer.
+*/
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    /* Valores do `global.css` do app do vendedor, em RGB. */
-    --paper: 251 247 242;        /* #FBF7F2 */
-    --paper-raised: 244 238 231; /* #F4EEE7 */
-    --ink: 29 22 17;             /* #1D1611 */
-    --ink-muted: 107 101 96;     /* #6B6560 */
+    /* Valores do design system do app (src/design-system), em RGB. */
+    --paper: 255 255 255;        /* #FFFFFF */
+    --paper-raised: 246 241 236; /* #F6F1EC */
+    --ink: 31 22 17;             /* #1F1611 */
+    --ink-muted: 110 98 90;      /* #6E625A */
     --line: 239 231 222;         /* #EFE7DE */
     --line-strong: 223 213 201;  /* #DFD5C9 */
-    --ember: 248 90 53;          /* #F85A35 */
-    --ember-text: 196 61 28;     /* #C43D1C — 4,6:1 sobre o papel */
+    --ember: 236 85 18;          /* #EC5512, a "brasa" do app */
+    --ember-text: 176 60 12;     /* #B03C0C — 6,2:1 sobre o papel */
 
     --background: 33 50% 97%;
     --foreground: 24 27% 9%;
@@ -148,7 +169,7 @@
     a resposta do próprio dedo.
   */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded bg-ink px-5 font-semibold text-paper;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 font-semibold text-paper;
     transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
   }
 
@@ -163,7 +184,7 @@
   /* O mesmo botão, fixo em noite: é o que vai em cima do laranja, que
      não muda com o modo do sistema. */
   .btn-night {
-    @apply inline-flex items-center justify-center gap-2 rounded bg-night px-5 font-semibold text-cream;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-night px-5 font-semibold text-cream;
     transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
   }
 
@@ -179,12 +200,12 @@
      branco: tinta sobre #F85A35 dá 5,4:1; branco daria 3:1, abaixo do
      mínimo pra texto desse tamanho. */
   .btn-ember {
-    @apply inline-flex items-center justify-center gap-2 rounded bg-ember px-5 font-semibold text-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember px-5 font-semibold text-ink;
     transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
   }
 
   .btn-ember:hover {
-    background-color: #ef4d27;
+    background-color: #d2480c;
   }
 
   .btn-ember:active {

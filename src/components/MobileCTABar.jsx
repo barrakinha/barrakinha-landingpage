@@ -75,9 +75,9 @@ const MobileCTABar = () => {
           animate={{ y: 0 }}
           exit={{ y: '100%' }}
           transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-          className="glass pb-safe fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-paper/90 px-5 pt-3 backdrop-blur-md md:hidden"
+          className="pb-safe fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-paper px-5 pt-3 md:hidden"
         >
-          <span className="min-w-0 text-[14px] leading-tight text-ink-muted">
+          <span className="min-w-0 text-[15px] font-semibold leading-tight text-ink">
             Já no Google Play
           </span>
           <a

@@ -28,12 +28,44 @@ const links = [
   creme (16,8:1). O anel de foco também vira branco (`.header-ember`,
   em index.css): o anel laranja padrão sumiria aqui.
 
+  Na home (`flush`) não há letreiro: o header fica transparente sobre a
+  cena de abertura e, dali pra baixo, veste a cor da seção que está
+  atrás dele. As cores moram em home.css (`.hd-*`).
+
   O menu do celular entra e sai pelo mesmo caminho, num fade de 200ms.
   Sem cascata por item: são dois links, e esperar por eles não informa
   nada.
 */
-const Header = () => {
+const Header = ({ flush = false }) => {
   const [open, setOpen] = useState(false);
+  const [tone, setTone] = useState('sky');
+
+  /* `flush`: que seção (`data-tone`) está passando atrás do header. */
+  useEffect(() => {
+    if (!flush) return undefined;
+    const sections = [...document.querySelectorAll('[data-tone]')];
+    let queued = 0;
+    const read = () => {
+      queued = 0;
+      const under = sections.filter((el) => el.getBoundingClientRect().top <= 32).pop();
+      const tone = under ? under.dataset.tone : 'sky';
+      // a cena sobe no fim: antes de as janelas acesas passarem atrás do
+      // menu, ele ganha o fundo da noite
+      const leaving = tone === 'sky' && under && under.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+      setTone(leaving ? 'night' : tone);
+    };
+    const onScroll = () => {
+      if (!queued) queued = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(queued);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [flush]);
   const [pending, setPending] = useState(null);
 
   /* Menu aberto trava a rolagem do fundo e fecha no Esc — sem isso, o
@@ -94,8 +126,10 @@ const Header = () => {
 
   return (
     <>
-      <header className="header-ember grain fixed inset-x-0 top-0 z-50 bg-ember text-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:px-8">
+      <header
+        className={flush ? `hd hd-${open ? 'open' : tone} fixed inset-x-0 top-0 z-50` : 'header-ember fixed inset-x-0 top-0 z-50 bg-ember text-white'}
+      >
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 lg:px-8">
           <a
             href="/#top"
             onClick={(event) => go(event, '/#top')}
@@ -103,8 +137,8 @@ const Header = () => {
           >
             {/* O selo usa a cor do texto do header (`text-white`), igual ao
                 nome do lado: branco sobre o laranja. */}
-            <MorphLogo size={36} hover className="shrink-0 text-white" />
-            <span className="text-[17px] font-bold tracking-[-0.02em] text-white">
+            <MorphLogo size={36} hover className="shrink-0 text-current" />
+            <span className="text-[17px] font-bold tracking-[-0.02em]">
               Barrakinha
             </span>
           </a>
@@ -115,7 +149,7 @@ const Header = () => {
                 key={link.href}
                 href={link.href}
                 onClick={(event) => go(event, link.href)}
-                className="rounded text-[14px] font-medium text-white underline-offset-4 decoration-2 hover:underline"
+                className="rounded text-[15px] font-semibold underline-offset-4 decoration-2 hover:underline"
               >
                 {link.label}
               </a>
@@ -124,7 +158,7 @@ const Header = () => {
               href={config.playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-night h-10 text-[14px]"
+              className={flush ? 'hd-cta' : 'btn-night h-10 text-[14px]'}
             >
               Baixar o app
             </a>
@@ -147,7 +181,7 @@ const Header = () => {
                 <motion.span
                   key={index}
                   aria-hidden="true"
-                  className="absolute left-0 block h-[2px] w-full bg-white"
+                  className="absolute left-0 block h-[2px] w-full bg-current"
                   style={{ top: 'calc(50% - 0.75px)' }}
                   initial={false}
                   animate={

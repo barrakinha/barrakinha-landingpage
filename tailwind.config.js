@@ -100,11 +100,10 @@ module.exports = {
 					foreground: 'hsl(var(--card-foreground))',
 				},
 			},
-			/* Uma família só, a do app. A hierarquia sai de peso, tamanho e
-			   entrelinha juntos, não de uma segunda fonte. */
+			/* As duas famílias do app: Archivo nos títulos, Figtree no texto. */
 			fontFamily: {
 				display: ['Archivo', 'system-ui', 'sans-serif'],
-				sans: ['Archivo', 'system-ui', 'sans-serif'],
+				sans: ['Figtree', 'system-ui', 'sans-serif'],
 			},
 			/* Tracking por tamanho: negativo no grande, zero no corpo,
 			   levemente positivo no rótulo pequeno. Um valor fixo pra tudo

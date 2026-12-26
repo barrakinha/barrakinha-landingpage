@@ -17,8 +17,8 @@ import FomeRace from '@/components/praca/FomeRace';
 /*
   /barrakinha-x-ifood — a página de comparação.
 
-  Versão "na praça": abre com o mapa de verdade da Praça Cívica
-  (PracaMap, no mesmo desenho do mapa de quem vende), o "x" grande entre as duas marcas, a corrida da fome presa na rolagem (FomeRace)
+  Versão "na praça": abre com as comidas da home, depois a corrida da
+  fome presa na rolagem (FomeRace)
   e depois a comparação, a barraca e o FAQ.
 
   A pergunta que todo mundo faz é "é tipo um iFood?". A resposta não
@@ -59,6 +59,12 @@ const Hero = () => (
             <PlayButton />
           </Magnetic>
         </div>
+      </div>
+      {/* a comida que está na praça, as mesmas peças da home */}
+      <div aria-hidden="true" className="relative hidden h-[440px] lg:col-span-6 lg:block">
+        <img src="/app/f-espetinho.webp" alt="" className="absolute left-[14%] top-[2%] h-[92%] w-auto max-w-none" />
+        <img src="/app/f-acai.webp" alt="" className="absolute right-[4%] top-[4%] h-[72%] w-auto max-w-none" />
+        <img src="/app/f-pastel.webp" alt="" className="absolute bottom-[-4%] right-[22%] h-[42%] w-auto max-w-none" />
       </div>
     </div>
   </section>

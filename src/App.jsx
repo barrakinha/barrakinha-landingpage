@@ -1,39 +1,38 @@
 import React from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import '@/home.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
-import Hero from '@/components/Hero';
-import HowItWorks from '@/components/HowItWorks';
-import BeforeAfter from '@/components/BeforeAfter';
-import DownloadCTA from '@/components/DownloadCTA';
+import Journey from '@/components/home/Journey';
+import Cravings from '@/components/home/Cravings';
+import VendorCall from '@/components/home/VendorCall';
+import Closing from '@/components/home/Closing';
 import Footer from '@/components/Footer';
 import MobileCTABar from '@/components/MobileCTABar';
 
 /*
-  A página alterna as três superfícies da marca: header laranja → hero
-  em papel com a barraquinha (e um "Veja como funciona" no pé, no
-  lugar da antiga faixa das comidas) → pra quem compra (os três passos do app) em papel → antes e
-  depois em papel → lista de espera no laranja → rodapé noite.
+  A home é um pedido só, do fim de tarde à noite.
 
-  Sem barra de progresso de rolagem: o navegador já mostra onde a
-  pessoa está, e uma segunda barra colorida no topo era só mais uma
-  coisa se mexendo.
+  Journey: hero e "como funciona" numa cena contínua, em que a rolagem
+  (ou o toque no celular) leva o pedido do mapa até a barraca, enquanto
+  o sol se põe. Cravings segue na noite; VendorCall amanhece na
+  mostarda; Closing fecha no laranja da marca.
+
+  O header não tem fundo próprio aqui: ele toma a cor da seção que está
+  passando embaixo (ver Header, `flush`).
 */
 function App() {
   return (
     <>
-      <div className="min-h-screen bg-paper">
-        <Header />
+      <div className="hm">
+        <Header flush />
         <main>
-          <Hero />
-          <HowItWorks />
-          <BeforeAfter />
-          <DownloadCTA />
+          <Journey />
+          <Cravings />
+          <VendorCall />
+          <Closing />
         </main>
         <Footer />
-        {/* Barra de ação fixa na base, só no celular — ver
-            MobileCTABar. No desktop o botão do header cumpre esse
-            papel, e ali ele está visível o tempo todo. */}
         <MobileCTABar />
       </div>
       <Toaster />

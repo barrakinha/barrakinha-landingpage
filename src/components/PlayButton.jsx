@@ -6,13 +6,20 @@ import { config } from '@/config';
   O botão de baixar no Google Play, um só pra página inteira (hero,
   fecho e as outras páginas), no lugar de um botão de texto genérico.
 
-  Laranja chapado como os outros botões da marca, com o triângulo do
-  Play em tinta e duas linhas: o "Disponível no" miúdo e o nome da
-  loja em letra firme. O triângulo é um desenho simples nosso, não o
+  Chapado como os outros botões da marca, com o triângulo do Play e
+  duas linhas: o "Disponível no" miúdo e o nome da
+  loja em letra firme. `tone` troca a superfície conforme o fundo: laranja
+  no papel, tinta na mostarda, branco no laranja. O triângulo é um desenho simples nosso, não o
   logo colorido do Google. `data-play-cta` é como a barra fixa do
   celular (MobileCTABar) sabe que há um botão de baixar na tela.
 */
-const PlayButton = ({ className = '' }) => (
+const TONES = {
+  ember: 'bg-ember text-white hover:bg-[#d2480c]',
+  ink: 'bg-night text-white hover:bg-[#33261e]',
+  white: 'bg-white text-night hover:bg-[#fff3ea]',
+};
+
+const PlayButton = ({ className = '', tone = 'ember' }) => (
   <SpringPress
     as="a"
     href={config.playStoreUrl}
@@ -20,7 +27,7 @@ const PlayButton = ({ className = '' }) => (
     rel="noopener noreferrer"
     data-play-cta
     aria-label="Baixar no Google Play"
-    className={`inline-flex h-14 w-full items-center justify-start gap-3.5 sm:justify-center rounded bg-ember px-6 text-white transition-colors duration-150 hover:bg-[#ef4d27] active:scale-[0.97] sm:w-auto ${className}`}
+    className={`inline-flex h-14 w-full items-center justify-start gap-3.5 sm:justify-center rounded-full pl-6 pr-7 transition-colors duration-150 active:scale-[0.97] ${TONES[tone]} sm:w-auto ${className}`}
   >
     <svg viewBox="0 0 24 26" aria-hidden="true" className="h-[26px] w-6 shrink-0">
       <path
