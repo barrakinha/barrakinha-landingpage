@@ -596,22 +596,28 @@
 @keyframes jr-wave { from { opacity: 0.9; transform: scale(0.8); } to { opacity: 0; transform: scale(3.2); } }
 
 /* a mão que mostra onde tocar. A ponta do dedo cai no meio do botão; nos
-   largos, mais pro canto, pra não tampar o texto (`--ax`, `--ay`). Com o
-   mapa deitado ela fica de pé no chão, como os pinos. */
+   largos, mais pro canto, pra não tampar o texto (`--ax`, `--ay`). */
 .jr-hand {
   position: absolute;
-  left: calc(var(--u) * (var(--x) + var(--w) * var(--ax, 0.5) - 25));
-  top: calc(var(--u) * (var(--y) + var(--h) * var(--ay, 0.5) - 6));
+  left: calc(var(--u) * (var(--x) + var(--w) * var(--ax, 0.5) - 25.3));
+  top: calc(var(--u) * (var(--y) + var(--h) * var(--ay, 0.5) - 6.3));
   width: calc(var(--u) * 76);
   height: calc(var(--u) * 76);
-  margin: calc(var(--stand, 0) * var(--u) * 34) 0 0 calc(var(--stand, 0) * var(--u) * 8);
   pointer-events: none;
   opacity: 0;
-  transform-origin: 50% 100%;
-  transform: translateZ(calc(var(--u) * var(--lift))) rotateZ(calc(var(--stand, 0) * 28deg)) rotateX(calc(var(--stand, 0) * -62deg)) scale(calc(1 + var(--stand, 0) * 0.4));
+  transform: translateZ(calc(var(--u) * var(--lift)));
   translate: 22% 30%;
   transition: opacity 0.12s, translate 0s 0.12s;
 }
+/* no mapa ela gira junto com o pino, no mesmo eixo e com as mesmas contas
+   de `.jr-pin img`: o dedo fica na barraca em qualquer inclinação */
+.jr-hand.is-pin {
+  left: calc(var(--u) * (var(--x) + var(--w) / 2 - 25.3 + 2));
+  top: calc(var(--u) * (var(--y) + var(--h) / 2 - 6.3 + 4));
+  transform-origin: calc(var(--u) * 23) calc(var(--u) * 28.8);
+  transform: rotateZ(calc(var(--stand, 0) * 28deg)) rotateX(calc(var(--stand, 0) * -62deg)) scale(calc(1 + var(--stand, 0) * 0.75)) translate3d(0, calc(var(--stand, 0) * var(--u) * -10), calc(var(--u) * (6 + var(--stand, 0) * 108)));
+}
+.jr-hand.is-pin svg { scale: calc(1 - var(--stand, 0) * 0.32); }
 .jr-stage[data-idle] .jr-hand,
 .jr-hand.is-nudged {
   opacity: 1;

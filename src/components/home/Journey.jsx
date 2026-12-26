@@ -421,8 +421,8 @@ const Journey = () => {
         <span
           key={`mao-${step}`}
           aria-hidden="true"
-          className={`jr-hand ${nudge ? 'is-nudged' : ''}`}
-          style={{ ...spot(s.hot), '--lift': s.hot.z + 22, ...(s.hot.rect[2] > 100 && { '--ax': 0.76, '--ay': 0.62 }) }}
+          className={`jr-hand ${step ? '' : 'is-pin'} ${nudge ? 'is-nudged' : ''}`}
+          style={{ ...spot(s.hot), '--lift': s.hot.z + 5, ...(s.hot.rect[2] > 100 && { '--ax': 0.76, '--ay': 0.62 }) }}
         >
           <i />
           <svg viewBox="0 0 24 24">
