@@ -32,9 +32,9 @@ export const DARK_MODE_ENABLED = false;
 
 /*
   ORDERS_OPEN: já dá pra pedir pelo app? Enquanto for `false`, o site
-  convida pra baixar, ver o mapa e o cardápio, e marca o pedido como "em
-  breve" (home, /vendedores, /barrakinha-x-ifood e o link /b/ das
-  barracas). Quem bloqueia de verdade é o backend (ORDERS_ENABLED);
-  abriu lá, troque aqui pra `true` e publique o site.
+  convida pra baixar, ver o mapa e o cardápio, sem avisar que o pedido
+  vem depois (o Pedro não quer "em breve" no site). Quem bloqueia de
+  verdade é o backend (ORDERS_ENABLED); abriu lá, troque aqui pra `true`
+  e publique o site.
 */
 export const ORDERS_OPEN = false;

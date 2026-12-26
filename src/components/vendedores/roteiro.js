@@ -13,25 +13,21 @@ export const CHAPTERS = [
   },
   {
     id: 'pedido',
-    order: true,
     title: 'O pedido chega no celular.',
     text: 'Você vê o que a pessoa quer e quanto vai receber. Aceita com um toque.',
   },
   {
     id: 'pix',
-    order: true,
     title: 'Só prepara depois do Pix.',
     text: 'O app avisa quando o pagamento cai. Sem maquininha e sem troco.',
   },
   {
     id: 'pronto',
-    order: true,
     title: 'Ficou pronto? O app avisa.',
     text: 'O cliente recebe o aviso no celular e vem buscar.',
   },
   {
     id: 'entregue',
-    order: true,
     title: 'Entregou, tá feito.',
     text: 'Você recebe o valor total do pedido.',
   },

@@ -4,8 +4,6 @@
   Tudo aqui é medido em "capítulos" (`p`): 0 é o topo da página, 1 o
   primeiro capítulo, e assim por diante. A rolagem só diz em que `p` a
   pessoa está; quem desenha a cena a partir disso é o Journey.jsx.
-  `order` marca os capítulos que dependem de pedir pelo app (selo "Em
-  breve" enquanto os pedidos não abrem, ver Soon.jsx).
 
   As posições dentro do celular estão em dp do app (tela de
   411,43 x 914,29), as mesmas das capturas de public/app.
@@ -28,28 +26,24 @@ export const CHAPTERS = [
   },
   {
     id: 'pedido',
-    order: true,
     title: 'Peça antes de chegar.',
     text: 'A barraca recebe o pedido na hora, e você não pega fila.',
     side: 'left',
   },
   {
     id: 'pix',
-    order: true,
     title: 'Só paga depois que a barraca aceita.',
     text: 'É por Pix, pelo app. Ninguém precisa de troco.',
     side: 'right',
   },
   {
     id: 'pronto',
-    order: true,
     title: 'O app avisa quando fica pronto.',
     text: 'Enquanto isso, você acompanha cada etapa.',
     side: 'left',
   },
   {
     id: 'retirar',
-    order: true,
     title: 'Aí é só buscar.',
     text: 'Quentinho, na barraca, do jeito que você pediu.',
     side: 'left',

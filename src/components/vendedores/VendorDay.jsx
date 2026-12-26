@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import PlayButton from '@/components/PlayButton';
-import Soon from '@/components/Soon';
 import PhoneShell from '@/components/home/PhoneShell';
 import Skyline from '@/components/home/Skyline';
 import { BULBS } from '@/components/home/roteiro';
@@ -115,7 +114,7 @@ const VendorDay = () => {
               <h2>
                 <Words text={c.title} />
               </h2>
-              <p>{c.order ? <Soon /> : null}{c.text}</p>
+              <p>{c.text}</p>
             </div>
           ))}
         </div>

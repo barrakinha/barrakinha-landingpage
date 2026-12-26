@@ -270,7 +270,7 @@ export function renderStorePage(store) {
       <h1>${name}</h1>
       ${tags ? `<p class="tags">${escapeHtml(tags)}</p>` : ''}
       ${status}
-      <p class="lead">${ORDERS_OPEN ? 'Os pedidos desta barraca são feitos pelo app da Barrakinha. Você pede pelo celular e retira na hora.' : 'No app da Barrakinha você vê o cardápio e onde a barraca está. Os pedidos pelo app chegam em breve.'}</p>
+      <p class="lead">${ORDERS_OPEN ? 'Os pedidos desta barraca são feitos pelo app da Barrakinha. Você pede pelo celular e retira na hora.' : 'No app da Barrakinha você vê o cardápio e onde a barraca está.'}</p>
 
       <div class="actions">
         <a class="btn btn-primary" href="${escapeHtml(appSchemeUrl(slug))}">${ICON_OPEN_APP}Abrir no app</a>

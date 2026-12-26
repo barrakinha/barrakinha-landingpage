@@ -58,9 +58,9 @@ const ordersSoon = {
   transformIndexHtml(html, { filename }) {
     if (ORDERS_OPEN) return html;
     const out = html
-      .replaceAll('peça pelo app e retire o pedido pronto.', 'veja o cardápio e, em breve, peça pelo app.')
-      .replaceAll('peça pelo app e retire pronto.', 'veja o cardápio e, em breve, peça pelo app.')
-      .replaceAll('pra pedir, pagar no Pix e buscar.', 'pra ver o cardápio e ir buscar. Pedido pelo app, em breve.');
+      .replaceAll('peça pelo app e retire o pedido pronto.', 'olhe o cardápio e escolha onde comer.')
+      .replaceAll('peça pelo app e retire pronto.', 'olhe o cardápio e escolha onde comer.')
+      .replaceAll('pra pedir, pagar no Pix e buscar.', 'pra ver o cardápio e ir buscar.');
     if (out === html && filename === path.resolve(__dirname, 'index.html')) {
       throw new Error('orders-soon: o texto da home mudou, atualize as trocas em vite.config.js');
     }
