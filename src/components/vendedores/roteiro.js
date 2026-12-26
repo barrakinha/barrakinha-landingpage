@@ -29,7 +29,7 @@ export const CHAPTERS = [
   {
     id: 'entregue',
     title: 'Entregou, tá feito.',
-    text: 'De um pedido de R$ 18,00, ficam R$ 16,75 pra você.',
+    text: 'Pedido de R$ 18,00, R$ 18,00 pra você.',
   },
 ];
 

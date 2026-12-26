@@ -26,7 +26,7 @@ const LANES = [
     title: 'Pela Barrakinha',
     steps: [
       'Abre o app e **vê quem está aberto**',
-      'Pede e paga no Pix, **sem endereço e sem taxa**',
+      'Pede e paga no Pix, **sem cadastrar endereço**',
       'Espera o preparo, **sem ficar parado**',
       'O app **avisa quando fica pronto**',
       'Busca e come **na hora**',

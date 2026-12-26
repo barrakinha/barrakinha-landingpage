@@ -3,17 +3,18 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Hand } from '@/components/home/cena';
 
 /*
-  "Quanto fica pra você": a pessoa toca nas comidas, o pedido vai
-  saindo numa notinha e a última linha é o que fica pra barraca. Os
-  preços são de exemplo; começa com o pedido da cena de cima.
+  "Quanto custa pra você": a pessoa toca nas comidas, os pedidos do mês
+  vão somando numa notinha e a última linha é a mensalidade. Os preços
+  são de exemplo.
 
-  A regra (dez/2026): 5% do pedido pago, nunca menos de R$ 1,25 nem mais
-  de R$ 3, com o Pix dentro. Sem mensalidade, e quem compra não paga
-  nada a mais. Mudou a regra, muda FEE aqui, o texto do VendorCall na
-  home e a página do iFood (BarrakinhaXIfood.jsx e o HTML dela).
+  A regra (dez/2026): grátis até R$ 1.000 em pedidos por mês; acima
+  disso, R$ 29,90 de mensalidade. Mudou a regra, muda PLAN e o texto
+  aqui, e a página do iFood (BarrakinhaXIfood.jsx e o HTML dela).
 */
-const FEE = { rate: 0.05, min: 1.25, max: 3 };
-const MOST = 9;
+const PLAN = { freeUpTo: 1000, price: 29.9 };
+/* cada toque soma 10 unidades: a conta é de um mês, não de um pedido */
+const BATCH = 10;
+const MOST = 200;
 const FOODS = [
   { id: 'espetinho', name: 'Espetinho', price: 9 },
   { id: 'coxinha', name: 'Coxinha', price: 7 },
@@ -25,16 +26,15 @@ const FOODS = [
 const HINT = { rect: [30, 30, 40, 40], z: 0 };
 
 const brl = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
-const feeFor = (total) => (total ? Math.min(FEE.max, Math.max(FEE.min, Math.round(total * FEE.rate * 100) / 100)) : 0);
 
 const Keep = () => {
   const ref = useRef(null);
   const still = useReducedMotion();
   const [seen, setSeen] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [cart, setCart] = useState({ espetinho: 2 });
+  const [cart, setCart] = useState({ espetinho: 40 });
   const total = FOODS.reduce((sum, food) => sum + food.price * (cart[food.id] || 0), 0);
-  const fee = feeFor(total);
+  const paid = total > PLAN.freeUpTo;
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.45 });
@@ -44,7 +44,7 @@ const Keep = () => {
 
   const change = (id, by) => {
     setTouched(true);
-    setCart((now) => ({ ...now, [id]: Math.min(MOST, Math.max(0, (now[id] || 0) + by)) }));
+    setCart((now) => ({ ...now, [id]: Math.min(MOST, Math.max(0, (now[id] || 0) + by * BATCH)) }));
   };
   const add = (id, event) => {
     change(id, 1);
@@ -58,10 +58,10 @@ const Keep = () => {
   return (
     <section ref={ref} id="taxa" className={`kp ${seen ? 'is-seen' : ''}`} data-tone="mustard">
       <div className="kp-main">
-        <h2>Quanto fica pra você?</h2>
+        <h2>Quanto custa pra você?</h2>
         <div className="kp-foods" data-idle={seen && !touched ? '' : undefined}>
           {FOODS.map((food, i) => (
-            <button key={food.id} type="button" className="kp-food" onClick={(event) => add(food.id, event)} aria-label={`Somar ${food.name}, ${brl(food.price)}`}>
+            <button key={food.id} type="button" className="kp-food" onClick={(event) => add(food.id, event)} aria-label={`Somar ${BATCH} de ${food.name}, ${brl(food.price)} cada`}>
               <span className="kp-pic">
                 <img src={`/app/f-${food.id}.webp`} alt="" loading="lazy" style={{ '--i': i }} />
                 {i === 1 && !touched ? <Hand hot={HINT} /> : null}
@@ -72,8 +72,8 @@ const Keep = () => {
           ))}
         </div>
         <p className="kp-rule">
-          Sem mensalidade. A taxa é de 5% por pedido pago, com mínimo de R$&nbsp;1,25 e máximo de
-          R$&nbsp;3. O Pix já está incluso, e quem compra não paga nada a mais.
+          Grátis até R$&nbsp;1.000 em pedidos por mês. Passou disso, a mensalidade é
+          de R$&nbsp;29,90.
         </p>
       </div>
 
@@ -90,7 +90,7 @@ const Keep = () => {
                   transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div>
-                    <button type="button" onClick={() => change(food.id, -1)} aria-label={`Tirar um ${food.name}`} />
+                    <button type="button" onClick={() => change(food.id, -1)} aria-label={`Tirar ${BATCH} de ${food.name}`} />
                     <span>{cart[food.id]}× {food.name}</span>
                     <span>{brl(food.price * cart[food.id])}</span>
                   </div>
@@ -100,16 +100,12 @@ const Keep = () => {
           </ul>
           <dl aria-live="polite">
             <div>
-              <dt>Total do pedido</dt>
+              <dt>Pedidos no mês</dt>
               <dd>{brl(total)}</dd>
             </div>
-            <div>
-              <dt>Taxa da Barrakinha</dt>
-              <dd>{fee ? `−${brl(fee)}` : brl(0)}</dd>
-            </div>
             <div className="kp-net">
-              <dt>Fica pra você</dt>
-              <dd key={total}>{brl(total - fee)}</dd>
+              <dt>Mensalidade</dt>
+              <dd key={String(paid)}>{paid ? brl(PLAN.price) : 'Grátis'}</dd>
             </div>
           </dl>
         </div>

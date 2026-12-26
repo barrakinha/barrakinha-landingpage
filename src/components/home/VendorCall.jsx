@@ -6,8 +6,7 @@ import PhoneShell from './PhoneShell';
   pedidos caindo na lista. Cada pedido novo salta do vidro, a lista
   desce, e quando os três chegaram a cena recomeça.
 
-  A taxa é a regra em vigor (5%, mínimo R$ 1,25, máximo R$ 3, Pix
-  incluso). Mudou, muda aqui, em VendorFee.jsx e na página do iFood.
+  Preço fica só em /vendedores (Keep.jsx).
 */
 const FRAMES = [0, 1, 2, 3];
 
@@ -37,8 +36,7 @@ const VendorCall = () => {
       <div className="vc-copy">
         <h2>Tem uma barraca? Põe ela no mapa.</h2>
         <p>
-          Sem mensalidade. Você só paga quando vende: 5% por pedido, com mínimo de R$&nbsp;1,25 e máximo
-          de R$&nbsp;3. O Pix já está incluso.
+          Abriu a barraca, ela aparece pra quem está por perto, e os pedidos chegam no seu celular.
         </p>
         <a href="/vendedores" className="hm-button">Ver como funciona pra quem vende</a>
       </div>
