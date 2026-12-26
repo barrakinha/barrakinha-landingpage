@@ -3,7 +3,7 @@
   CSS comum: são coreografias, e lidas de uma vez fazem mais sentido do
   que espalhadas em classes utilitárias.
 
-  Prefixos: jr- Journey, ph- o corpo do celular, cv- Cravings,
+  Prefixos: jr- Journey, ph- o corpo do celular,
   vc- VendorCall, cl- Closing, hd- header, hm- o que é da página toda.
 */
 :root {
@@ -816,66 +816,6 @@
 
 .jr-stage[data-away] * { animation-play-state: paused !important; }
 
-/* --------------------------------------------------------- comidas */
-.cv {
-  position: relative;
-  padding: clamp(5rem, 14svh, 9rem) max(32px, calc((100vw - 1216px) / 2)) clamp(6rem, 16svh, 10rem);
-  background: var(--night);
-  color: #fff;
-}
-.hm .cv h2 { font-size: clamp(1.75rem, 2.7vw, 2.6rem); letter-spacing: -0.025em; }
-.cv-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
-  align-items: center;
-  margin-top: clamp(1.5rem, 4svh, 3rem);
-}
-.cv li + li { margin-top: -0.02em; }
-.cv ul { font-size: min(9.6vw, 14svh, 150px); }
-.cv li button {
-  display: block;
-  padding: 0.02em 0.04em 0.06em 0;
-  margin-left: -0.04em;
-  color: #7d6656;
-  font: 800 1em/0.98 Archivo, system-ui, sans-serif;
-  font-stretch: 100%;
-  letter-spacing: -0.045em;
-  text-align: left;
-  transition: color 0.3s, font-stretch 0.55s var(--swift);
-}
-.cv li button.is-on { color: var(--mustard); font-stretch: 125%; }
-.cv-plate { position: relative; height: min(72svh, 40vw); }
-.cv-plate::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: min(100%, 66svh);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--brasa);
-  scale: 0.86;
-  opacity: 0;
-  transition: scale 0.72s var(--swift), opacity 0.5s;
-}
-.is-seen .cv-plate::before { scale: 1; opacity: 1; }
-.cv-plate img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 34px 30px rgb(50 12 0 / 0.45));
-  opacity: 0;
-  transform: translateY(8%) rotate(calc(var(--turn) - 12deg)) scale(0.86);
-  transition: transform 0.27s ease-in, opacity 0.18s;
-}
-.cv-plate img.is-on {
-  opacity: 1;
-  transform: rotate(var(--turn)) scale(0.96);
-  transition: transform 0.62s 0.06s var(--swift), opacity 0.24s 0.06s;
-}
-
 /* ------------------------------------------------------- pra quem vende */
 .vc {
   position: relative;
@@ -1025,13 +965,6 @@
   .jr-c-retirar p { max-width: 24em; }
   .jr-stall { left: 0; bottom: 26svh; width: min(81vw, 52svh); }
 
-  .cv { padding: 6rem 20px 8rem; }
-  .cv-body { grid-template-columns: 1fr; gap: 1.5rem; }
-  .cv-plate { order: -1; height: 34svh; }
-  .cv-plate::before { width: 29svh; }
-  .cv-plate img { left: 50%; width: min(100%, 37svh); margin-left: calc(min(100%, 37svh) / -2); }
-  .cv ul { font-size: min(16.4vw, 11svh); text-align: left; }
-
   .vc { grid-template-columns: 1fr; gap: 3.5rem; padding: 6rem 20px 5rem; }
   .vc h2 { font-size: min(12vw, 76px); }
   .vc .hm-button { width: 100%; padding: 0 1rem; }
@@ -1072,8 +1005,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jr-stage::before, .jr-stage *, .cl-foods img, .cv-plate::before { animation-delay: 0s !important; transition-delay: 0s !important; }
-  .jr-screen, .jr-lift, .jr-marker, .jr-chapter .jr-word > span, .cv-plate img, .cl-foods img, .jr-paid * { transition: none !important; }
+  .jr-stage::before, .jr-stage *, .cl-foods img { animation-delay: 0s !important; transition-delay: 0s !important; }
+  .jr-screen, .jr-lift, .jr-marker, .jr-chapter .jr-word > span, .cl-foods img, .jr-paid * { transition: none !important; }
   .jr-paid-wave { animation: none !important; }
   .jr-tap { display: none; }
   .jr-hand, .jr-hand svg, .jr-hand i { animation: none !important; transition: none !important; }

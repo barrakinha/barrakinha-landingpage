@@ -178,7 +178,9 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
       const dt = Math.min(64, now - (before || now - 16));
       before = now;
       const goal = target();
-      const k = reduce.matches ? 1 : 1 - Math.exp(-dt / 95);
+      // Na rolagem manual, a cena acompanha o gesto com um pouco mais de suavidade.
+      const responseMs = cancelTravel.current ? 95 : 120;
+      const k = reduce.matches ? 1 : 1 - Math.exp(-dt / responseMs);
       l.p = Math.abs(goal - l.p) < 0.0004 ? goal : lerp(l.p, goal, k);
       const kp = 1 - Math.exp(-dt / 160);
       pointer.sx = lerp(pointer.sx, pointer.x, kp);
@@ -273,7 +275,7 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
       jump(end);
       return;
     }
-    const time = clamp(Math.abs(end - start) * 0.85, 360, 1100);
+    const time = clamp(Math.abs(end - start) * 1.1, 420, 1300);
     const stop = () => {
       cancelAnimationFrame(frame);
       cancelTravel.current = null;
@@ -285,7 +287,8 @@ export const useCena = ({ root, stage, steps, last, paint }) => {
     const began = performance.now();
     const move = (now) => {
       const t = clamp((now - began) / time);
-      jump(lerp(start, end, smooth(t)));
+      const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      jump(lerp(start, end, eased));
       if (t < 1) frame = requestAnimationFrame(move);
       else {
         waiting = setTimeout(() => {

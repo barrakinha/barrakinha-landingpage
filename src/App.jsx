@@ -4,7 +4,6 @@ import '@/home.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
 import Journey from '@/components/home/Journey';
-import Cravings from '@/components/home/Cravings';
 import VendorCall from '@/components/home/VendorCall';
 import Closing from '@/components/home/Closing';
 import Footer from '@/components/Footer';
@@ -15,7 +14,7 @@ import MobileCTABar from '@/components/MobileCTABar';
 
   Journey: hero e "como funciona" numa cena contínua, em que a rolagem
   (ou o toque no celular) leva o pedido do mapa até a barraca, enquanto
-  o sol se põe. Cravings segue na noite; VendorCall amanhece na
+  o sol se põe. VendorCall amanhece na
   mostarda; Closing fecha no laranja da marca.
 
   O header não tem fundo próprio aqui: ele toma a cor da seção que está
@@ -28,7 +27,6 @@ function App() {
         <Header flush />
         <main>
           <Journey />
-          <Cravings />
           <VendorCall />
           <Closing />
         </main>
