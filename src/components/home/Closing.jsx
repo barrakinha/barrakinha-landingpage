@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PlayButton from '@/components/PlayButton';
-import IphoneNotice from '@/components/IphoneNotice';
 import logo from '@/components/fluid/barrakinha-logo.svg?raw';
 
 /*
@@ -44,7 +43,6 @@ const Closing = ({ vendor = false }) => {
       )}
       <div className="cl-actions">
         <PlayButton tone={vendor ? 'ink' : 'white'} />
-        <IphoneNotice className="hm-link" />
       </div>
       {vendor ? (
         <img src="/app/stall-on.webp" alt="" width="1253" height="1081" loading="lazy" className="cl-stall" />
