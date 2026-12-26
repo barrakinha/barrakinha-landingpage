@@ -1,22 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /*
   O motor das cenas com celular (Journey na home, VendorDay em
   /vendedores): um palco parado na tela e uma história que anda com a
   rolagem.
 
-  Dois ritmos convivem aqui, de propósito:
-  - o contínuo (câmera, céu, casas) acompanha a rolagem quadro a quadro.
-    Quem desenha é o `paint` de cada cena, que escreve direto no DOM e
-    não passa pelo React;
-  - o que o app faz (abrir tela, subir cartão, somar item) dispara
-    quando a rolagem cruza o passo e então corre no tempo dele, em CSS,
-    como um app de verdade responderia. É o estado `step`.
-
-  A pessoa também pode tocar no celular. O toque não tem lógica
-  própria: ele rola a página até o passo seguinte (`travel`). Quando a
-  rolagem para, uma mão mostra onde tocar. Nas esperas (`quiet`) não há
-  o que tocar: quem veio pelo toque segue sozinho pro passo seguinte.
+  A rolagem escolhe o capítulo. useDemo controla as ações automáticas
+  e os toques dentro dele. A câmera acompanha a mudança de capítulo.
 
   Com "menos movimento" ligado no sistema, a câmera não gira nem voa:
   o celular fica de frente e só as telas trocam.
@@ -25,18 +15,20 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 
-// Reserva mais rolagem só no trecho com várias ações consecutivas.
-// A conversão inversa mantém os toques alinhados aos passos do roteiro.
-export function sceneScroll(last, from, to) {
-  const extra = (to - from) * 0.3;
-  const length = last + extra;
-  return {
-    style: { '--extra-scroll': extra / last },
-    length,
-    position: (p) => p + clamp((p - from) / (to - from)) * extra,
-    progress: (distance) => distance - clamp((distance - from) / (to - from + extra)) * extra,
-  };
-}
+export const ChapterAnchors = ({ chapters, firstId }) => chapters.map(({ id }, i) => (
+  <span key={id} id={i === 1 ? firstId : undefined} aria-hidden="true"
+    className="jr-anchor" style={{ '--index': i }} />
+));
+
+export const ChapterNav = ({ chapters, current, goTo }) => (
+  <nav className="jr-progress" aria-label="Etapas do pedido" hidden={!current}>
+    {chapters.slice(1).map(({ id, title }, i) => (
+      <button key={id} type="button" aria-label={title}
+        aria-current={current === i + 1 ? 'step' : undefined}
+        onClick={() => goTo(i + 1)} />
+    ))}
+  </nav>
+);
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 export const palette = (stops) => {
@@ -110,28 +102,22 @@ export const Touch = ({ step, hot, tap, nudge, travel, onPin }) => (
         aria-label={hot.label}
         onClick={(event) => {
           event.stopPropagation();
-          travel(hot.to);
+          travel();
         }}
       />
     ) : null}
 
     {/* só aparece com a página parada (`data-idle`), ou se a pessoa
         tocou no lugar errado */}
-    {hot.quiet ? null : <Hand key={`mao-${step}`} hot={hot} onPin={onPin} nudged={nudge} />}
+    {!hot || hot.quiet ? null : <Hand key={`mao-${step}`} hot={hot} onPin={onPin} nudged={nudge} />}
   </>
 );
 
-/* `steps` e `scroll` vêm do roteiro da cena; `paint(p, ctx)` desenha o
-   quadro. Os dois primeiros precisam ser constantes de módulo. */
-export const useCena = ({ root, stage, steps, scroll, paint }) => {
-  const live = useRef({ p: 0, step: 0, chapter: 0 });
-  const cancelTravel = useRef(null);
-
-  const [step, setStep] = useState(0);
+export const useCena = ({ root, stage, last, paint }) => {
+  const live = useRef({ p: 0, chapter: 0 });
   const [chapter, setChapter] = useState(0);
   const [ready, setReady] = useState(false);
   const [still, setStill] = useState(false);
-  const [tap, setTap] = useState(null);
   const [nudge, setNudge] = useState(0);
 
   const draw = useRef(paint);
@@ -166,20 +152,11 @@ export const useCena = ({ root, stage, steps, scroll, paint }) => {
         tall: window.matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)').matches,
       };
     };
-    const target = () => scroll.progress(clamp((window.scrollY - size.top) / size.span) * scroll.length);
+    const target = () => Math.round(clamp((window.scrollY - size.top) / size.span) * last);
 
-    const sync = (p) => {
-      let next = 0;
-      while (next < steps.length - 1 && p >= steps[next + 1].at) next += 1;
-      if (next !== l.step) {
-        const from = l.step;
-        l.step = next;
-        // o dedo encosta no botão que levou a este passo
-        if (next === from + 1 && !steps[from].hot.quiet) setTap({ hot: steps[from].hot, key: performance.now() });
-        setStep(next);
-      }
+    const sync = (p, goal) => {
       const near = Math.round(p);
-      const now = Math.abs(p - near) < 0.43 ? near : -1;
+      const now = Math.abs(p - near) < 0.43 && near === goal ? near : -1;
       if (now !== l.chapter) {
         l.chapter = now;
         setChapter(now);
@@ -192,14 +169,14 @@ export const useCena = ({ root, stage, steps, scroll, paint }) => {
       before = now;
       const goal = target();
       // Na rolagem manual, a cena acompanha o gesto com um pouco mais de suavidade.
-      const responseMs = cancelTravel.current ? 95 : 120;
+      const responseMs = 220;
       const k = reduce.matches ? 1 : 1 - Math.exp(-dt / responseMs);
       l.p = Math.abs(goal - l.p) < 0.0004 ? goal : lerp(l.p, goal, k);
       const kp = 1 - Math.exp(-dt / 160);
       pointer.sx = lerp(pointer.sx, pointer.x, kp);
       pointer.sy = lerp(pointer.sy, pointer.y, kp);
       draw.current(l.p, { box, size, pointer, put, calm: reduce.matches });
-      sync(l.p);
+      sync(l.p, goal);
       const resting = l.p === goal && Math.abs(pointer.sx - pointer.x) + Math.abs(pointer.sy - pointer.y) < 0.002;
       if (!resting && visible) wake();
       else before = 0;
@@ -262,7 +239,6 @@ export const useCena = ({ root, stage, steps, scroll, paint }) => {
     reduce.addEventListener('change', onReduce);
     return () => {
       cancelAnimationFrame(raf);
-      cancelTravel.current?.();
       clearTimeout(quiet);
       watcher.disconnect();
       resizer.disconnect();
@@ -272,50 +248,7 @@ export const useCena = ({ root, stage, steps, scroll, paint }) => {
       document.documentElement.removeEventListener('pointerleave', resetPointer);
       reduce.removeEventListener('change', onReduce);
     };
-  }, [root, stage, steps, scroll]);
-
-  /* Leva a rolagem até um ponto da história. Qualquer gesto da pessoa
-     cancela a viagem: quem manda na página é ela. */
-  const travel = useCallback((to) => {
-    cancelTravel.current?.();
-    const el = root.current;
-    const start = window.scrollY;
-    const top = el.getBoundingClientRect().top + start;
-    const unit = (el.offsetHeight - stage.current.clientHeight) / scroll.length;
-    const from = scroll.progress((start - top) / unit);
-    const end = top + scroll.position(to) * unit;
-    let frame;
-    let waiting;
-    const jump = (y) => window.scrollTo({ top: y, behavior: 'instant' });
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      jump(end);
-      return;
-    }
-    const time = clamp(Math.abs(to - from) * unit * 1.1, 420, 1300);
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      cancelTravel.current = null;
-      clearTimeout(waiting);
-      ['wheel', 'touchstart', 'keydown'].forEach((name) => window.removeEventListener(name, stop));
-    };
-    cancelTravel.current = stop;
-    ['wheel', 'touchstart', 'keydown'].forEach((name) => window.addEventListener(name, stop, { passive: true }));
-    const began = performance.now();
-    const move = (now) => {
-      const t = clamp((now - began) / time);
-      const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-      jump(top + scroll.position(lerp(from, to, eased)) * unit);
-      if (t < 1) frame = requestAnimationFrame(move);
-      else {
-        waiting = setTimeout(() => {
-          const { hot } = steps[live.current.step];
-          stop();
-          if (hot.quiet && hot.to > to) travel(hot.to);
-        }, 1900);
-      }
-    };
-    frame = requestAnimationFrame(move);
-  }, [root, stage, steps, scroll]);
+  }, [root, stage, last]);
 
   /* Tocou fora do botão: a mão aparece na hora e balança. */
   useEffect(() => {
@@ -324,5 +257,5 @@ export const useCena = ({ root, stage, steps, scroll, paint }) => {
     return () => clearTimeout(id);
   }, [nudge]);
 
-  return { step, chapter, ready, still, tap, nudge, setNudge, travel };
+  return { chapter, ready, still, nudge, setNudge };
 };

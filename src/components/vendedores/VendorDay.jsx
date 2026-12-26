@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
 import PlayButton from '@/components/PlayButton';
+import useDemo from '@/components/home/useDemo';
 import PhoneShell from '@/components/home/PhoneShell';
 import Skyline from '@/components/home/Skyline';
 import { BULBS } from '@/components/home/roteiro';
-import { Touch, Words, clamp, css, palette, poseAt, sceneScroll, shade, smooth, useCena } from '@/components/home/cena';
+import { ChapterAnchors, ChapterNav, Touch, Words, clamp, css, palette, poseAt, shade, smooth, useCena } from '@/components/home/cena';
 import { CARD, CHAPTERS, HOME, LAST, ORDER, POSES, SKY, STALL, STEPS, SUN } from './roteiro';
 
 /*
@@ -12,7 +13,6 @@ import { CARD, CHAPTERS, HOME, LAST, ORDER, POSES, SKY, STALL, STEPS, SUN } from
   diante os dois andam juntos: o pedido chega no app, o espetinho sai
   no balcão. O motor é o mesmo da home (home/cena.jsx).
 */
-const scroll = sceneScroll(LAST, STEPS.find((step) => step.screen === 'new').at, STEPS[STEPS.length - 1].at);
 const sky = palette(SKY);
 const sun = palette(SUN);
 
@@ -46,7 +46,7 @@ const VendorDay = () => {
     put(near, '--p', p.toFixed(4));
     put(disc, '--sun', css(sun(p)));
     put(disc, '--set', ((size.tall ? 0.5 : 0.42) + 0.6 * clamp(p / 1.6)).toFixed(4));
-    box.toggleAttribute('data-dusk', p > STEPS[1].at);
+    box.toggleAttribute('data-dusk', p > 0.5);
     put(document.documentElement, '--head-ink', '#fff');
     put(document.documentElement, '--head-paper', '#1F1611');
 
@@ -56,7 +56,8 @@ const VendorDay = () => {
     intro.current.style.visibility = out >= 1 ? 'hidden' : '';
   };
 
-  const { step, chapter, ready, tap, nudge, setNudge, travel } = useCena({ root, stage, steps: STEPS, scroll, paint });
+  const { chapter, ready, still, nudge, setNudge } = useCena({ root, stage, last: LAST, paint });
+  const { step, tap, advance, goTo } = useDemo(root, stage, chapter, still, STEPS, LAST);
   const { screen, hot } = STEPS[step];
   const inOrder = ORDER.includes(screen);
   const order = inOrder ? screen : 'ask';
@@ -72,13 +73,15 @@ const VendorDay = () => {
         ))}
       </div>
       <div aria-hidden="true" className={`jr-lift vd-money ${screen === 'done' ? 'is-up' : ''}`} style={{ backgroundImage: step > 4 ? 'url(/app/vd-done.webp)' : undefined }} />
-      <Touch step={step} hot={hot} tap={tap} nudge={nudge} travel={travel} />
+      <Touch step={step} hot={hot} tap={tap} nudge={nudge} travel={advance} />
     </>
   );
 
   return (
-    <section ref={root} style={scroll.style} id="top" className="jr vd" data-tone="sky">
+    <section ref={root} style={{ '--chapters': LAST }} id="top" className="jr vd" data-tone="sky">
+      <ChapterAnchors chapters={CHAPTERS} />
       <div ref={stage} className={`jr-stage is-dark ${ready ? 'is-ready' : ''} ${step ? 'is-open' : ''}`}>
+        <ChapterNav chapters={CHAPTERS} current={STEPS[step].chapter} goTo={goTo} />
         <div aria-hidden="true" className="jr-sun" />
         <Skyline />
 

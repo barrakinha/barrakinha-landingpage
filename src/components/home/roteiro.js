@@ -53,10 +53,8 @@ export const CHAPTERS = [
 export const LAST = CHAPTERS.length - 1;
 
 /*
-  Os passos do app. Cada um começa num ponto da rolagem (`at`) e diz o
-  que está na tela. `hot` é o botão que a pessoa pode tocar pra ir ao
-  passo seguinte: tocar leva a rolagem até `to`, então dedo e rolagem
-  contam a mesma história.
+  Cada capítulo começa no primeiro passo dele. afterMs é a espera antes
+  de executar a próxima ação dentro do mesmo capítulo.
 */
 const LIFTS = {
   card: { box: [16.25, 622.25, 378.75, 159.5], dy: -14, z: 80, s: 1.1 },
@@ -76,20 +74,22 @@ const on = (name, [x, y, w, h]) => {
 const STEPPER = on('stepper', LIFTS.stepper.box);
 const QRCODE = on('qr', LIFTS.qr.box);
 
-/* `quiet`: dá pra tocar, mas não pisca. São esperas, não botões. */
+/* quiet: esperas sem indicação de toque. */
 export const STEPS = [
-  { at: 0, screen: 'map', hot: { rect: [237, 319, 62, 62], z: 4, label: 'Abrir a barraca Espetinho da Praça', to: 1.78 } },
-  { at: 1.56, screen: 'map', card: 1, hot: { ...on('card', [32, 714.3, 147.9, 52]), label: 'Ver cardápio', to: 2.12 } },
-  { at: 1.93, screen: 'vendor', qty: 0, hot: { ...on('item', [349.4, 470, 36, 36]), label: 'Adicionar um espetinho de carne', to: 2.29 } },
-  { at: 2.22, screen: 'vendor', qty: 1, hot: { ...on('item', [238.4, 457, 38, 38]), label: 'Adicionar mais um espetinho', to: 2.41 } },
-  { at: 2.38, screen: 'vendor', qty: 2, hot: { ...on('bar', [16, 754.3, 379.4, 60]), label: 'Ver sacola', to: 3 } },
-  { at: 2.7, screen: 'cart', hot: { rect: [20, 720.3, 371.4, 58], z: 4, label: 'Fazer pedido', to: 3.34 } },
-  { at: 3.24, screen: 'order', order: 'wait', hot: { ...STEPPER, quiet: true, label: 'Avançar: a barraca aceita o pedido', to: 3.95 } },
-  { at: 3.55, screen: 'order', order: 'pay', qr: 1, hot: { ...QRCODE, label: 'Pagar com Pix', to: 4.3 } },
-  { at: 4.12, screen: 'order', order: 'pay', qr: 2, hot: { ...QRCODE, quiet: true, label: 'Avançar: pagamento confirmado', to: 4.72 } },
-  { at: 4.45, screen: 'order', order: 'paid', hot: { ...STEPPER, quiet: true, label: 'Avançar: preparo', to: 4.82 } },
-  { at: 4.7, screen: 'order', order: 'prep', hot: { ...STEPPER, quiet: true, label: 'Avançar: pedido pronto', to: 5.1 } },
-  { at: 5.03, screen: 'order', order: 'ready', hot: { ...STEPPER, quiet: true, label: 'Buscar o pedido', to: 6 } },
+  { chapter: 0, screen: 'map', hot: { rect: [237, 319, 62, 62], z: 4, label: 'Abrir a barraca Espetinho da Praça' } },
+  { chapter: 1, screen: 'map', hot: { rect: [237, 319, 62, 62], z: 4, label: 'Abrir a barraca Espetinho da Praça' } },
+  { chapter: 1, afterMs: 1450, screen: 'map', card: 1, hot: { ...on('card', [32, 714.3, 147.9, 52]), label: 'Ver cardápio' } },
+  { chapter: 2, screen: 'vendor', qty: 0, hot: { ...on('item', [349.4, 470, 36, 36]), label: 'Adicionar um espetinho de carne' } },
+  { chapter: 2, afterMs: 1750, screen: 'vendor', qty: 1, hot: { ...on('item', [238.4, 457, 38, 38]), label: 'Adicionar mais um espetinho' } },
+  { chapter: 2, afterMs: 1050, screen: 'vendor', qty: 2, hot: { ...on('bar', [16, 754.3, 379.4, 60]), label: 'Ver sacola' } },
+  { chapter: 3, screen: 'cart', hot: { rect: [20, 720.3, 371.4, 58], z: 4, label: 'Fazer pedido' } },
+  { chapter: 3, afterMs: 1600, screen: 'order', order: 'wait', hot: { ...STEPPER, quiet: true, label: 'Avançar: a barraca aceita o pedido' } },
+  { chapter: 4, screen: 'order', order: 'pay', qr: 1, hot: { ...QRCODE, label: 'Pagar com Pix' } },
+  { chapter: 4, afterMs: 1750, screen: 'order', order: 'pay', qr: 2, hot: { ...QRCODE, quiet: true, label: 'Avançar: pagamento confirmado' } },
+  { chapter: 4, afterMs: 1100, screen: 'order', order: 'paid', hot: { ...STEPPER, quiet: true, label: 'Avançar: preparo' } },
+  { chapter: 5, screen: 'order', order: 'prep', hot: { ...STEPPER, quiet: true, label: 'Avançar: pedido pronto' } },
+  { chapter: 5, afterMs: 1600, screen: 'order', order: 'ready', hot: { ...STEPPER, quiet: true, label: 'Buscar o pedido' } },
+  { chapter: 6, screen: 'order', order: 'ready' },
 ];
 
 export const SCREENS = ['map', 'vendor', 'cart', 'order'];
@@ -156,7 +156,7 @@ export const POSES = {
     { x: 0, y: 13.5, s: 1, rx: 5, ry: -12, rz: 1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: 12, rz: -1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: -12, rz: 1.5 },
-    { x: 28, y: 14, s: 0.5, rx: 5, ry: -18, rz: 4 },
+    { x: 22, y: 14, s: 0.5, rx: 5, ry: -18, rz: 4 },
   ],
 };
 

@@ -6,7 +6,6 @@
 */
 
 /* --------------------------------------------------------------- a cena */
-.vd { --base-height: 660vh; }
 .vd .jr-stage { background: #7a2509; }
 .vd .jr-intro h1 { max-width: 10.5em; font-size: min(7.4vw, 13.4svh, 140px); }
 .vd .jr-chapter { width: min(37vw, 600px); }
@@ -263,7 +262,6 @@
 .is-seen .cl-stall { transform: translate(-50%, 0); }
 
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-  .vd { --base-height: 600vh; }
   .vd .jr-intro h1 { font-size: min(11vw, 7.2svh, 78px); }
   .vd .jr-chapter { width: auto; }
   .vd .jr-chapter h2 { font-size: min(9.3vw, 5.1svh, 64px); }

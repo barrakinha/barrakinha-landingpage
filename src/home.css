@@ -195,11 +195,41 @@
 /* ------------------------------------------------- palco e horizonte */
 .jr {
   position: relative;
-  --base-height: 780vh;
   --stage-height: max(560px, 100svh);
-  height: calc(var(--base-height) + (var(--base-height) - var(--stage-height)) * var(--extra-scroll, 0));
+  height: calc(var(--stage-height) + var(--chapters) * 100svh);
 }
-.jr-anchor { position: absolute; top: calc((var(--base-height) - var(--stage-height)) / 6); }
+.jr-anchor {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--index) * 100svh);
+  height: 1px;
+  pointer-events: none;
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html:has(.jr-anchor) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+  .jr-anchor { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+.jr-progress:not([hidden]) {
+  position: absolute;
+  right: clamp(0px, 2vw - 10px, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  z-index: 6;
+}
+.jr-progress button { display: grid; place-items: center; width: 40px; height: 36px; }
+.jr-progress button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  opacity: .36;
+  border-radius: 8px;
+}
+.jr-progress button[aria-current]::before { height: 22px; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .jr-progress button::before { transition: height .32s var(--swift), opacity .25s; }
+}
 .jr-stage {
   --u: calc(min(76svh, 60vw, 780px) / 914.29);
   position: sticky;
@@ -915,7 +945,6 @@
 
 /* ------------------------------------------------- tela em pé (celular) */
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-  .jr { --base-height: 700vh; }
   .jr-stage {
     --pin-angle: 18deg;
     --u: calc(min(clamp(48svh, 100svh - 330px, 62svh), 144vw, 760px) / 914.29);

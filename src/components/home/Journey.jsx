@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import PlayButton from '@/components/PlayButton';
 import { ORDERS_OPEN } from '@/config';
+import useDemo from './useDemo';
 import PhoneShell from './PhoneShell';
-import { Touch, Words, clamp, css, palette, poseAt, sceneScroll, shade, smooth, useCena } from './cena';
+import { ChapterAnchors, ChapterNav, Touch, Words, clamp, css, palette, poseAt, shade, smooth, useCena } from './cena';
 import QrCheck from './QrCheck';
 import Skyline from './Skyline';
 import { BULBS, CHAPTERS, DARK_FROM, LAST, ORDERS, PINS, POSES, SCREENS, SKY, STEPS, SUN } from './roteiro';
@@ -14,7 +15,6 @@ import { BULBS, CHAPTERS, DARK_FROM, LAST, ORDERS, PINS, POSES, SCREENS, SKY, ST
   O motor (rolagem, toque, mão) está em cena.jsx; aqui ficam o desenho
   da cena e o que aparece em cada passo.
 */
-const scroll = sceneScroll(LAST, STEPS.find((step) => step.screen === 'vendor').at, STEPS[STEPS.length - 1].at);
 const sky = palette(SKY);
 const sun = palette(SUN);
 
@@ -77,7 +77,8 @@ const Journey = () => {
     });
   };
 
-  const { step, chapter, ready, still, tap, nudge, setNudge, travel } = useCena({ root, stage, steps: STEPS, scroll, paint });
+  const { chapter, ready, still, nudge, setNudge } = useCena({ root, stage, last: LAST, paint });
+  const { step, tap, advance, goTo } = useDemo(root, stage, chapter, still, STEPS, LAST);
   const s = STEPS[step];
 
   /* Item somado: um espetinho pula da foto pra sacola. */
@@ -123,9 +124,9 @@ const Journey = () => {
             style={{ '--x': pin.left, '--y': pin.top, '--i': i }}
             onClick={(event) => {
               // de pé, o pino sai de cima do botão: tocar nele também vale
-              if (pin.id !== 'espeto' || step > 0) return;
+              if (pin.id !== 'espeto' || s.screen !== 'map' || s.card) return;
               event.stopPropagation();
-              travel(s.hot.to);
+              advance();
             }}
           >
             <i />
@@ -160,14 +161,15 @@ const Journey = () => {
 
       <div ref={flyers} aria-hidden="true" className="jr-flyers" />
 
-      <Touch step={step} hot={s.hot} tap={tap} nudge={nudge} travel={travel} onPin={!step} />
+      <Touch step={step} hot={s.hot} tap={tap} nudge={nudge} travel={advance} onPin={s.screen === 'map' && !s.card} />
     </>
   );
 
   return (
-    <section ref={root} style={scroll.style} id="top" className="jr jr-home" data-tone="sky">
-      <span id="pra-quem-compra" className="jr-anchor" />
-      <div ref={stage} className={`jr-stage ${ready ? 'is-ready' : ''} ${step >= 5 ? 'is-dark' : ''}`}>
+    <section ref={root} style={{ '--chapters': LAST }} id="top" className="jr jr-home" data-tone="sky">
+      <ChapterAnchors chapters={CHAPTERS} firstId="pra-quem-compra" />
+      <div ref={stage} className={`jr-stage ${ready ? 'is-ready' : ''} ${s.chapter >= 3 ? 'is-dark' : ''}`}>
+        <ChapterNav chapters={CHAPTERS} current={STEPS[step].chapter} goTo={goTo} />
         <div aria-hidden="true" className="jr-sun" />
         <Skyline />
 

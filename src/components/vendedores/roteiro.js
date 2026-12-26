@@ -38,15 +38,15 @@ export const LAST = CHAPTERS.length - 1;
 const MAIN = [20, 832.3, 371.4, 58];
 
 export const STEPS = [
-  { at: 0, screen: 'closed', hot: { rect: [40, 230, 331.4, 58], z: 4, label: 'Abrir a barraca', to: 1 } },
-  { at: 0.5, screen: 'open', hot: { rect: [20, 110, 371.4, 214], z: 70, quiet: true, label: 'Avançar: chega um pedido', to: 2 } },
-  { at: 1.6, screen: 'new', hot: { rect: [20, 612, 371.4, 72], z: 60, label: 'Ver o pedido da Ana', to: 2.36 } },
-  { at: 2.16, screen: 'ask', hot: { rect: [20, 784.3, 371.4, 58], z: 4, label: 'Aceitar pedido', to: 3 } },
-  { at: 2.62, screen: 'wait', hot: { rect: [20, 165.5, 371.4, 165], z: 74, quiet: true, label: 'Avançar: o Pix cai', to: 3.34 } },
-  { at: 3.2, screen: 'paid', hot: { rect: MAIN, z: 4, label: 'Começar o preparo', to: 4 } },
-  { at: 3.62, screen: 'prep', hot: { rect: MAIN, z: 4, label: 'Marcar como pronto', to: 4.36 } },
-  { at: 4.2, screen: 'ready', hot: { rect: MAIN, z: 4, label: 'Pedido entregue', to: 5 } },
-  { at: 4.64, screen: 'done', hot: { rect: [20, 617.6, 371.4, 158.7], z: 74, quiet: true, label: 'Pedido concluído', to: 5 } },
+  { chapter: 0, screen: 'closed', hot: { rect: [40, 230, 331.4, 58], z: 4, label: 'Abrir a barraca' } },
+  { chapter: 1, screen: 'open', hot: { rect: [20, 110, 371.4, 214], z: 70, quiet: true, label: 'Avançar: chega um pedido' } },
+  { chapter: 2, screen: 'new', hot: { rect: [20, 612, 371.4, 72], z: 60, label: 'Ver o pedido da Ana' } },
+  { chapter: 2, afterMs: 1600, screen: 'ask', hot: { rect: [20, 784.3, 371.4, 58], z: 4, label: 'Aceitar pedido' } },
+  { chapter: 3, screen: 'wait', hot: { rect: [20, 165.5, 371.4, 165], z: 74, quiet: true, label: 'Avançar: o Pix cai' } },
+  { chapter: 3, afterMs: 1750, screen: 'paid', hot: { rect: MAIN, z: 4, label: 'Começar o preparo' } },
+  { chapter: 4, screen: 'prep', hot: { rect: MAIN, z: 4, label: 'Marcar como pronto' } },
+  { chapter: 4, afterMs: 1800, screen: 'ready', hot: { rect: MAIN, z: 4, label: 'Pedido entregue' } },
+  { chapter: 5, screen: 'done' },
 ];
 
 /* As telas da barraca trocam no lugar; as do pedido entram pela direita. */
@@ -80,7 +80,7 @@ export const POSES = {
   ],
   tall: [
     { x: 0, y: 45, s: 1, rx: 5, ry: 0, rz: 0 },
-    { x: 20, y: 15, s: 0.78, rx: 5, ry: -18, rz: 4 },
+    { x: 12, y: 15, s: 0.78, rx: 5, ry: -18, rz: 4 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: 12, rz: -1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: -12, rz: 1.5 },
     { x: 0, y: 13.5, s: 1, rx: 5, ry: 12, rz: -1.5 },
