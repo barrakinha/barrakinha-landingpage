@@ -114,7 +114,7 @@ const Journey = () => {
 
   const lifted = (
     <>
-      <div aria-hidden="true" className={`jr-pins ${ready ? 'is-in' : ''} ${s.screen === 'map' ? '' : 'is-off'}`}>
+      <div aria-hidden="true" hidden={s.screen !== 'map'} className={`jr-pins ${ready ? 'is-in' : ''}`}>
         {PINS.map((pin, i) => (
           <span
             key={pin.id}
@@ -164,7 +164,7 @@ const Journey = () => {
   );
 
   return (
-    <section ref={root} id="top" className="jr" data-tone="sky">
+    <section ref={root} id="top" className="jr jr-home" data-tone="sky">
       <span id="pra-quem-compra" className="jr-anchor" />
       <div ref={stage} className={`jr-stage ${ready ? 'is-ready' : ''} ${step >= 5 ? 'is-dark' : ''}`}>
         <div aria-hidden="true" className="jr-sun" />

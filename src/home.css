@@ -425,8 +425,7 @@
 .jr-order.is-on { opacity: 1; }
 
 /* ------------------------------------------------- o que sai do vidro */
-.jr-pins { position: absolute; inset: 0; transform-style: preserve-3d; transition: opacity 0.2s; }
-.jr-pins.is-off { opacity: 0; pointer-events: none; }
+.jr-pins { position: absolute; inset: 0; transform-style: preserve-3d; }
 .jr-pin {
   position: absolute;
   left: calc(var(--u) * var(--x));
@@ -485,7 +484,6 @@
 .jr-pins.is-in .jr-marker { scale: 0.78; opacity: 1; transition-delay: calc(0.46s + var(--i) * 66ms); }
 .jr-pins.is-in .jr-pin.is-open .jr-marker { scale: 1; }
 .jr-pins.is-in .jr-pin.is-big .jr-marker { scale: 1.32; transition-delay: 0.1s; }
-.jr-pins.is-off .jr-marker { transition-delay: 0s; }
 .jr-pin:not(.is-open) { pointer-events: none; }
 
 .jr-lift {
@@ -986,6 +984,19 @@
   .jr-food-a { top: 61%; }
   .jr-chapter h2 { font-size: min(8.9vw, 4.8svh); }
   .jr-chapter p { font-size: .94rem; }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  /* A barra do navegador muda de altura durante a rolagem. */
+  .jr-home .jr-stage {
+    height: 100dvh;
+    --u: calc(min(124vw, 64dvh, 100dvh - 250px) / 914.29);
+  }
+  .jr-home .jr-chapter { top: max(70px, 9dvh); }
+  .jr-home .jr-chapter h2 {
+    font-size: min(8.4vw, 4.15dvh, 56px);
+    font-stretch: 108%;
+  }
+  .jr-home .jr-chapter p { margin-top: .5rem; font-size: clamp(.9rem, 3.9vw, 1.15rem); }
 }
 @media (max-width: 359px) {
   .jr-actions { gap: 0.7rem; }
