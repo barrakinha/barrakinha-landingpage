@@ -61,7 +61,7 @@ const Keep = () => {
             </div>
           </dl>
           <p className="kp-rule">
-            É cobrada uma mensalidade de R$&nbsp;29,90 para barracas com mais de R$&nbsp;1.000 em pedidos no mês.
+            Mensalidade de R$&nbsp;29,90 apenas se você vender mais de R$&nbsp;1.000 no mês pelo app. Vendas fora do app não contam.
           </p>
         </div>
       </div>
