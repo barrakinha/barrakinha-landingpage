@@ -76,17 +76,16 @@ const on = (name, [x, y, w, h]) => {
 const STEPPER = on('stepper', LIFTS.stepper.box);
 const QRCODE = on('qr', LIFTS.qr.box);
 
-/* `tip`: o que a mãozinha pede pra fazer e onde fica o recado (centro, em dp).
-   `quiet`: dá pra tocar, mas não pisca. São esperas, não botões. */
+/* `quiet`: dá pra tocar, mas não pisca. São esperas, não botões. */
 export const STEPS = [
-  { at: 0, screen: 'map', hot: { rect: [237, 319, 62, 62], z: 4, label: 'Abrir a barraca Espetinho da Praça', tip: ['Toque na barraca', 118, 384], to: 1.78 } },
-  { at: 1.56, screen: 'map', card: 1, hot: { ...on('card', [32, 714.3, 147.9, 52]), label: 'Ver cardápio', tip: ['Toque pra abrir', 306, 738], to: 2.12 } },
-  { at: 1.93, screen: 'vendor', qty: 0, hot: { ...on('item', [349.4, 470, 36, 36]), label: 'Adicionar um espetinho de carne', tip: ['Toque no +', 250, 552], to: 2.29 } },
-  { at: 2.22, screen: 'vendor', qty: 1, hot: { ...on('item', [238.4, 457, 38, 38]), label: 'Adicionar mais um espetinho', tip: ['Toque de novo', 128, 552], to: 2.41 } },
-  { at: 2.38, screen: 'vendor', qty: 2, hot: { ...on('bar', [16, 754.3, 379.4, 60]), label: 'Ver sacola', tip: ['Abra a sacola', 205, 706], to: 3 } },
-  { at: 2.7, screen: 'cart', hot: { rect: [20, 720.3, 371.4, 58], z: 4, label: 'Fazer pedido', tip: ['Toque pra pedir', 205, 628], to: 3.34 } },
+  { at: 0, screen: 'map', hot: { rect: [237, 319, 62, 62], z: 4, label: 'Abrir a barraca Espetinho da Praça', to: 1.78 } },
+  { at: 1.56, screen: 'map', card: 1, hot: { ...on('card', [32, 714.3, 147.9, 52]), label: 'Ver cardápio', to: 2.12 } },
+  { at: 1.93, screen: 'vendor', qty: 0, hot: { ...on('item', [349.4, 470, 36, 36]), label: 'Adicionar um espetinho de carne', to: 2.29 } },
+  { at: 2.22, screen: 'vendor', qty: 1, hot: { ...on('item', [238.4, 457, 38, 38]), label: 'Adicionar mais um espetinho', to: 2.41 } },
+  { at: 2.38, screen: 'vendor', qty: 2, hot: { ...on('bar', [16, 754.3, 379.4, 60]), label: 'Ver sacola', to: 3 } },
+  { at: 2.7, screen: 'cart', hot: { rect: [20, 720.3, 371.4, 58], z: 4, label: 'Fazer pedido', to: 3.34 } },
   { at: 3.24, screen: 'order', order: 'wait', hot: { ...STEPPER, quiet: true, label: 'Avançar: a barraca aceita o pedido', to: 3.95 } },
-  { at: 3.55, screen: 'order', order: 'pay', qr: 1, hot: { ...QRCODE, label: 'Pagar com Pix', tip: ['Toque pra pagar', 205, 744], to: 4.3 } },
+  { at: 3.55, screen: 'order', order: 'pay', qr: 1, hot: { ...QRCODE, label: 'Pagar com Pix', to: 4.3 } },
   { at: 4.12, screen: 'order', order: 'pay', qr: 2, hot: { ...QRCODE, quiet: true, label: 'Avançar: pagamento confirmado', to: 4.72 } },
   { at: 4.45, screen: 'order', order: 'paid', hot: { ...STEPPER, quiet: true, label: 'Avançar: preparo', to: 4.82 } },
   { at: 4.7, screen: 'order', order: 'prep', hot: { ...STEPPER, quiet: true, label: 'Avançar: pedido pronto', to: 5.1 } },

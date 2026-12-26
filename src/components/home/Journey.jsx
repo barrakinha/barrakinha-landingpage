@@ -18,8 +18,8 @@ import { CHAPTERS, DARK_FROM, LAST, ORDERS, PINS, POSES, SCREENS, SKY, STEPS, SU
     como um app de verdade responderia. É o estado `step`.
 
   A pessoa também pode tocar no celular. O toque não tem lógica
-  própria: ele rola a página até o passo seguinte (`travel`). Uma mão
-  mostra onde tocar. Nas esperas (a barraca aceita, prepara, avisa) não
+  própria: ele rola a página até o passo seguinte (`travel`). Quando a
+  rolagem para, uma mão mostra onde tocar. Nas esperas (a barraca aceita, prepara, avisa) não
   há o que tocar: quem veio pelo toque segue sozinho pro passo seguinte.
 
   Com "menos movimento" ligado no sistema, a câmera não gira nem voa:
@@ -218,6 +218,17 @@ const Journey = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     }
 
+    // a mão espera a página parar e some no primeiro movimento
+    let quiet = 0;
+    const settle = (after) => {
+      clearTimeout(quiet);
+      quiet = setTimeout(() => box.setAttribute('data-idle', ''), after);
+    };
+    const onScroll = () => {
+      box.removeAttribute('data-idle');
+      settle(1100);
+      wake();
+    };
     const onResize = () => {
       measure();
       wake();
@@ -237,6 +248,7 @@ const Journey = () => {
     l.p = target();
     onReduce();
     setReady(true);
+    settle(2600);
     const watcher = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       box.toggleAttribute('data-away', !visible);
@@ -245,17 +257,18 @@ const Journey = () => {
     watcher.observe(root.current);
     const resizer = new ResizeObserver(onResize);
     resizer.observe(document.body);
-    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener('pointermove', onPointer, { passive: true });
     reduce.addEventListener('change', onReduce);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(waiting.current);
+      clearTimeout(quiet);
       travelling.current += 1;
       watcher.disconnect();
       resizer.disconnect();
-      window.removeEventListener('scroll', wake);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointer);
       reduce.removeEventListener('change', onReduce);
@@ -299,6 +312,13 @@ const Journey = () => {
     requestAnimationFrame(move);
   }, []);
 
+  /* Tocou fora do botão: a mão aparece na hora e balança. */
+  useEffect(() => {
+    if (!nudge) return undefined;
+    const id = setTimeout(() => setNudge(0), 1600);
+    return () => clearTimeout(id);
+  }, [nudge]);
+
   /* Item somado: um espetinho pula da foto pra sacola. */
   const qtyBefore = useRef(0);
   useEffect(() => {
@@ -336,7 +356,17 @@ const Journey = () => {
     <>
       <div aria-hidden="true" className={`jr-pins ${ready ? 'is-in' : ''} ${s.screen === 'map' ? '' : 'is-off'}`}>
         {PINS.map((pin, i) => (
-          <span key={pin.id} className={`jr-pin ${s.card && pin.id === 'espeto' ? 'is-big' : ''}`} style={{ '--x': pin.left, '--y': pin.top, '--i': i }}>
+          <span
+            key={pin.id}
+            className={`jr-pin ${s.card && pin.id === 'espeto' ? 'is-big' : ''} ${pin.id === 'espeto' ? 'is-open' : ''}`}
+            style={{ '--x': pin.left, '--y': pin.top, '--i': i }}
+            onClick={(event) => {
+              // de pé, o pino sai de cima do botão: tocar nele também vale
+              if (pin.id !== 'espeto' || step > 0) return;
+              event.stopPropagation();
+              travel(s.hot.to);
+            }}
+          >
             <i />
             <img src={`/app/pin_${pin.id === 'espeto' ? 'espeto_big' : pin.id}.webp`} alt="" width="62" height="72" />
           </span>
@@ -375,30 +405,32 @@ const Journey = () => {
         <button
           key={step}
           type="button"
-          className={`jr-hot ${s.hot.quiet ? 'is-quiet' : ''} ${nudge ? 'is-nudged' : ''}`}
+          className="jr-hot"
           style={spot(s.hot)}
           aria-label={s.hot.label}
           onClick={(event) => {
             event.stopPropagation();
             travel(s.hot.to);
           }}
-          onAnimationEnd={(event) => event.animationName === 'jr-nudge' && setNudge(0)}
         />
       ) : null}
 
-      {s.hot.tip ? (
-        <div key={`mao-${step}`} aria-hidden="true" className={`jr-guide ${nudge ? 'is-nudged' : ''}`}>
-          <span className="jr-say" style={{ '--x': s.hot.tip[1], '--y': s.hot.tip[2], '--lift': s.hot.z + 16 }}>
-            <b>{s.hot.tip[0]}</b>
-          </span>
-          <span className="jr-hand" style={{ ...spot(s.hot), '--lift': s.hot.z + 22, ...(s.hot.rect[2] > 100 && { '--ax': 0.76, '--ay': 0.7 }) }}>
-            <svg viewBox="0 0 24 24">
-              <path d="M6 14.6V4a2 2 0 0 1 4 0v4.3a2 2 0 0 1 4 .7v.4a2 2 0 0 1 4 .8v.5a2 2 0 0 1 4 1.1V14a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z" />
-              <path d="M10 8.3V12M14 9.4V12M18 10.7V12.4" />
-            </svg>
-          </span>
-        </div>
-      ) : null}
+      {/* só aparece com a página parada (`data-idle`), ou se a pessoa
+          tocou no lugar errado */}
+      {s.hot.quiet ? null : (
+        <span
+          key={`mao-${step}`}
+          aria-hidden="true"
+          className={`jr-hand ${nudge ? 'is-nudged' : ''}`}
+          style={{ ...spot(s.hot), '--lift': s.hot.z + 22, ...(s.hot.rect[2] > 100 && { '--ax': 0.76, '--ay': 0.62 }) }}
+        >
+          <i />
+          <svg viewBox="0 0 24 24">
+            <path d="M6 14.6V4a2 2 0 0 1 4 0v4.3a2 2 0 0 1 4 .7v.4a2 2 0 0 1 4 .8v.5a2 2 0 0 1 4 1.1V14a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z" />
+            <path d="M10 8.3V12M14 9.4V12M18 10.7V12.4" />
+          </svg>
+        </span>
+      )}
     </>
   );
 
@@ -451,8 +483,8 @@ const Journey = () => {
           ))}
         </div>
 
-        {/* Toque fora do botão certo: o botão certo pisca. */}
-        <div className="jr-phone" ref={phone} onClick={() => setNudge((n) => n + 1)}>
+        {/* Toque fora do botão certo: a mão mostra qual é. */}
+        <div className="jr-phone" ref={phone} onClick={() => setNudge(1)}>
           <PhoneShell lifted={lifted}>
             <div className={`jr-screen ${place('map')}`} style={{ backgroundImage: 'url(/app/map.webp)' }} />
             <div className={`jr-screen ${place('vendor')}`}>
