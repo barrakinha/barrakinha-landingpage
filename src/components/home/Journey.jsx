@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import PlayButton from '@/components/PlayButton';
+import Soon from '@/components/Soon';
+import { ORDERS_OPEN } from '@/config';
 import PhoneShell from './PhoneShell';
 import { Touch, Words, clamp, css, palette, poseAt, shade, smooth, useCena } from './cena';
 import QrCheck from './QrCheck';
@@ -182,7 +184,7 @@ const Journey = () => {
             <Words text="O mapa da comida de rua do seu bairro." />
           </h1>
           <div className="jr-intro-side">
-            <p>Veja quais barracas estão abertas agora perto de você, peça pelo app e retire o pedido pronto na barraca.</p>
+            <p>Veja quais barracas estão abertas agora perto de você, {ORDERS_OPEN ? 'peça pelo app e retire o pedido pronto na barraca.' : 'olhe o cardápio e, em breve, peça pelo app.'}</p>
             <div className="jr-actions">
               <PlayButton tone="ink" />
               <a href="/vendedores" className="hm-link">Tenho uma barraca</a>
@@ -205,7 +207,7 @@ const Journey = () => {
               <h2>
                 <Words text={c.title} />
               </h2>
-              <p>{c.text}</p>
+              <p>{c.order ? <Soon /> : null}{c.text}</p>
             </div>
           ))}
         </div>

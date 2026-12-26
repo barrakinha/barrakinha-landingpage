@@ -1,5 +1,6 @@
 import React, { forwardRef, useRef } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { ORDERS_OPEN } from '@/config';
 import { EASE_OUT } from '@/lib/motion';
 
 /*
@@ -94,7 +95,7 @@ const Bubble = () => {
               <source type="image/webp" srcSet="/models/link-capa.webp" />
               <img
                 src="/models/link-capa.png"
-                alt="Capa do link da barraca Espetinhos do Pedro: foto do espetinho, o nome da barraca e Peça pelo app"
+                alt="Capa do link da barraca Espetinhos do Pedro: foto do espetinho e o nome da barraca"
                 width={800}
                 height={420}
                 loading="lazy"
@@ -104,7 +105,7 @@ const Bubble = () => {
             </picture>
             <div className="px-3 py-2">
               <p className="text-[13px] font-semibold leading-snug">Espetinhos do Pedro na Barrakinha</p>
-              <p className="text-[12px] leading-snug text-ink-muted">Faça seu pedido pelo app da Barrakinha e retire na barraca.</p>
+              <p className="text-[12px] leading-snug text-ink-muted">{ORDERS_OPEN ? 'Faça seu pedido pelo app da Barrakinha e retire na barraca.' : 'Veja o cardápio e onde a barraca está no app da Barrakinha.'}</p>
               <p className="mt-0.5 text-[12px] text-ink-muted">barrakinha.com.br</p>
             </div>
           </div>
@@ -129,7 +130,7 @@ const Bubble = () => {
               transition={{ duration: 0.45, ease: EASE_OUT }}
               style={{ transformOrigin: 'bottom left' }}
             >
-              <p className="text-[14px] leading-snug">Opa! Já pedi dois espetinhos, passo aí às 19h 🙌</p>
+              <p className="text-[14px] leading-snug">{ORDERS_OPEN ? 'Opa! Já pedi dois espetinhos, passo aí às 19h 🙌' : 'Opa! Já vi o cardápio, passo aí às 19h 🙌'}</p>
               <p className="text-right text-[11px] text-ink-muted">18:05</p>
             </motion.div>
           ) : null}

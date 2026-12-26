@@ -12,6 +12,8 @@
   todo mundo e pode ficar em cache na CDN.
 */
 
+import { ORDERS_OPEN } from '../../src/config.js';
+
 export const SITE_URL = 'https://barrakinha.com.br';
 export const ANDROID_PACKAGE = 'com.barrakinha.vendedor';
 export const APP_SCHEME = 'barrakinha';
@@ -268,7 +270,7 @@ export function renderStorePage(store) {
       <h1>${name}</h1>
       ${tags ? `<p class="tags">${escapeHtml(tags)}</p>` : ''}
       ${status}
-      <p class="lead">Os pedidos desta barraca são feitos pelo app da Barrakinha. Você pede pelo celular e retira na hora.</p>
+      <p class="lead">${ORDERS_OPEN ? 'Os pedidos desta barraca são feitos pelo app da Barrakinha. Você pede pelo celular e retira na hora.' : 'No app da Barrakinha você vê o cardápio e onde a barraca está. Os pedidos pelo app chegam em breve.'}</p>
 
       <div class="actions">
         <a class="btn btn-primary" href="${escapeHtml(appSchemeUrl(slug))}">${ICON_OPEN_APP}Abrir no app</a>
@@ -277,12 +279,14 @@ export function renderStorePage(store) {
       </div>
 
       <p class="hint" data-show="android">Acabou de instalar? Abra o app e esta barraca já aparece. Se não aparecer, volte aqui e toque em <strong>Abrir no app</strong>.</p>
-      <p class="hint" data-show="desktop">Abra este link no celular para fazer seu pedido.</p>
+      <p class="hint" data-show="desktop">Abra este link no celular para ${ORDERS_OPEN ? 'fazer seu pedido' : 'ver o cardápio'}.</p>
     </section>`;
 
   return layout({
     title: `${store.name} na Barrakinha`,
-    description: 'Faça seu pedido pelo app da Barrakinha e retire na barraca.',
+    description: ORDERS_OPEN
+      ? 'Faça seu pedido pelo app da Barrakinha e retire na barraca.'
+      : 'Veja o cardápio e onde a barraca está no app da Barrakinha.',
     // Capa gerada com a identidade da Barrakinha (api/og/[slug].js).
     image: `${url}/capa.png`,
     url,
