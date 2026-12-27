@@ -111,6 +111,14 @@
 }
 .ph-slice:first-child {
   background: #342e29;
+  transform-style: preserve-3d;
+}
+.ph-slice:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateX(var(--shadow-shift, 0px));
   box-shadow: 0 calc(var(--u) * 45) calc(var(--u) * 88) calc(var(--u) * -16) rgb(43 16 6 / 0.43);
 }
 .ph-base {
@@ -844,7 +852,6 @@
   opacity: 0;
 }
 
-.jr-stage[data-away] * { animation-play-state: paused !important; }
 
 /* ------------------------------------------------------- pra quem vende */
 .vc {
@@ -856,7 +863,8 @@
   min-height: 100svh;
   padding: 7rem max(32px, calc((100vw - 1216px) / 2)) 6rem;
   overflow: hidden;
-  background: var(--mustard);
+  background: radial-gradient(ellipse 72% 6rem at 50% 6rem, var(--mustard) 99.5%, transparent 100%) top / 100% 6rem no-repeat,
+    linear-gradient(#1f1611 6rem, var(--mustard) 6rem);
 }
 .vc h2 { font-size: min(5.4vw, 92px); }
 .vc-copy p {
@@ -993,7 +1001,7 @@
   .jr-c-retirar p { max-width: 24em; }
   .jr-stall { left: 0; bottom: 26svh; width: min(81vw, 52svh); }
 
-  .vc { grid-template-columns: 1fr; gap: 3.5rem; padding: 6rem 20px 5rem; }
+  .vc { grid-template-columns: 1fr; gap: 3.5rem; padding: 7rem 20px 5rem; }
   .vc h2 { font-size: min(12vw, 76px); }
   .vc .hm-button { width: 100%; padding: 0 1rem; }
   .vc-phone { --u: calc(min(66svh, 150vw, 720px) / 914.29); }
@@ -1053,3 +1061,55 @@
   .jr-hand, .jr-hand svg, .jr-hand i { animation: none !important; transition: none !important; }
   .vc-phone .ph { transform: none !important; }
 }
+
+/* O brilho acompanha a inclinação do vidro sem cobrir os alvos de toque. */
+.jr-phone .ph-face { overflow: hidden; }
+.jr-phone .ph-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 19%, #fff2 30%, #fff1 37%, transparent 39%);
+  transform: translateX(var(--reflection, 0%));
+}
+.jr-phone .ph-face::before {
+  box-shadow: inset 0 0 0 1px #fff3;
+  transition: box-shadow .65s;
+}
+.jr-stage[data-dusk] .ph-face::before {
+  box-shadow: inset 0 0 0 1px #ffc29099, inset 0 0 9px #ff924755;
+}
+.jr-stage[data-dusk] .ph-face::after { opacity: .45; }
+.jr-phone .ph-face::after { transition: opacity .65s; }
+.jr-steam { position: absolute; left: 56%; top: 36%; width: 18%; height: 10%; pointer-events: none; }
+.jr-steam b {
+  position: absolute;
+  width: 40%;
+  height: 100%;
+  opacity: 0;
+  background: radial-gradient(ellipse, #fffae6a8, transparent 70%);
+}
+.jr-steam b:nth-child(2) { left: 33%; animation-delay: -.85s; }
+.jr-steam b:nth-child(3) { left: 63%; animation-delay: -1.8s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .jr-home .jr-phone .ph { transition: transform .64s var(--swift); }
+  .jr-home .jr-phone.is-focused .ph { transform: translateZ(54px) rotateX(-9deg); }
+  .jr-stage:is([data-night], .is-open) .jr-steam b {
+    animation-name: jr-steam;
+    animation-duration: 2.8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-out;
+  }
+  .jr-stage:is([data-night], .is-open) .jr-stall i {
+    animation: jr-warmth 3.8s ease-in-out calc(var(--i) * -.9s) infinite alternate;
+  }
+  @keyframes jr-steam {
+    from { transform: translate(0, 50%) scale(.45); }
+    30% { opacity: .55; }
+    60% { transform: translate(17%, -40%) scale(.85, 1.3); opacity: .28; }
+    to { transform: translate(-24%, -118%) scale(1.3, 1.7); opacity: 0; }
+  }
+  @keyframes jr-warmth { from { scale: .88; } to { scale: 1.08; } }
+}
+.jr-stage[data-away] * { animation-play-state: paused !important; }

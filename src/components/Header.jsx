@@ -1,3 +1,4 @@
+import { showDownload } from './DownloadDialog';
 import React, { useEffect, useState } from 'react';
 import { config } from '@/config';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -156,6 +157,7 @@ const Header = ({ flush = false }) => {
             ))}
             <a
               href={config.playStoreUrl}
+              onClick={showDownload}
               target="_blank"
               rel="noopener noreferrer"
               className={flush ? 'hd-cta' : 'btn-night h-10 text-[14px]'}
@@ -228,6 +230,7 @@ const Header = ({ flush = false }) => {
 
             <a
               href={config.playStoreUrl}
+              onClick={showDownload}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary mt-auto h-14 w-full text-base"

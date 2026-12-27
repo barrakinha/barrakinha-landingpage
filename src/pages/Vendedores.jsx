@@ -5,6 +5,7 @@ import '@/vendedores.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
 import VendorDay from '@/components/vendedores/VendorDay';
+import VendorFaq from '@/components/vendedores/VendorFaq';
 import Keep from '@/components/vendedores/Keep';
 import SoldOut from '@/components/vendedores/SoldOut';
 import VendorShareLink from '@/components/VendorShareLink';
@@ -30,6 +31,7 @@ const Vendedores = () => (
         <Keep />
         <SoldOut />
         <VendorShareLink />
+        <VendorFaq />
         <Closing vendor />
       </main>
       <Footer />

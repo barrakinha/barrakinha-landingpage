@@ -1,3 +1,4 @@
+import DownloadDialog, { showDownload } from './DownloadDialog';
 import React from 'react';
 import { config } from '@/config';
 import MorphLogo from '@/components/fluid/MorphLogo';
@@ -52,6 +53,7 @@ const Footer = ({ modelCredit = false }) => {
 
   return (
     <footer className="grain-light bg-night text-cream">
+      <DownloadDialog />
       {/* `pb-28` no celular reserva a faixa que a barra de ação fixa
           ocupa (ver MobileCTABar) — sem essa reserva ela cobriria os
           últimos links do rodapé. */}
@@ -79,7 +81,7 @@ const Footer = ({ modelCredit = false }) => {
                 {section.items.map((item) => (
                   <li key={item.label}>
                     {item.external ? (
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      <a href={item.href} onClick={item.href === config.playStoreUrl ? showDownload : undefined} target="_blank" rel="noopener noreferrer" className={linkClass}>
                         {item.label}
                       </a>
                     ) : item.href ? (

@@ -51,7 +51,7 @@ export const shade = (c, k) => css(c.map((v, i) => lerp(v, [9, 4, 3][i], k)));
 export const poseAt = (poses, p) => {
   const i = Math.min(poses.length - 2, Math.floor(p));
   // a primeira viagem começa logo, junto com o primeiro giro da rodinha
-  const t = i === 0 ? smooth(clamp(p / 0.82)) : smooth(clamp((p - i - 0.3) / 0.48));
+  const t = i === 0 ? smooth(clamp(p / 0.82)) : smooth(clamp((p - i - 0.12) / 0.8));
   const a = poses[i];
   const b = poses[i + 1];
   return Object.fromEntries(Object.keys(a).map((k) => [k, lerp(a[k], b[k], t)]));
@@ -128,6 +128,8 @@ export const useCena = ({ root, stage, last, paint }) => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     const box = stage.current;
     const l = live.current;
+    const skyLayers = ['.jr-sun', '.jr-sky-far', '.jr-sky-near'].map((name) => box.querySelector(name));
+    const glass = box.querySelector('.jr-phone .ph-face');
     const written = new Map();
     const put = (el, name, value) => {
       if (!written.has(el)) written.set(el, {});
@@ -152,7 +154,7 @@ export const useCena = ({ root, stage, last, paint }) => {
         tall: window.matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)').matches,
       };
     };
-    const target = () => Math.round(clamp((window.scrollY - size.top) / size.span) * last);
+    const target = () => Math.round(clamp((window.scrollY - size.top) / Math.max(1, size.span)) * last);
 
     const sync = (p, goal) => {
       const near = Math.round(p);
@@ -175,14 +177,14 @@ export const useCena = ({ root, stage, last, paint }) => {
       const kp = 1 - Math.exp(-dt / 160);
       pointer.sx = lerp(pointer.sx, pointer.x, kp);
       pointer.sy = lerp(pointer.sy, pointer.y, kp);
-      draw.current(l.p, { box, size, pointer, put, calm: reduce.matches });
+      draw.current(l.p, { box, size, pointer, put, skyLayers, glass, calm: reduce.matches });
       sync(l.p, goal);
       const resting = l.p === goal && Math.abs(pointer.sx - pointer.x) + Math.abs(pointer.sy - pointer.y) < 0.002;
       if (!resting && visible) wake();
       else before = 0;
     };
     function wake() {
-      if (!raf) raf = requestAnimationFrame(frame);
+      if (visible && !raf) raf = requestAnimationFrame(frame);
     }
 
     // a mão espera a página parar e some no primeiro movimento
@@ -192,6 +194,7 @@ export const useCena = ({ root, stage, last, paint }) => {
       quiet = setTimeout(() => box.setAttribute('data-idle', ''), after);
     };
     const onScroll = () => {
+      if (!visible) return;
       box.removeAttribute('data-idle');
       settle(1100);
       wake();
@@ -228,6 +231,11 @@ export const useCena = ({ root, stage, last, paint }) => {
       visible = entry.isIntersecting;
       box.toggleAttribute('data-away', !visible);
       if (visible) wake();
+      else {
+        cancelAnimationFrame(raf);
+        raf = before = 0;
+        clearTimeout(quiet);
+      }
     });
     watcher.observe(root.current);
     const resizer = new ResizeObserver(onResize);

@@ -35,13 +35,13 @@ const VendorCall = () => {
   return (
     <section ref={ref} className={`vc ${seen ? 'is-seen' : ''}`} data-tone="mustard">
       <div className="vc-copy">
-        <h2>Tem uma barraca? Põe ela no mapa.</h2>
+        <h2>Tem uma barraca?</h2>
         <p>
           {ORDERS_OPEN
             ? 'Abriu a barraca, ela aparece pra quem está por perto, e os pedidos chegam no seu celular.'
-            : 'Criar a conta é grátis. Abriu a barraca, ela aparece pra quem está por perto.'}
+            : 'Coloque sua barraca no mapa e mostre o cardápio pra quem está por perto. É grátis.'}
         </p>
-        <a href="/vendedores" className="hm-button">Ver como funciona pra quem vende</a>
+        <a href="/vendedores" className="hm-button">Conhecer a área do vendedor</a>
       </div>
       <div className="vc-phone" role="img" aria-label="Tela inicial da barraca no app: barraca aberta e pedidos chegando na lista">
         <PhoneShell

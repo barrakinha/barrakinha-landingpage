@@ -446,3 +446,28 @@
   border: 3px solid rgb(var(--paper));
 }
 .fee-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+.download-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(410px, 94vw);
+  max-height: 92dvh;
+  border: none;
+  border-radius: 28px;
+  background: #fff8eb;
+  color: #1f1611;
+  font: 500 1rem/1.45 Figtree, sans-serif;
+  box-shadow: 0 24px 90px #1f161138;
+}
+.download-dialog::backdrop { background: rgb(24 12 6 / 58%); }
+html:has(.download-dialog[open]) { overflow: hidden; }
+.download-dialog #download-title {
+  font: 800 1.75rem/1.1 Archivo, sans-serif;
+  letter-spacing: -.04em;
+  margin: 16px 0 10px;
+}
+.download-dialog p { color: #665043; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .download-dialog[open] { animation: download-enter .24s cubic-bezier(.2,.8,.2,1); }
+  @keyframes download-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+}

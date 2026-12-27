@@ -7,7 +7,7 @@
 
 /* --------------------------------------------------------------- a cena */
 .vd .jr-stage { background: #7a2509; }
-.vd .jr-intro h1 { max-width: 10.5em; font-size: min(7.4vw, 13.4svh, 140px); }
+.vd .jr-intro h1 { max-width: 13em; font-size: min(5.55vw, 10.2svh, 100px); }
 .vd .jr-chapter { width: min(37vw, 600px); }
 .vd .jr-chapter h2 { font-size: min(4.3vw, 9.6svh, 74px); }
 
@@ -262,7 +262,7 @@
 .is-seen .cl-stall { transform: translate(-50%, 0); }
 
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-  .vd .jr-intro h1 { font-size: min(11vw, 7.2svh, 78px); }
+  .vd .jr-intro h1 { font-size: min(8.9vw, 5.25svh, 64px); }
   .vd .jr-chapter { width: auto; }
   .vd .jr-chapter h2 { font-size: min(9.3vw, 5.1svh, 64px); }
   /* Reserva a linha extra do selo "Em breve" acima do toldo em telas baixas. */
@@ -295,4 +295,37 @@
   .so-phone .ph { transform: none !important; }
   .so-tile, .so-tile::after, .cl-stall, .kp-note, .kp-foods img, .kp-net dd, .so-phone .jr-hand { transition: none !important; }
   .vd-row, .vd-stall .jr-stall { animation-duration: 1ms !important; animation-delay: 0s !important; }
+}
+
+.vendor-faq {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6vw;
+  padding: clamp(4.5rem, 10vw, 9rem) max(24px, (100vw - 1216px) / 2);
+  background: var(--night);
+  color: #fff8ee;
+}
+.vendor-faq h2 { font-size: clamp(2.25rem, 4.3vw, 4.5rem); }
+.vendor-faq details { border-bottom: 1px solid #fff8ee38; }
+.vendor-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.vendor-faq summary::-webkit-details-marker { display: none; }
+.vendor-faq summary svg { flex: none; color: var(--mustard); }
+.vendor-faq [open] summary svg { transform: rotate(45deg); }
+.vendor-faq p { max-width: 55ch; margin: 0 2rem 1.5rem 0; color: #e5d7cd; line-height: 1.55; font-size: 1.05rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .vendor-faq summary svg { transition: transform .22s var(--swift); }
+}
+@media (max-width: 899px) {
+  .vendor-faq { grid-template-columns: 1fr; gap: 1.5rem; padding-inline: 20px; }
 }

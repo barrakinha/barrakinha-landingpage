@@ -1,3 +1,4 @@
+import { showDownload } from './DownloadDialog';
 import React from 'react';
 import SpringPress from '@/components/fluid/SpringPress';
 import { config } from '@/config';
@@ -23,6 +24,7 @@ const PlayButton = ({ className = '', tone = 'ember' }) => (
   <SpringPress
     as="a"
     href={config.playStoreUrl}
+    onClick={showDownload}
     target="_blank"
     rel="noopener noreferrer"
     data-play-cta

@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 // A rolagem controla a câmera. Só o relógio e os toques avançam o app.
 export default function useDemo(root, stage, chapter, still, steps, last) {
   const [step, setStep] = useState(0);
+  // Prepara a próxima parte sem baixar todas as telas na abertura.
+  const [reached, setReached] = useState(0);
   const [tap, setTap] = useState(null);
   const [visible, setVisible] = useState(false);
   const current = steps[step];
@@ -25,6 +27,7 @@ export default function useDemo(root, stage, chapter, still, steps, last) {
 
   useEffect(() => {
     if (chapter < 0) return;
+    setReached((previous) => Math.max(previous, chapter));
     setTap(null);
     setStep(steps.findIndex((s) => s.chapter === chapter));
   }, [chapter, steps]);
@@ -54,5 +57,5 @@ export default function useDemo(root, stage, chapter, still, steps, last) {
     return () => clearTimeout(timer);
   }, [visible, still, chapter, step]);
 
-  return { step, tap, advance, goTo };
+  return { step, tap, advance, goTo, reached: Math.max(reached, chapter) };
 }

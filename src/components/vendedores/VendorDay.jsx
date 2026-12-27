@@ -23,13 +23,15 @@ const VendorDay = () => {
   const stall = useRef(null);
   const intro = useRef(null);
 
-  const paint = (p, { box, size, pointer, put, calm }) => {
+  const paint = (p, { box, size, pointer, put, skyLayers, glass, calm }) => {
     const mode = size.tall ? 'tall' : 'wide';
     const pose = poseAt(POSES[mode], p);
     if (calm) Object.assign(pose, { rx: 0, ry: 0, rz: 0 });
     const loose = calm ? 0 : 1;
     const rx = pose.rx - pointer.sy * 2.5 * loose;
     const ry = pose.ry + pointer.sx * 4 * loose;
+    put(glass, '--reflection', (ry * 1.35).toFixed(1) + '%');
+    put(phone.current, '--shadow-shift', (ry * -0.85).toFixed(1) + 'px');
     phone.current.style.transform = `translate3d(${(pose.x * size.w) / 100}px, ${(pose.y * size.h) / 100}px, 0) perspective(1500px) scale(${pose.s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${pose.rz}deg)`;
 
     const at = poseAt(STALL[mode], p);
@@ -38,7 +40,7 @@ const VendorDay = () => {
     stall.current.style.transform = `translate3d(${(at.x * size.w) / 100 - pointer.sx * 10 * loose}px, ${(at.y * size.h) / 100}px, 0) translate(-50%, 0) scale(${at.s})`;
 
     const c = sky(p);
-    const [disc, far, near] = ['.jr-sun', '.jr-sky-far', '.jr-sky-near'].map((name) => box.querySelector(name));
+    const [disc, far, near] = skyLayers;
     put(box, 'background-color', css(c));
     put(far, '--far', shade(c, 0.2 + 0.08 * clamp(p / 5)));
     put(near, '--near', shade(c, 0.42 + 0.1 * clamp(p / 5)));
@@ -57,7 +59,7 @@ const VendorDay = () => {
   };
 
   const { chapter, ready, still, nudge, setNudge } = useCena({ root, stage, last: LAST, paint });
-  const { step, tap, advance, goTo } = useDemo(root, stage, chapter, still, STEPS, LAST);
+  const { step, tap, advance, goTo, reached } = useDemo(root, stage, chapter, still, STEPS, LAST);
   const { screen, hot } = STEPS[step];
   const inOrder = ORDER.includes(screen);
   const order = inOrder ? screen : 'ask';
@@ -68,7 +70,7 @@ const VendorDay = () => {
       <div aria-hidden="true" className={`jr-lift vd-card ${screen === 'open' ? 'is-up' : ''}`} />
       {screen === 'new' ? <span aria-hidden="true" className="jr-lift vd-row" /> : null}
       <div aria-hidden="true" className={`jr-lift jr-stepper ${inOrder && screen !== 'done' ? 'is-up' : ''}`} style={{ height: `calc(var(--u) * ${CARD[order]})` }}>
-        {ORDER.map((name) => (
+        {reached >= 1 && ORDER.map((name) => (
           <span key={name} className={name === order ? 'is-now' : ''} style={{ backgroundImage: step > 1 ? `url(/app/vd-${name}.webp)` : undefined }} />
         ))}
       </div>
@@ -90,6 +92,7 @@ const VendorDay = () => {
             <span className="jr-stall-floor" />
             <img src="/app/stall-off.webp" alt="" width="1253" height="1081" />
             <img src="/app/stall-on.webp" alt="" width="1253" height="1081" className="jr-stall-on" />
+            <span className="jr-steam"><b /><b /><b /></span>
             {BULBS.map(([x, y], i) => (
               <i key={x} style={{ left: `${x}%`, top: `${y}%`, '--i': i }} />
             ))}
@@ -101,10 +104,10 @@ const VendorDay = () => {
 
         <div ref={intro} className="jr-intro">
           <h1>
-            <Words text="Sua barraca no mapa do bairro." />
+            <Words text="Sua barraca no mapa. Mais gente te encontra." />
           </h1>
           <div className="jr-intro-side">
-            <p>Abriu a barraca, ela aparece pra quem está por perto. Criar a conta é grátis, sem burocracia.</p>
+            <p>Mostre seu cardápio e onde você está enquanto a barraca estiver aberta. Criar a conta é grátis.</p>
             <div className="jr-actions">
               <PlayButton tone="white" />
               <a href="/" className="hm-link">Quero comprar</a>
@@ -131,7 +134,7 @@ const VendorDay = () => {
               ))}
             </div>
             <div className={`jr-screen ${inOrder ? 'is-now' : 'is-next'}`}>
-              {ORDER.map((name) => (
+              {reached >= 1 && ORDER.map((name) => (
                 <img key={name} src={`/app/vd-${name}.webp`} alt="" width="823" height="1828" decoding="async" className={`jr-order ${name === order ? 'is-on' : ''}`} />
               ))}
             </div>

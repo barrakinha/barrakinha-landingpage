@@ -33,19 +33,21 @@ const Journey = () => {
   const foods = useRef([]);
   const flyers = useRef(null);
 
-  const paint = (p, { box, size, pointer, put, calm }) => {
+  const paint = (p, { box, size, pointer, put, skyLayers, glass, calm }) => {
     const pose = poseAt(size.tall ? POSES.tall : POSES.wide, p);
     if (calm) Object.assign(pose, { rx: 0, ry: 0, rz: 0 });
     const loose = calm ? 0 : 1 - smooth(clamp(p - 5.3));
     const rx = pose.rx - pointer.sy * 2.5 * loose;
     const ry = pose.ry + pointer.sx * 4 * loose;
+    put(glass, '--reflection', (ry * 1.35).toFixed(1) + '%');
+    put(phone.current, '--shadow-shift', (ry * -0.85).toFixed(1) + 'px');
     phone.current.style.transform = `translate3d(${(pose.x * size.w) / 100}px, ${(pose.y * size.h) / 100}px, 0) perspective(1500px) scale(${pose.s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${pose.rz}deg)`;
     // no capítulo do mapa os pinos ficam de pé sobre a tela deitada
     const stand = calm ? 0 : smooth(clamp(p / 0.82)) * (1 - smooth(clamp((p - 1.3) / 0.48)));
     put(phone.current, '--stand', stand.toFixed(3));
 
     const c = sky(p);
-    const [disc, far, near] = ['.jr-sun', '.jr-sky-far', '.jr-sky-near'].map((name) => box.querySelector(name));
+    const [disc, far, near] = skyLayers;
     // cada valor vai só pra peça que o usa: no palco inteiro, o
     // navegador recalcularia o estilo de tudo a cada quadro
     put(box, 'background-color', css(c));
@@ -78,7 +80,7 @@ const Journey = () => {
   };
 
   const { chapter, ready, still, nudge, setNudge } = useCena({ root, stage, last: LAST, paint });
-  const { step, tap, advance, goTo } = useDemo(root, stage, chapter, still, STEPS, LAST);
+  const { step, tap, advance, goTo, reached } = useDemo(root, stage, chapter, still, STEPS, LAST);
   const s = STEPS[step];
 
   /* Item somado: um espetinho pula da foto pra sacola. */
@@ -104,6 +106,7 @@ const Journey = () => {
     );
     flight.onfinish = () => img.remove();
     flight.oncancel = () => img.remove();
+    return () => flight.cancel();
   }, [s.qty, still]);
 
   const at = SCREENS.indexOf(s.screen);
@@ -142,7 +145,7 @@ const Journey = () => {
       <div
         aria-hidden="true"
         className={`jr-lift jr-item ${s.screen === 'vendor' ? 'is-up' : ''}`}
-        style={{ backgroundImage: `url(/app/vendor${s.qty || 0}.webp)` }}
+        style={{ backgroundImage: reached >= 1 ? `url(/app/vendor${s.qty || 0}.webp)` : undefined }}
       />
       <div aria-hidden="true" className={`jr-lift jr-bar ${s.qty === 2 ? 'is-up is-two' : s.qty ? 'is-up' : ''}`}>
         <img src="/app/cartbar1.webp" alt="" />
@@ -150,13 +153,13 @@ const Journey = () => {
       </div>
 
       <div aria-hidden="true" className={`jr-lift jr-stepper ${stepper ? 'is-up' : ''}`}>
-        {ORDERS.map((name) => (
+        {reached >= 2 && ORDERS.map((name) => (
           <span key={name} className={name === order ? 'is-now' : ''} style={{ backgroundImage: at >= 2 ? `url(/app/${name}.webp)` : undefined }} />
         ))}
       </div>
 
       <div className={`jr-lift jr-qr ${s.qr ? 'is-up' : ''}`}>
-        <QrCheck done={s.qr === 2 || s.order === 'paid'} still={still} />
+        {reached >= 3 && <QrCheck done={s.qr === 2 || s.order === 'paid'} still={still} />}
       </div>
 
       <div ref={flyers} aria-hidden="true" className="jr-flyers" />
@@ -177,6 +180,7 @@ const Journey = () => {
           <span className="jr-stall-floor" />
           <img src="/app/stall-off.webp" alt="" width="1253" height="1081" loading="lazy" />
           <img src="/app/stall-on.webp" alt="" width="1253" height="1081" loading="lazy" className="jr-stall-on" />
+          <span className="jr-steam"><b /><b /><b /></span>
           {BULBS.map(([x, y], i) => (
             <i key={x} style={{ left: `${x}%`, top: `${y}%`, '--i': i }} />
           ))}
@@ -216,20 +220,20 @@ const Journey = () => {
         </div>
 
         {/* Toque fora do botão certo: a mão mostra qual é. */}
-        <div className="jr-phone" ref={phone} onClick={() => setNudge(1)}>
+        <div className={s.card ? "jr-phone is-focused" : "jr-phone"} ref={phone} onClick={() => setNudge(1)}>
           <PhoneShell lifted={lifted}>
             <div className={`jr-screen ${place('map')}`} style={{ backgroundImage: 'url(/app/map.webp)' }} />
             <div className={`jr-screen ${place('vendor')}`}>
-              {[0, 1, 2].map((q) => (
+              {reached >= 1 && [0, 1, 2].map((q) => (
                 <img key={q} src={`/app/vendor${q}.webp`} alt="" width="823" height="2297" decoding="async" className={`jr-menu ${q <= (s.qty || (at > 1 ? 2 : 0)) ? 'is-on' : ''}`} />
               ))}
               <span className="jr-back" />
               <span className="jr-heart" />
               <img src="/app/tab_vendor.webp" alt="" className="jr-tab" />
             </div>
-            <div className={`jr-screen ${place('cart')}`} style={{ backgroundImage: 'url(/app/cart.webp)' }} />
+            <div className={`jr-screen ${place('cart')}`} style={{ backgroundImage: reached >= 2 ? 'url(/app/cart.webp)' : undefined }} />
             <div className={`jr-screen ${place('order')}`}>
-              {ORDERS.map((name) => (
+              {reached >= 2 && ORDERS.map((name) => (
                 <img key={name} src={`/app/${name}.webp`} alt="" width="823" height="1829" decoding="async" className={`jr-order ${name === order ? 'is-on' : ''}`} />
               ))}
             </div>
