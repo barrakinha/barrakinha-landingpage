@@ -130,6 +130,7 @@ export const useCena = ({ root, stage, last, paint }) => {
     const l = live.current;
     const skyLayers = ['.jr-sun', '.jr-sky-far', '.jr-sky-near'].map((name) => box.querySelector(name));
     const glass = box.querySelector('.jr-phone .ph-face');
+    const shadow = box.querySelector('.jr-phone .ph-slice:first-child');
     const written = new Map();
     const put = (el, name, value) => {
       if (!written.has(el)) written.set(el, {});
@@ -177,7 +178,7 @@ export const useCena = ({ root, stage, last, paint }) => {
       const kp = 1 - Math.exp(-dt / 160);
       pointer.sx = lerp(pointer.sx, pointer.x, kp);
       pointer.sy = lerp(pointer.sy, pointer.y, kp);
-      draw.current(l.p, { box, size, pointer, put, skyLayers, glass, calm: reduce.matches });
+      draw.current(l.p, { box, size, pointer, put, skyLayers, glass, shadow, calm: reduce.matches });
       sync(l.p, goal);
       const resting = l.p === goal && Math.abs(pointer.sx - pointer.x) + Math.abs(pointer.sy - pointer.y) < 0.002;
       if (!resting && visible) wake();
@@ -197,7 +198,8 @@ export const useCena = ({ root, stage, last, paint }) => {
       if (!visible) return;
       box.removeAttribute('data-idle');
       settle(1100);
-      wake();
+      // Dentro do mesmo capítulo, uma câmera em repouso não precisa redesenhar.
+      if (!raf && target() !== l.p) wake();
     };
     const onResize = () => {
       measure();

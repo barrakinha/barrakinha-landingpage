@@ -33,15 +33,15 @@ const Journey = () => {
   const foods = useRef([]);
   const flyers = useRef(null);
 
-  const paint = (p, { box, size, pointer, put, skyLayers, glass, calm }) => {
+  const paint = (p, { box, size, pointer, put, skyLayers, glass, shadow, calm }) => {
     const pose = poseAt(size.tall ? POSES.tall : POSES.wide, p);
     if (calm) Object.assign(pose, { rx: 0, ry: 0, rz: 0 });
     const loose = calm ? 0 : 1 - smooth(clamp(p - 5.3));
     const rx = pose.rx - pointer.sy * 2.5 * loose;
     const ry = pose.ry + pointer.sx * 4 * loose;
     put(glass, '--reflection', (ry * 1.35).toFixed(1) + '%');
-    put(phone.current, '--shadow-shift', (ry * -0.85).toFixed(1) + 'px');
-    phone.current.style.transform = `translate3d(${(pose.x * size.w) / 100}px, ${(pose.y * size.h) / 100}px, 0) perspective(1500px) scale(${pose.s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${pose.rz}deg)`;
+    put(shadow, '--shadow-shift', (ry * -0.85).toFixed(1) + 'px');
+    put(phone.current, 'transform', `translate3d(${(pose.x * size.w) / 100}px, ${(pose.y * size.h) / 100}px, 0) perspective(1500px) scale(${pose.s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${pose.rz}deg)`);
     // no capítulo do mapa os pinos ficam de pé sobre a tela deitada
     const stand = calm ? 0 : smooth(clamp(p / 0.82)) * (1 - smooth(clamp((p - 1.3) / 0.48)));
     put(phone.current, '--stand', stand.toFixed(3));
@@ -53,8 +53,9 @@ const Journey = () => {
     put(box, 'background-color', css(c));
     put(far, '--far', shade(c, 0.1 + 0.16 * clamp(p / 5)));
     put(near, '--near', shade(c, 0.2 + 0.32 * clamp(p / 5)));
-    put(far, '--p', p.toFixed(4));
-    put(near, '--p', p.toFixed(4));
+    // O deslocamento não precisa propagar uma variável a cada janela do SVG.
+    put(far, 'transform', `translate3d(${-6 * p}px, ${26 - 4 * p}px, 0)`);
+    put(near, 'transform', `translate3d(${-18 * p}px, ${52 - 4 * p}px, 0)`);
     put(disc, '--sun', css(sun(p)));
     put(disc, '--set', clamp(p / 4.5).toFixed(4));
     box.toggleAttribute('data-dusk', p > 3.7);
@@ -64,18 +65,20 @@ const Journey = () => {
     put(document.documentElement, '--head-paper', dark ? '#1F1611' : '#fff');
 
     const out = clamp((p - 0.06) / 0.4);
-    intro.current.style.opacity = String(1 - out);
-    intro.current.style.transform = calm ? '' : `translate3d(0, ${-smooth(out) * size.h * 0.09}px, 0)`;
-    intro.current.style.visibility = out >= 1 ? 'hidden' : '';
+    put(intro.current, 'opacity', String(1 - out));
+    put(intro.current, 'transform', calm ? '' : `translate3d(0, ${-smooth(out) * size.h * 0.09}px, 0)`);
+    put(intro.current, 'visibility', out >= 1 ? 'hidden' : '');
 
+    const hidden = p > 0.63;
     const go = calm ? 0 : smooth(clamp(p / 0.86));
     foods.current.forEach((el, i) => {
       if (!el) return;
+      put(el, 'visibility', hidden ? 'hidden' : '');
+      if (hidden) return;
       const [dx, dy, turn] = FOODS[i].drift;
       const lean = (i % 2 ? 1 : -1) * (0.7 + i * 0.25);
-      el.style.transform = `translate3d(${(dx * go * size.w) / 100 + pointer.sx * lean * 8}px, ${(dy * go * size.h) / 100 + pointer.sy * lean * 7}px, 0) rotate(${turn * go}deg)`;
-      el.style.opacity = String(1 - smooth(clamp((p - 0.16) / 0.47)));
-      el.style.visibility = p > 0.63 ? 'hidden' : '';
+      put(el, 'transform', `translate3d(${(dx * go * size.w) / 100 + pointer.sx * lean * 8}px, ${(dy * go * size.h) / 100 + pointer.sy * lean * 7}px, 0) rotate(${turn * go}deg)`);
+      put(el, 'opacity', String(1 - smooth(clamp((p - 0.16) / 0.47))));
     });
   };
 
@@ -93,8 +96,8 @@ const Journey = () => {
     img.src = '/app/f-espetinho.webp';
     img.alt = '';
     img.className = 'jr-flyer';
-    flyers.current.append(img);
     const u = flyers.current.clientWidth / 411.43;
+    flyers.current.append(img);
     const flight = img.animate(
       [
         { transform: `translate3d(${312 * u}px, ${370 * u}px, 60px) rotate(20deg) scale(.55)`, opacity: 0 },
